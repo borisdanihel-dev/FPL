@@ -23,3 +23,9 @@ Report the top 3 plans from the filtered pool, gated and lifted, plus A' = Mbeum
 3. Planner free transfers: yes, queued after GW14. The xp_v2 planner takes the FT count from the transfer log the way the own planner does (cap 5; a missed deadline counts as a roll), prints the count with "confirm in the app", and accepts an explicit override. Tests: a rolled week, a missed deadline, the cap. Prereg first; offline tool, so no runner landing. As information, also report the cost of adding three-move plans to the search when FT >= 3.
 
 4. Candidate for later, no action now: pricing ban risk into the planner (expected missed matches from S12's rate x P(start)). Draft a one-paragraph prereg sketch when there's time.
+
+## Rulings, Fri 4 Dec 14:10 UTC (Boris's message verbatim; for this item: point 2, the name S8d accepted)
+
+Rulings (Fri 4 Dec, 14:10 UTC). Record verbatim.
+1. GW14 decision: plan A' — Mbeumo→Gibbs-White, Calafiori→Hill, roll 1, no chip. XI 4-4-2: Verbruggen; Hill, Muharemović, Gabriel, De Cuyper; Gibbs-White, Groß, Rogers, Rudoni; Haaland, Barry. Bench: Kelleher; Van Hecke, Slater, Thiago. Captain Hill, vice Muharemović. Record it in worklog/gw_pass/gw14/ for grading.
+2. S8d name accepted.
