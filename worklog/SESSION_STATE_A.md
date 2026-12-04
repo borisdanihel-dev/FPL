@@ -30,6 +30,13 @@ every item, before the push. A fresh session reads `CLAUDE.md`,
     - 892 OK on Sat 28; m03 and m04 red (Fri 27);
     - not done: the report draft committed, the verifier, the dry run, and the rebase onto the merged master.
   - **W5** (the next free night after, on Boris's click): rulings only; no design pin, no code.
+  - **Rulings of 13:45 UTC** (verbatim in `bundle.md`, `W6.md` and the new `S8d.md`; `d835dba`):
+    - the GW14 re-run without purchases one booking from a ban is DONE (`7f03c71`): A' = Mbeumo -> Gibbs-White +
+      Calafiori -> Hill is top, 9.18 gated / 6.81 lifted;
+    - W6 name accepted;
+    - S8d (the name is the session's proposal) is queued after GW14: the xp_v2 planner's FT count from the
+      transfer log, an override, tests, and the cost of three-move plans as information;
+    - ban risk in the planner is a later candidate: a one-paragraph prereg sketch when there is time.
   - **Weekend tools task from 28 Nov** (S7 and bb_timing GW13-19 on Monday's data): overtaken by GW13 passing; the
     GW14 pass covers S7 and bb_timing.
 - (Earlier) **NOW (Fri 27 Nov, ~04:00 UTC; latest update Sat 28 Nov 10:49 UTC): the GW12 deadline pass** (deadline today
