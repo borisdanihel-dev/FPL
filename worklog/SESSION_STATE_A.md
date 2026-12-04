@@ -7,7 +7,32 @@ of `worklog/SESSION_STATE_B.md` on `origin/lane-b`. Updated at the end of
 every item, before the push. A fresh session reads `CLAUDE.md`,
 `BUILD_PLAN.md` and this file, then waits for the next instruction.
 
-- **NOW (Fri 27 Nov, ~04:00 UTC; latest update Sat 28 Nov 10:49 UTC): the GW12 deadline pass** (deadline today
+- **NOW (Fri 4 Dec, 12:49 UTC): the GW14 pass, and landings from Sat 5 Dec.** The session stopped Sat 28 Nov ~11:50
+  UTC while Boris was away; nothing landed after that. Boris's rulings of Fri 4 Dec 12:35 UTC are verbatim in
+  `prereg/bundle.md`, `runcommit.md`, `W3fix.md` and `W5.md` (`debd503`). Boris has 3 FT for GW14 (bank 0.5). GW14
+  deadline Sat 5 Dec 11:00 UTC; GW15 Sat 12 Dec 13:30 UTC (its freeze from Fri 11 Dec 07:30 UTC).
+  - **GW14 pass DONE** (`cf06cdf`, `worklog/gw_pass/gw14/`, summary `gw14_post.md`), on data `a426aa7` from clean
+    master `debd503`. The bundle's xp_v2 planner hard-codes 1 FT (`planner_live.FREE_TRANSFERS`); `planner3.py` and
+    `plans.py` set 3 at run time.
+  - **Saturday's nightly:** a one-shot session check is armed for Sat 08:03 UTC (point 2). It fires only if this
+    session is still open.
+  - **runcommit** (re-approved in advance for Sat 5 Dec 19:30-21:00 UTC, first):
+    - branch `runcommit-v2`, local only, worktree `scratchpad/rc2`;
+    - commits: `3cbd04f` (`7f44c65` cherry-picked), `ca22021` (answers 1-4), `a484400` (`test_fpl`'s minutes-note
+      test follows answer 4);
+    - `tests/test_runcommit.py` 24 OK; all 10 new tests red on master's code; 15 of 15 mutants red on `ca22021`;
+    - recording path unmoved on `a484400` (0 of 466,365 cells);
+    - not done: the full suite on `a484400` (on `ca22021` it was 913/914, the one test fixed in `a484400`), the
+      mutant rerun on `a484400`, the rebase onto master, committing the report draft, the re-check verifier and the
+      dry run.
+  - **T1/T2** (after runcommit the same night, else the next free night):
+    - branch `w3tie-v2` `b81310e`, local only;
+    - 892 OK on Sat 28; m03 and m04 red (Fri 27);
+    - not done: the report draft committed, the verifier, the dry run, and the rebase onto the merged master.
+  - **W5** (the next free night after, on Boris's click): rulings only; no design pin, no code.
+  - **Weekend tools task from 28 Nov** (S7 and bb_timing GW13-19 on Monday's data): overtaken by GW13 passing; the
+    GW14 pass covers S7 and bb_timing.
+- (Earlier) **NOW (Fri 27 Nov, ~04:00 UTC; latest update Sat 28 Nov 10:49 UTC): the GW12 deadline pass** (deadline today
   18:30 UTC; GW12 freeze: tools and worklog only). Boris's message and his
   captain-scope answer are verbatim in `prereg/bundle.md` (reading pinned
   before code), the schedule part in `prereg/W3fix.md` and `runcommit.md`
