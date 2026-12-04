@@ -58,13 +58,23 @@ every item, before the push. A fresh session reads `CLAUDE.md`,
     - Repo size, fresh single-branch clone of the merged master `b88a289`: pack 10.80 MiB, `.git` 11,411,813
       bytes, checkout 33,994,744 bytes. Before (`93d83a0`): 4.85 MiB, 5,163,320 and 6,566,626.
     - Branch `histrepo` deleted (merged); the scratch data worktree removed.
-    - Open decisions (the report's list): the name; the six read-only PC files; `hist/` on master (+5.9 MiB per
+    - Decisions (the report's list), ruled at 20:15 UTC (below): the name; the six read-only PC files; `hist/` on master (+5.9 MiB per
       clone); the three older tests that look for `ROOT/historical`.
   - **Rulings of 16:55 UTC** (verbatim in the new `prereg/lessons.md`, `f1d834a`): both start after Saturday's
     landings.
     - Point 1: a "Lessons" section at the end of CLAUDE.md, docs only. From then on, add one line whenever a
       mistake is found.
     - Point 2: one paragraph, information only, on a PreToolUse hook against the write guard.
+  - **Rulings of 20:15 UTC** (verbatim in `prereg/histrepo.md`, `prereg/S8d.md` and the new `prereg/histtests.md`):
+    - histrepo: the name, the six read-only PC files and `hist/` on master are accepted; nothing changes.
+    - histtests (the name is the session's proposal): `test_S4`, `test_S5` and `test_W3` read `hist/`. It is a
+      runner change: prereg, dry run, a landing night after runcommit and T1/T2, Boris's click. Report that the
+      tests are offline and deterministic, and the time they add to the gate. W5 holds the next free night after
+      runcommit and T1/T2 (12:35 ruling), so the night for histtests is open.
+    - S8d: starts after Saturday's landings and lands before Fri 11 Dec 07:30 UTC; offline, the histrepo path.
+      Tests: a rolled week, a missed deadline, the cap of 5. The GW15 deadline message (Sat 12 Dec 08:00 UTC)
+      should take the FT count from the tool itself.
+    - The block about PRs #37-#40 belongs to another project: nothing applied, nothing further recorded.
   - **Weekend tools task from 28 Nov** (S7 and bb_timing GW13-19 on Monday's data): overtaken by GW13 passing; the
     GW14 pass covers S7 and bb_timing.
 - (Earlier) **NOW (Fri 27 Nov, ~04:00 UTC; latest update Sat 28 Nov 10:49 UTC): the GW12 deadline pass** (deadline today

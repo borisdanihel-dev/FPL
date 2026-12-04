@@ -154,3 +154,16 @@ This is not part of the suite: the PC copy exists only on this PC, and the tests
 - **After:** the same measures on the merged master.
 
 No re-tuning after viewing results.
+
+## Rulings, Fri 4 Dec 20:15 UTC (Boris's message verbatim, received at 20:14 UTC by the clock (the session's first `date -u` after it: 20:14:38); for this item: points 1-3 and 6; point 4 is the new item `prereg/histtests.md`, point 5 is in `prereg/S8d.md`)
+
+Rulings (Fri 4 Dec, 20:15 UTC). Record verbatim.
+1. Name histrepo: accepted.
+2. The six PC files stay read-only: yes. historical/ on the PC is the reference copy.
+3. hist/ stays on master: yes. A 10.8 MiB clone is fine, and one checkout everywhere is the point.
+4. Point test_S4, test_S5 and test_W3 at hist/: yes. Because they then run in the nightly's test gate, treat this as a runner change: prereg, dry run, a landing night after runcommit and T1/T2, Boris's click. Confirm the tests are offline and deterministic, and report how long they add to the gate.
+5. S8d priority: start after Saturday's landings and land it before Fri 11 Dec 07:30 UTC. That's an offline tool change, same path as histrepo. The scheduled GW15 deadline message runs Sat 12 Dec 08:00 UTC and should get the right free-transfer count from the tool itself. Tests as ruled: a rolled week, a missed deadline, the cap of 5.
+6. The block about PRs #37–#40 / decisions #41–#42 belongs to another project (pasted by mistake). Right call to apply nothing; nothing to record beyond that.
+
+- **Effect here:** the name histrepo, the six read-only PC files and `hist/` on master are accepted as they
+  landed (`f1d834a..1108e1c`). Nothing changes.

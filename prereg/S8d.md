@@ -29,3 +29,24 @@ Report the top 3 plans from the filtered pool, gated and lifted, plus A' = Mbeum
 Rulings (Fri 4 Dec, 14:10 UTC). Record verbatim.
 1. GW14 decision: plan A' — Mbeumo→Gibbs-White, Calafiori→Hill, roll 1, no chip. XI 4-4-2: Verbruggen; Hill, Muharemović, Gabriel, De Cuyper; Gibbs-White, Groß, Rogers, Rudoni; Haaland, Barry. Bench: Kelleher; Van Hecke, Slater, Thiago. Captain Hill, vice Muharemović. Record it in worklog/gw_pass/gw14/ for grading.
 2. S8d name accepted.
+
+## Rulings, Fri 4 Dec 20:15 UTC (Boris's message verbatim, received at 20:14 UTC by the clock (the session's first `date -u` after it: 20:14:38); for this item: point 5)
+
+Rulings (Fri 4 Dec, 20:15 UTC). Record verbatim.
+1. Name histrepo: accepted.
+2. The six PC files stay read-only: yes. historical/ on the PC is the reference copy.
+3. hist/ stays on master: yes. A 10.8 MiB clone is fine, and one checkout everywhere is the point.
+4. Point test_S4, test_S5 and test_W3 at hist/: yes. Because they then run in the nightly's test gate, treat this as a runner change: prereg, dry run, a landing night after runcommit and T1/T2, Boris's click. Confirm the tests are offline and deterministic, and report how long they add to the gate.
+5. S8d priority: start after Saturday's landings and land it before Fri 11 Dec 07:30 UTC. That's an offline tool change, same path as histrepo. The scheduled GW15 deadline message runs Sat 12 Dec 08:00 UTC and should get the right free-transfer count from the tool itself. Tests as ruled: a rolled week, a missed deadline, the cap of 5.
+6. The block about PRs #37–#40 / decisions #41–#42 belongs to another project (pasted by mistake). Right call to apply nothing; nothing to record beyond that.
+
+- **Status from this ruling:**
+  - Starts after Saturday's landings (Sat 5 Dec: runcommit, then T1/T2).
+  - Lands before Fri 11 Dec 07:30 UTC, the start of GW15's freeze (GW15 deadline Sat 12 Dec 13:30 UTC).
+  - Offline tool change, the same path as histrepo: the design and tests pinned here first, then code, tests,
+    the verifier, the write guard and a merge to master. No dry run, no landing night.
+  - Tests as ruled (13:45 UTC, point 3): a rolled week, a missed deadline, the cap of 5.
+- **How the session reads "from the tool itself":** `planner_live` (and `gw_pass`, which runs it) works out
+  the count from the transfer log and prints it with "confirm in the app". The nightly imports neither tool, so
+  no runner file will carry the count. If the 08:00 UTC message is meant to come from a runner run, that is a
+  question for the chat before the design is pinned.
