@@ -4722,3 +4722,43 @@ The dry branches `dry/W3fix` and `data-dryrun-W3fix` are deleted after this entr
   sentence in both files equal it after collapsing whitespace.
 - No runner or test file changed: the diff is BUILD_PLAN.md, the agent file, four preregs, this file and the
   state file. It is not a runner change, so it does not count against tonight's runcommit landing.
+
+## 2026-12-04 — histrepo: the historical inputs committed under `hist/`, the tools' defaults point at them (offline; prereg `prereg/histrepo.md` `f1d834a`; code `51f5bbe`; fast-forwarded onto master)
+
+- **Why:** so the full GW pass runs without Boris's PC (Boris's item of Fri 4 Dec, received 16:54 UTC, verbatim
+  in the prereg).
+- **The files:**
+  - `hist/<season>/` holds the 22 files from `C:\GIT\FPL\historical\` that a module in `tools/` can open,
+    copied byte for byte.
+    - 2018-19 to 2021-22: `fixtures.csv`.
+    - 2022-23 to 2025-26: `fixtures.csv`, `merged_gw.csv`, `players_raw.csv` and `teams.csv`.
+    - 2026-27: `elements_positions.csv` and `game_config.json`.
+  - Not committed, because no tool opens them: `cleaned_players.csv`, `football-data/` and the downloads
+    manifest.
+  - `hist/MANIFEST.tsv` records each file's bytes, sha256, fetch time, source and the record it comes from.
+    - Three 2025-26 files have no download record, so their fetch date stays "not recorded".
+    - Their bytes equal vaastav's at `9779cdbc` (git blob SHA-1, public contents API, 2026-12-04T17:02:25Z).
+  - `.gitattributes`: `hist/** -text`. The `players_raw.csv` files are CRLF and this PC has `core.autocrlf=true`.
+- **The defaults:** in 21 files under `tools/`, 30 defaults and fallbacks move from `ROOT/historical` to
+  `ROOT/hist`.
+  - `make_prior`'s record label `historical/{season}` stays, so the committed prior is unchanged.
+  - The PC copy stays where it is, read-only: six files that were writable are now read-only, with each sha256
+    unchanged.
+  - An explicit `--hist` to the PC copy works as before.
+- **No runner file changes.**
+
+**Measured:**
+- **Suites by discovery, fresh clones:**
+  - plain: 890 OK (skipped 11) on master, then 900 OK (skipped 11);
+  - with `FPL_DATA_DIR`: 890 OK, then 900 OK (skipped 4).
+- **`tests/test_histrepo.py` (10 tests, hermetic):** 10 of 10 red on master; 14 of 14 mutants red.
+- **The comparison** (`worklog/histrepo/compare.txt`, code `51f5bbe`, data `a426aa7`, frozen clock): gw_pass and
+  planner_live give byte-identical output from the PC copy and from the committed copy.
+  - The files compared are `gw14_pass.txt`, `xp_v2_all.csv` and `planner_live_gw14.txt`.
+  - `run.txt` differs in its args line only.
+  - VERDICT PASS, 77 of 77 checks.
+  - The real-clock control run differs only in gw_pass's "generated" minute.
+- **Repo size, fresh single-branch clone of master:**
+  - pack 4.85 MiB before, 10.76 MiB after;
+  - checkout 6.6 MB before, 33.9 MB after (`hist/` is 27.4 MB).
+- **Verifier:** PASS, with 6 notes, none blocking (`worklog/verify_histrepo.md`).

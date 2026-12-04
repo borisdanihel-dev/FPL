@@ -41,6 +41,25 @@ every item, before the push. A fresh session reads `CLAUDE.md`,
     - plan A', Mbeumo -> Gibbs-White and Calafiori -> Hill, roll 1, no chip;
     - XI and bench as the gated xp_v2 pick; captain Hill, vice Muharemović;
     - S8d name accepted.
+  - **histrepo DONE (Fri 4 Dec, 17:37 UTC; offline):**
+    - Boris's item, received 16:54 UTC, is verbatim in `prereg/histrepo.md` (`f1d834a`). The name is the
+      session's proposal.
+    - `hist/` on master holds the 22 historical files byte for byte, plus `hist/MANIFEST.tsv`. `.gitattributes`
+      has `hist/** -text`.
+    - The `tools/` defaults point at `ROOT/hist`. The PC copy `historical/` stays read-only as the reference;
+      six of its files were set read-only.
+    - Commits: `c3c450d` files, `52c7ffb` tests, `51f5bbe` code, `7ccf4be` comparison, then the report commit.
+    - Suites 890 -> 900 OK, both plain and with data. 14 of 14 mutants red.
+    - The comparison: gw_pass and planner_live are byte-identical from both copies (PASS, 77 of 77).
+    - Verifier PASS (`worklog/verify_histrepo.md`); write guard clean. Report:
+      `worklog/cc_2026-12-04_histrepo.md`.
+    - Open decisions (the report's list): the name; the six read-only PC files; `hist/` on master (+5.9 MiB per
+      clone); the three older tests that look for `ROOT/historical`.
+  - **Rulings of 16:55 UTC** (verbatim in the new `prereg/lessons.md`, `f1d834a`): both start after Saturday's
+    landings.
+    - Point 1: a "Lessons" section at the end of CLAUDE.md, docs only. From then on, add one line whenever a
+      mistake is found.
+    - Point 2: one paragraph, information only, on a PreToolUse hook against the write guard.
   - **Weekend tools task from 28 Nov** (S7 and bb_timing GW13-19 on Monday's data): overtaken by GW13 passing; the
     GW14 pass covers S7 and bb_timing.
 - (Earlier) **NOW (Fri 27 Nov, ~04:00 UTC; latest update Sat 28 Nov 10:49 UTC): the GW12 deadline pass** (deadline today
