@@ -95,3 +95,31 @@ from the transfer log. The planner searches single moves and pairs only (`tools/
   | Barnes (NEW) | 6.2 | 4 | 360 | 5.03 | 1.00 |
   | Hill (BOU) | 5.8 | 4 | 360 | 6.03 | 1.00 |
   | Wirtz (LIV) | 7.8 | 4 | 358 | 4.67 | 1.00 (chance 100) |
+
+## Re-run without purchases one booking from a ban (Boris, rulings of Fri 4 Dec 13:45 UTC, point 1; written 13:44 UTC)
+
+**Setup** (`plans_noban.txt`):
+- the same data `a426aa7`; code `d835dba`, whose tools are unchanged from `debd503`;
+- 20 of the 305 market players are one booking from a ban by S12's rule and are excluded. These include Silva and
+  Tavernier (BOU), Murillo, Truffert, Smith, Mykolenko and Mac Allister. The filtered pool is 285.
+
+**Top 3, filtered pool, 3 FT, no hits:**
+
+| Case | # | Plan | Score |
+|---|---|---|---|
+| Gated | 1 | Mbeumo -> Gibbs-White + Calafiori -> Hill (A') | 9.18 |
+| Gated | 2 | Mbeumo -> Ødegaard + Calafiori -> Hill | 8.73 |
+| Gated | 3 | Mbeumo -> Barnes + Calafiori -> Hill (A) | 8.39 |
+| Lifted | 1 | A' | 6.81 |
+| Lifted | 2 | Van Hecke -> Hill + Calafiori -> Elvedi | 6.53 |
+| Lifted | 3 | Van Hecke -> Hill + Calafiori -> Justin | 6.48 |
+
+- A: 8.39 gated / 6.30 lifted, ranks 3 and 5. A': 9.18 / 6.81, rank 1 in both.
+- Roll: rank 5,261 gated, 2,571 lifted.
+
+**Top filtered plan, A'** (bank after 0.2):
+- GW14 xp_v2 XI (4-4-2): Verbruggen; Hill, Muharemović, Gabriel, De Cuyper; Gibbs-White, Groß, Rogers, Rudoni;
+  Haaland, Barry.
+- Captain Hill 6.03, vice Muharemović 5.70.
+- Bench: Kelleher, then Van Hecke 4.28, Slater 3.18, Thiago 0.
+- Lifted: 4-3-3, with Thiago 4.32 in for Rudoni, and Rudoni first on the bench.

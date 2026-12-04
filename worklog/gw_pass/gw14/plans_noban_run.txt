@@ -1,0 +1,9 @@
+tool: worklog/gw_pass/gw14/plans_noban.py
+args: --code C:/GIT/FPL --data C:\Users\Boris\AppData\Local\Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/gw14_data --hist C:/GIT/FPL/historical --out C:\Users\Boris\AppData\Local\Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/gw14/out/noban
+commit: d835dbab452f4f1583c39dc173e2fe8dfc646942
+modified tracked files at the run: 0
+start_utc: 2026-12-04T13:43:13+00:00
+end_utc: 2026-12-04T13:43:31+00:00
+duration_s: 18
+outputs:
+  plans_noban.txt  sha256 65cccf47bbbc2136e9aee0c6ed4e7a0c752a19246984256b309f7c29070840b1
