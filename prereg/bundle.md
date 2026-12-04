@@ -292,3 +292,16 @@ Commit to worklog/gw_pass/gw14/ and post a short summary within about 30 minutes
 Same nine conditions. W5 next free night after that, on Boris's click. Report where runcommit, T1/T2 and W5 actually stand (built? tested? dry run?) in your summary.
 
 Standing rule holds: a WARN or FAIL stops that item only; park it and carry on.
+
+## Rulings, Fri 4 Dec 13:45 UTC (Boris's message verbatim; for this item: point 1, the GW14 re-run with purchases one booking from a ban excluded)
+
+Rulings (Fri 4 Dec, 13:45 UTC). Record verbatim.
+
+1. GW14 quick re-run (information only, same data a426aa7, same scripts): xp_v2 no-hit planner, 3 FT, gated and lifted, with purchases excluded for anyone one booking from a ban (Silva, Tavernier and any other player S12 flags at 4 cautions). Reason: both current top plans buy Silva (P(ban) ~0.32 a match); a ban inside the horizon is likely and the planner doesn't price it. This is this week's human-layer call, not a rule change.
+Report the top 3 plans from the filtered pool, gated and lifted, plus A' = Mbeumo→Gibbs-White + Calafiori→Hill, beside A (8.39 / 6.30). For the top filtered plan: GW14 xp_v2 XI, captain, vice, bench order, bank after. Post it as a short table.
+
+2. W6: name accepted.
+
+3. Planner free transfers: yes, queued after GW14. The xp_v2 planner takes the FT count from the transfer log the way the own planner does (cap 5; a missed deadline counts as a roll), prints the count with "confirm in the app", and accepts an explicit override. Tests: a rolled week, a missed deadline, the cap. Prereg first; offline tool, so no runner landing. As information, also report the cost of adding three-move plans to the search when FT >= 3.
+
+4. Candidate for later, no action now: pricing ban risk into the planner (expected missed matches from S12's rate x P(start)). Draft a one-paragraph prereg sketch when there's time.
