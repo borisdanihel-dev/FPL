@@ -8,3 +8,6 @@ projection_log.csv text eol=crlf
 
 # the database is binary: never diffed, never merged
 fpl.sqlite binary
+
+# the historical inputs (prereg/histrepo.md): stored and checked out byte for byte, on every platform
+hist/** -text
