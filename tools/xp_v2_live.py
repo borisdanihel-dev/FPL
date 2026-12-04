@@ -336,7 +336,7 @@ def main(argv=None):
     utf8_console()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default=os.path.join(os.path.dirname(ROOT), "FPL-data"))
-    ap.add_argument("--hist", default=os.path.join(ROOT, "historical"), help="the root holding 2025-26/ and 2026-27/")
+    ap.add_argument("--hist", default=os.path.join(ROOT, "hist"), help="the root holding 2025-26/ and 2026-27/")
     ap.add_argument("--out", default=os.path.join(ROOT, "tools", "out", "xp_v2_live"))
     a = ap.parse_args(argv)
     os.makedirs(a.out, exist_ok=True)

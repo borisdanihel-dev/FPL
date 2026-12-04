@@ -29,7 +29,7 @@ import sys
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HIST = os.path.join(HERE, "historical")
+HIST = os.path.join(HERE, "hist")
 SEASONS = ("2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26")
 REPRODUCE = ("2024-25", "2025-26")
 LAST_REGULAR_EVENT = 38

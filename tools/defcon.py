@@ -293,7 +293,7 @@ def test_2526(hist_dir, out=print, first=5, last=None, odds_file=None, seed=SEED
 def main(argv=None):
     utf8_console()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--hist", default=os.path.join(ROOT, "historical", "2025-26"))
+    ap.add_argument("--hist", default=os.path.join(ROOT, "hist", "2025-26"))
     ap.add_argument("--odds", default=None, help="football-data CSV (default: S5's 2025/26 file)")
     ap.add_argument("--out", default=os.path.join(ROOT, "tools", "out", "defcon"))   # one folder per tool: its run.txt
     ap.add_argument("--first", type=int, default=5)

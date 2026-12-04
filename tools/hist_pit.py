@@ -13,7 +13,7 @@ gameweek instead:
   * before a player's first row he does not exist for the replay - no
     backfill from later rows.
 
-    cm = club_map("historical/2025-26")
+    cm = club_map("hist/2025-26")
     club_at(cm, pid, g)            -> club short name, or None before his first row
     players_at(c, cm, g)           -> the canonical players dict as of gameweek g
 """
@@ -118,7 +118,7 @@ def changes(cm):
 
 
 if __name__ == "__main__":
-    folder = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "historical", "2025-26")
+    folder = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "hist", "2025-26")
     cm = club_map(folder)
     ch = changes(cm)
     print(f"{folder}: {len(cm['first'])} players, rounds 1-{cm['through']}, {len(ch)} mid-season club changes")

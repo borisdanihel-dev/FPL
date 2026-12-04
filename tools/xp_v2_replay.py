@@ -570,9 +570,9 @@ def info_2627(data_dir, out=print, gws=INFO_GWS, entry=ENTRY, xp_v2_fn=xp_v2_liv
 def main(argv=None):
     utf8_console()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--hist", default=os.path.join(ROOT, "historical", "2025-26"))
-    ap.add_argument("--prior", default=os.path.join(ROOT, "historical", "2024-25"))
-    ap.add_argument("--rules", default=os.path.join(ROOT, "historical"), help="Step 10's root: 2025-26/ and 2026-27/")
+    ap.add_argument("--hist", default=os.path.join(ROOT, "hist", "2025-26"))
+    ap.add_argument("--prior", default=os.path.join(ROOT, "hist", "2024-25"))
+    ap.add_argument("--rules", default=os.path.join(ROOT, "hist"), help="Step 10's root: 2025-26/ and 2026-27/")
     ap.add_argument("--odds", default=None)
     ap.add_argument("--out", default=None, help="default tools/out/xp_v2_replay (--test) or tools/out/s6c (--s6c)")
     ap.add_argument("--first", type=int, default=FIRST)

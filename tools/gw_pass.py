@@ -355,7 +355,7 @@ def if_he_plays(data_dir, hist_root, now, res, squad, out):
 
 
 def bundle(data_dir, out=print, now=None, hist_root=None, keep=None):
-    hist_root = hist_root or os.path.join(ROOT, "historical")
+    hist_root = hist_root or os.path.join(ROOT, "hist")
     d, path = CH.newest_export(data_dir)
     log_rows = E.read_log(os.path.join(data_dir, E.LOG_PATH))
     target = d["gameweek"] + 1
@@ -486,7 +486,7 @@ def main(argv=None):
     utf8_console()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default=os.path.join(os.path.dirname(ROOT), "FPL-data"))
-    ap.add_argument("--hist", default=os.path.join(ROOT, "historical"), help="xp_v2 as tested: the root holding 2025-26/ and 2026-27/")
+    ap.add_argument("--hist", default=os.path.join(ROOT, "hist"), help="xp_v2 as tested: the root holding 2025-26/ and 2026-27/")
     ap.add_argument("--out", default=os.path.join(ROOT, "tools", "out", "gw_pass"))
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)

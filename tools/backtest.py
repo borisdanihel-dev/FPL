@@ -9,7 +9,7 @@ item S4, offline part). Standard library only; the nightly never imports it.
     python tools/backtest.py --selftest               # 400 replications, the two bars
 
 Data (read-only): --data (the FPL-data worktree: the forecast log and fpl.sqlite)
-and --hist (historical/2025-26, the vaastav CSVs). Everything written goes
+and --hist (hist/2025-26, the vaastav CSVs). Everything written goes
 under --out (tools/out by default, gitignored).
 
 Point-in-time, as pre-registered in prereg/S4.md:
@@ -864,7 +864,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default=os.path.join(os.path.dirname(ROOT), "FPL-data"),
                     help="the data branch worktree (read-only)")
-    ap.add_argument("--hist", default=os.path.join(ROOT, "historical", "2025-26"))
+    ap.add_argument("--hist", default=os.path.join(ROOT, "hist", "2025-26"))
     ap.add_argument("--out", default=os.path.join(ROOT, "tools", "out", "backtest"))   # one folder per tool: its run.txt
     ap.add_argument("--season", default="2026-27", choices=("2025-26", "2026-27"))
     ap.add_argument("--filter", default="all", choices=("all", "starters"))

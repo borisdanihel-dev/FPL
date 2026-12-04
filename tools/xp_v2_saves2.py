@@ -181,7 +181,7 @@ def main(argv=None):
     utf8_console()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--test", action="store_true", required=True)
-    ap.add_argument("--hist", default=os.path.join(ROOT, "historical"), help="the root holding 2024-25/, 2023-24/ and 2026-27/")
+    ap.add_argument("--hist", default=os.path.join(ROOT, "hist"), help="the root holding 2024-25/, 2023-24/ and 2026-27/")
     ap.add_argument("--odds", default=F.ODDS)
     ap.add_argument("--out", default=os.path.join(ROOT, "tools", "out", "xp_v2_saves2"))
     a = ap.parse_args(argv)

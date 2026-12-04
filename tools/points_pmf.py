@@ -540,9 +540,9 @@ def captain_table(squad, sums, out=print):
 def main(argv=None):
     utf8_console()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--hist", default=None, help="--test: historical/2025-26; --captain: the root holding 2025-26/ and 2026-27/")
-    ap.add_argument("--prior", default=os.path.join(ROOT, "historical", "2024-25"))
-    ap.add_argument("--rules", default=os.path.join(ROOT, "historical"))
+    ap.add_argument("--hist", default=None, help="--test: hist/2025-26; --captain: the root holding 2025-26/ and 2026-27/")
+    ap.add_argument("--prior", default=os.path.join(ROOT, "hist", "2024-25"))
+    ap.add_argument("--rules", default=os.path.join(ROOT, "hist"))
     ap.add_argument("--odds", default=None)
     ap.add_argument("--data", default=os.path.join(os.path.dirname(ROOT), "FPL-data"))
     ap.add_argument("--out", default=os.path.join(ROOT, "tools", "out", "points_pmf"))
@@ -565,12 +565,12 @@ def main(argv=None):
         if a.test:
             rescored_csv = os.path.join(a.out, "rescored_2025-26.csv")
             rescored = XR.rescore(a.rules, rescored_csv, say=out)
-            test_2526(a.hist or os.path.join(ROOT, "historical", "2025-26"), a.prior, out, odds_file=a.odds, first=a.first,
+            test_2526(a.hist or os.path.join(ROOT, "hist", "2025-26"), a.prior, out, odds_file=a.odds, first=a.first,
                       last=a.last, rescored=rescored)
             name = "points_pmf_2025-26.txt"
             run.wrote(rescored_csv)
         else:
-            res = XL.live(a.data, a.hist or os.path.join(ROOT, "historical"))
+            res = XL.live(a.data, a.hist or os.path.join(ROOT, "hist"))
             out(f"CAPTAIN TABLE  GW{res['target']} (S14, information only): the PMF of xp_v2 as tested for our 15")
             captain_table(CH.my_squad(res["d"]), live_pmfs(res), out)
             name = f"captain_gw{res['target']}.txt"

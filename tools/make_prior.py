@@ -92,7 +92,7 @@ def render(state):
 def main(argv=None):
     utf8_console()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--hist", default=os.path.join(ROOT, "historical"))
+    ap.add_argument("--hist", default=os.path.join(ROOT, "hist"))
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--check", action="store_true", help="regenerate in memory and compare with --out byte for byte")
     a = ap.parse_args(argv)

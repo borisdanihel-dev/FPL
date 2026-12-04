@@ -344,8 +344,8 @@ def test_2526(hist_dir, prior_dir, out=print, first=5, last=None, odds_file=None
 def main(argv=None):
     utf8_console()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--hist", default=os.path.join(ROOT, "historical", "2025-26"))
-    ap.add_argument("--prior", default=os.path.join(ROOT, "historical", "2024-25"))
+    ap.add_argument("--hist", default=os.path.join(ROOT, "hist", "2025-26"))
+    ap.add_argument("--prior", default=os.path.join(ROOT, "hist", "2024-25"))
     ap.add_argument("--odds", default=None)
     ap.add_argument("--out", default=os.path.join(ROOT, "tools", "out", "shares"))   # one folder per tool: its run.txt
     ap.add_argument("--first", type=int, default=5)
