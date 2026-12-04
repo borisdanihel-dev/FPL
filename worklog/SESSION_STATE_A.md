@@ -37,6 +37,10 @@ every item, before the push. A fresh session reads `CLAUDE.md`,
     - S8d (the name is the session's proposal) is queued after GW14: the xp_v2 planner's FT count from the
       transfer log, an override, tests, and the cost of three-move plans as information;
     - ban risk in the planner is a later candidate: a one-paragraph prereg sketch when there is time.
+  - **GW14 decision** (Boris, 14:10 UTC; `e897623`, `worklog/gw_pass/gw14/gw14_decision.md`, for grading):
+    - plan A', Mbeumo -> Gibbs-White and Calafiori -> Hill, roll 1, no chip;
+    - XI and bench as the gated xp_v2 pick; captain Hill, vice Muharemović;
+    - S8d name accepted.
   - **Weekend tools task from 28 Nov** (S7 and bb_timing GW13-19 on Monday's data): overtaken by GW13 passing; the
     GW14 pass covers S7 and bb_timing.
 - (Earlier) **NOW (Fri 27 Nov, ~04:00 UTC; latest update Sat 28 Nov 10:49 UTC): the GW12 deadline pass** (deadline today
