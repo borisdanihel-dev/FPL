@@ -462,3 +462,31 @@ Standing rule holds: a WARN or FAIL stops that item only; park it and carry on.
   advance approval; it lands on Boris's click"). The session merges runcommit itself tonight only if all nine
   checks of BUILD_PLAN.md Part B hold: the eight of 16:25 UTC and point 2's scope check, run against the
   rebased diff. If any fails, it does not merge; the question is parked and the next free night applies.
+
+## Rulings, Fri 4 Dec 12:35 UTC (Boris's message verbatim; for this item: point 3, runcommit re-approved in advance for Sat 5 Dec 19:30–21:00 UTC, first, under the same nine conditions)
+
+Rulings (Fri 4 Dec, 12:35 UTC). Record verbatim.
+
+Context: the last session stopped Sat 28 Nov ~11:50 UTC while Boris was away. Nothing landed after that (runcommit, T1/T2 and W5 are all still pending). Boris missed the GW13 deadline: his team carried over with 0 transfers, so he has 3 free transfers for GW14 (bank 0.5). GW14 deadline: Sat 5 Dec 11:00 UTC. The freeze is in force (tools and worklog only; no runner pushes).
+
+1. GW14 pass (information only), on data 9a8984d (Fri 04:17 UTC) or newer, from clean master. Run the full bundle with the historical files so the xp_v2 no-hit planner (the transfer default) runs with 3 FT. Report:
+a. The xp_v2 planner's top plans and roll, gated and lifted (Thiago back from suspension: he has no forecast because of the 45-minute gate; give an if-he-plays line for him).
+b. Named plans, each with its six-week decayed score, GW14 xp_v2 XI, captain and bench order:
+   A = Mbeumo→Barnes (NEW) + Calafiori→Hill (BOU), roll 1;
+   B = A + Rogers→Wirtz (LIV);
+   C = Mbeumo→Wirtz + Calafiori→Hill, roll 1;
+   D = roll all.
+c. Clean-sheet flattening for Hill and for any DEF the planner buys.
+d. S7 on the current 15 and after plan A, plus bb_timing after plan A (is GW15 still the BB week?).
+e. Flags: status and news for our 15 and for Barnes, Hill and Wirtz; caution counts (De Cuyper, Groß and Thiago are on 4).
+f. Mbeumo's P(start) of 0.50 is real (Pochettino has benched him), not an artefact. Don't lift it.
+Commit to worklog/gw_pass/gw14/ and post a short summary within about 30 minutes.
+
+2. Saturday's nightly is the last data before the deadline. If it hasn't committed by 08:00 UTC Sat and you're still running, use the recovery-dispatch rules (in force since 27 Nov) to dispatch one run, no later than 09:00 UTC.
+
+3. Landings resume after the GW14 deadline. The earlier advance approvals named dates that have passed, so Boris re-approves:
+- runcommit in advance for Sat 5 Dec, 19:30–21:00 UTC, first;
+- T1/T2 after it the same night, else the next free night.
+Same nine conditions. W5 next free night after that, on Boris's click. Report where runcommit, T1/T2 and W5 actually stand (built? tested? dry run?) in your summary.
+
+Standing rule holds: a WARN or FAIL stops that item only; park it and carry on.
