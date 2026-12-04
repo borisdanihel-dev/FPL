@@ -29,7 +29,7 @@ every item, before the push. A fresh session reads `CLAUDE.md`,
     - branch `w3tie-v2` `b81310e`, local only;
     - 892 OK on Sat 28; m03 and m04 red (Fri 27);
     - not done: the report draft committed, the verifier, the dry run, and the rebase onto the merged master.
-  - **W5** (the next free night after, on Boris's click): rulings only; no design pin, no code.
+  - **W5** (the next free night after, on Boris's click, not before Mon 7 Dec; 20:45 ruling): rulings only; no design pin, no code.
   - **Rulings of 13:45 UTC** (verbatim in `bundle.md`, `W6.md` and the new `S8d.md`; `d835dba`):
     - the GW14 re-run without purchases one booking from a ban is DONE (`7f03c71`): A' = Mbeumo -> Gibbs-White +
       Calafiori -> Hill is top, 9.18 gated / 6.81 lifted;
@@ -70,11 +70,18 @@ every item, before the push. A fresh session reads `CLAUDE.md`,
     - histtests (the name is the session's proposal): `test_S4`, `test_S5` and `test_W3` read `hist/`. It is a
       runner change: prereg, dry run, a landing night after runcommit and T1/T2, Boris's click. Report that the
       tests are offline and deterministic, and the time they add to the gate. W5 holds the next free night after
-      runcommit and T1/T2 (12:35 ruling), so the night for histtests is open.
+      runcommit and T1/T2 (12:35 ruling); the 20:45 ruling puts histtests after W5.
     - S8d: starts after Saturday's landings and lands before Fri 11 Dec 07:30 UTC; offline, the histrepo path.
       Tests: a rolled week, a missed deadline, the cap of 5. The GW15 deadline message (Sat 12 Dec 08:00 UTC)
       should take the FT count from the tool itself.
     - The block about PRs #37-#40 belongs to another project: nothing applied, nothing further recorded.
+  - **Rulings of 20:45 UTC** (verbatim in `prereg/runcommit.md`, `W3fix.md`, `W5.md`, `histtests.md` and `S8d.md`):
+    - Order: runcommit and T1/T2 (Sat 5 Dec, advance-approved), then W5, then histtests. W5 and histtests land on
+      Boris's click, not before he is back (Mon 7 Dec). Neither blocks S8d.
+    - S8d stays offline with no nightly change: the scheduled deadline message runs `gw_pass` itself.
+      `planner_live` takes the FT count from the transfer log (cap 5, a missed deadline counts as a roll),
+      prints it with "confirm in the app" and accepts an override; `gw_pass` passes it through and shows it.
+      Tests: a rolled week, a missed deadline, the cap.
   - **Weekend tools task from 28 Nov** (S7 and bb_timing GW13-19 on Monday's data): overtaken by GW13 passing; the
     GW14 pass covers S7 and bb_timing.
 - (Earlier) **NOW (Fri 27 Nov, ~04:00 UTC; latest update Sat 28 Nov 10:49 UTC): the GW12 deadline pass** (deadline today

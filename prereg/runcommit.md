@@ -490,3 +490,9 @@ Commit to worklog/gw_pass/gw14/ and post a short summary within about 30 minutes
 Same nine conditions. W5 next free night after that, on Boris's click. Report where runcommit, T1/T2 and W5 actually stand (built? tested? dry run?) in your summary.
 
 Standing rule holds: a WARN or FAIL stops that item only; park it and carry on.
+
+## Rulings, Fri 4 Dec 20:45 UTC (Boris's message verbatim, received at 20:47 UTC by the clock (the session's first `date -u` after it: 20:47:15); for this item: point 1, the order confirmed: runcommit first on Sat 5 Dec, advance-approved; no change)
+
+Rulings (Fri 4 Dec, 20:45 UTC). Record verbatim.
+1. Order confirmed: runcommit and T1/T2 (Sat 5 Dec, advance-approved), then W5, then histtests. W5 and histtests each land on Boris's click, so not before he's back (Mon 7 Dec). Neither blocks S8d.
+2. S8d stays in the offline tools, with no nightly change: the scheduled deadline message runs gw_pass itself. Scope: planner_live plans with the free-transfer count taken from the transfer log (cap 5; a missed deadline counts as a roll), not a fixed 1. It prints the count with "confirm in the app" and accepts an explicit override. gw_pass passes the count through and shows it. Tests as ruled: a rolled week, a missed deadline, the cap.

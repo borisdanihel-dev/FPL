@@ -32,3 +32,12 @@ Rulings (Fri 4 Dec, 20:15 UTC). Record verbatim.
 6. The block about PRs #37–#40 / decisions #41–#42 belongs to another project (pasted by mistake). Right call to apply nothing; nothing to record beyond that.
 
 No re-tuning after viewing results.
+
+## Rulings, Fri 4 Dec 20:45 UTC (Boris's message verbatim, received at 20:47 UTC by the clock (the session's first `date -u` after it: 20:47:15); for this item: point 1: histtests after W5, on Boris's click, not before Mon 7 Dec)
+
+Rulings (Fri 4 Dec, 20:45 UTC). Record verbatim.
+1. Order confirmed: runcommit and T1/T2 (Sat 5 Dec, advance-approved), then W5, then histtests. W5 and histtests each land on Boris's click, so not before he's back (Mon 7 Dec). Neither blocks S8d.
+2. S8d stays in the offline tools, with no nightly change: the scheduled deadline message runs gw_pass itself. Scope: planner_live plans with the free-transfer count taken from the transfer log (cap 5; a missed deadline counts as a roll), not a fixed 1. It prints the count with "confirm in the app" and accepts an explicit override. gw_pass passes the count through and shows it. Tests as ruled: a rolled week, a missed deadline, the cap.
+
+- **Effect here:** the order is runcommit and T1/T2, then W5, then histtests. histtests lands on Boris's
+  click, not before Mon 7 Dec, and does not block S8d. This settles the open night under Status above.

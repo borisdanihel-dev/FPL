@@ -50,3 +50,15 @@ Rulings (Fri 4 Dec, 20:15 UTC). Record verbatim.
   the count from the transfer log and prints it with "confirm in the app". The nightly imports neither tool, so
   no runner file will carry the count. If the 08:00 UTC message is meant to come from a runner run, that is a
   question for the chat before the design is pinned.
+
+## Rulings, Fri 4 Dec 20:45 UTC (Boris's message verbatim, received at 20:47 UTC by the clock (the session's first `date -u` after it: 20:47:15); for this item: point 2, the scope; point 1, S8d is blocked by neither W5 nor histtests)
+
+Rulings (Fri 4 Dec, 20:45 UTC). Record verbatim.
+1. Order confirmed: runcommit and T1/T2 (Sat 5 Dec, advance-approved), then W5, then histtests. W5 and histtests each land on Boris's click, so not before he's back (Mon 7 Dec). Neither blocks S8d.
+2. S8d stays in the offline tools, with no nightly change: the scheduled deadline message runs gw_pass itself. Scope: planner_live plans with the free-transfer count taken from the transfer log (cap 5; a missed deadline counts as a roll), not a fixed 1. It prints the count with "confirm in the app" and accepts an explicit override. gw_pass passes the count through and shows it. Tests as ruled: a rolled week, a missed deadline, the cap.
+
+- **Effect here:** this answers the question under the 20:15 ruling. The deadline message runs `gw_pass`
+  itself, so the count comes from the offline tools and the nightly does not change. The scope is the one
+  above: `planner_live` takes the count from the transfer log (cap 5, a missed deadline counts as a roll),
+  prints it with "confirm in the app" and accepts an explicit override; `gw_pass` passes the count through
+  and shows it. The design and the tests are pinned here before any code.
