@@ -1,0 +1,45 @@
+S7 CHIP CALCULATOR ON THE POST-TRANSFER SQUADS  GW14 (Boris, rulings of Fri 4 Dec 12:35 UTC, point 1d); information, read-only, no tool change
+  data a426aa7, export fpl_export_gw13_2026-12-04.json.gz; code debd503 (modified tracked files 0); script sha256 73566a155d8ba8e835e1e5e8a08851017f243321d331ec0a0e24d34cb9d4704d; generated 2026-12-04 12:46 UTC
+  method: tools/chips.py live() unchanged, with my_squad() returning the 15 after the transfer(s) (each
+  incoming player in the outgoing player's slot, selling price = today's price). xP source as the bundle: own.
+  Free Hit budget: bank after + selling prices = the export's £99.8m (bank now 0.5), so unchanged.
+  The FREE HIT SCREEN that live() prints last reads the export's squad, not my_squad(): cut from the candidates.
+  control: the current 15 through the same path vs the bundle's S7 section: 25 of 25 lines equal (25 printed)
+
+==============================================================================================================
+A plan A   bank after 1.9; clubs at 3: BHA
+==============================================================================================================
+  the 15: Verbruggen (BHA, a), Van Hecke (TOT, a), Gabriel (ARS, a), De Cuyper (BHA, a), Muharemović (LEE, a), Rogers (CHE, a), Barnes (NEW, a), Groß (BHA, a), Rudoni (COV, a), Haaland (MCI, a), Barry (EVE, a), Kelleher (BRE, a), Hill (BOU, a), Slater (HUL, a), Thiago (BRE, a)
+CHIP CALCULATOR  export fpl_export_gw13_2026-12-04.json.gz (GW13 played), next GW14, chips left: BB, FH; budget £99.8m = bank + selling prices
+  xP source: own - the recorded row for GW14 where the log holds one, else the own
+  formula on each week's real fixtures from the fixtures table, GW14-GW19 (no proxy weeks).
+  GW14 has own rows: a player through the gate with no own row counts 0 that week, never the formula (W3fix Ruling 3): 0 in this export.
+  Every Free Hit value: no transfers assumed (our 15 held fixed; an upper bound).
+
+    GW     metric    V_BB    V_FH  ours XI   FH XI   V(none)  V(BB)  V(FH)  V(BB+FH)   action with all chips
+    14        own    2.74    2.07    17.95   20.02        0.00       3.17       3.57       6.67   HOLD
+    15  own-model    2.85    3.32    16.42   19.74        0.00       3.17       3.57       6.67   HOLD
+    16  own-model    2.91    2.64    17.71   20.35        0.00       3.17       3.57       6.67   HOLD
+    17  own-model    3.17    3.57    17.07   20.64        0.00       3.17       3.57       6.67   PLAY FH
+    18  own-model    3.10    3.26    17.38   20.64        0.00       3.10       3.26       6.13   PLAY FH
+    19  own-model    2.88    3.96    16.95   20.92        0.00       2.88       0.00       2.88   PLAY BB
+
+  NEXT GAMEWEEK GW14: HOLD   (margin over the best other action +0.36 xP)
+  residuals by position (2026/27 own, graded gameweeks): GK n=187, DEF n=924, MID n=1196, FWD n=255
+  uncertainty: 1000 residual resamples by position (XIs held fixed): margin of HOLD over the best other action 90% [-12.87, +14.78], same action in 66%
+
+  BENCH PREP for GW19: one transfer per bench slot, same position, within bank + selling price (bench counts 1.0 in a BB week)
+    Rogers            1.14 -> Wirtz             2.70 (£7.8m, LIV)  gain +1.57
+    Van Hecke         0.92 -> Ajer              1.69 (£4.6m, BRE)  gain +0.77
+    Thiago            0.00 -> Isak              1.63 (£9.5m, LIV)  gain +1.63
+    Verbruggen        1.30 -> Roefs             1.66 (£4.8m, SUN)  gain +0.36
+
+==============================================================================================================
+GW14 SUMMARY (own xP; margin over the best other action; 90% interval of 1000 residual resamples, XIs fixed)
+==============================================================================================================
+  squad       GW14 action    V_BB   margin   90% interval        same   GW14 value of:   HOLD  PLAY BB  PLAY FH
+  current 15  HOLD           2.45    +0.15   [-15.79, +15.45]     63%                    7.64     7.49     6.98
+  A           HOLD           2.74    +0.36   [-12.87, +14.78]     66%                    6.67     6.31     5.24
+  value of an action = its chip's GW14 value + V(GW15, the chips left after it); HOLD = V(GW15, BB+FH).
+  The interval re-runs the induction on each resample with fresh noise in every week, so HOLD takes the best
+  of the later noisy weeks: a play-now action carries the long lower tail, HOLD the long upper one.

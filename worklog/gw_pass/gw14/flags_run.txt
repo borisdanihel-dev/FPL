@@ -1,0 +1,9 @@
+tool: worklog/gw_pass/gw14/flags.py
+args: --code C:/GIT/FPL --data C:\Users\Boris\AppData\Local\Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/gw14_data --csv C:\Users\Boris\AppData\Local\Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/gw14/out/bundle/xp_v2_all.csv --out C:\Users\Boris\AppData\Local\Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/gw14/out/flags
+commit: debd503e8237ef40716e4acd48438da833caea92
+modified tracked files at the run: 0
+start_utc: 2026-12-04T12:46:46+00:00
+end_utc: 2026-12-04T12:46:47+00:00
+duration_s: 1
+outputs:
+  flags.txt  sha256 39be3ce2ebb9c07f72c3d4204169c79958ebe5af5407f1360007674c8da5f3e5

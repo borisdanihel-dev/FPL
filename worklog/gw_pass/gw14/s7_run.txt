@@ -1,0 +1,9 @@
+tool: worklog/gw_pass/gw14/s7_post_transfer.py
+args: --code C:/GIT/FPL --data C:\Users\Boris\AppData\Local\Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/gw14_data --bundle C:\Users\Boris\AppData\Local\Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/gw14/out/bundle/gw14_pass.txt --out C:\Users\Boris\AppData\Local\Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/gw14/out/s7 --squad A plan A=Mbeumo:MUN>Barnes:NEW,Calafiori:ARS>Hill:BOU
+commit: debd503e8237ef40716e4acd48438da833caea92
+modified tracked files at the run: 0
+start_utc: 2026-12-04T12:46:42+00:00
+end_utc: 2026-12-04T12:46:46+00:00
+duration_s: 4
+outputs:
+  s7_post_transfer.txt  sha256 721a6b529132845ce0e917e732d866dc386352648f573ebabaeefd99130f1611

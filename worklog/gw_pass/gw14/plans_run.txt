@@ -1,0 +1,9 @@
+tool: worklog/gw_pass/gw14/plans.py
+args: --code C:/GIT/FPL --data C:\Users\Boris\AppData\Local\Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/gw14_data --hist C:/GIT/FPL/historical --out C:\Users\Boris\AppData\Local\Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/gw14/out/plans
+commit: debd503e8237ef40716e4acd48438da833caea92
+modified tracked files at the run: 0
+start_utc: 2026-12-04T12:45:56+00:00
+end_utc: 2026-12-04T12:46:41+00:00
+duration_s: 45
+outputs:
+  plans.txt  sha256 e608f675ff687d8b8ec2210310c299496d8c0639fa61c2a18f1774020cc27a35

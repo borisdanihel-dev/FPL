@@ -1,0 +1,10 @@
+tool: tools/gw_pass.py
+args: --data C:\Users\Boris\AppData\Local\Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/gw14_data --hist C:/GIT/FPL/historical --out C:\Users\Boris\AppData\Local\Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/gw14/out/bundle
+commit: debd503e8237ef40716e4acd48438da833caea92
+modified tracked files at the run: 0
+start_utc: 2026-12-04T12:44:01+00:00
+end_utc: 2026-12-04T12:45:42+00:00
+duration_s: 101
+outputs:
+  gw14_pass.txt  sha256 994a6a92b06fb8cec75070457555aa9a573764e5c13fa8e7dcc3f7168cb7568d
+  xp_v2_all.csv  sha256 d59e6383cab03852a3658fb01d84394519c21e71b8322de6e7433a7765d5feb1

@@ -1,0 +1,102 @@
+GW14 PLANS (Boris, rulings of Fri 4 Dec 12:35 UTC, points 1a-1c); information, read-only, no tool change
+  data a426aa7, export fpl_export_gw13_2026-12-04.json.gz (generated 2026-12-04T10:49:49+00:00); code debd503 (modified tracked files 0); script sha256 735fde00b48f; generated 2026-12-04 12:46 UTC
+  matrix: xp_v2 horizon GW14-19 (builder.live_matrix; odds odds_2026-12-04T1049Z.json.gz where they price the fixture, else the fallback); score: S8's evaluate, 3 free transfers, no hits, decay 0.85, Boris's schedule (1.5, 1.0, 0.6, 0.3); bank 0.5
+  check: this script's gated matrix equals the planner's: True
+  check: the Thiago lift moves no other player's value: True
+  THIAGO (BRE FWD, selling 7.7): status a, chance 100, minutes in the last four 22, news ""
+    gated: no xp_v2 (the 45-minute gate). IF HE PLAYS (P(start) 1.0, chance 1.0): GW14 4.32, GW15 4.38, GW16 5.14, GW17 5.32, GW18 5.28, GW19 6.42
+  MBEUMO (MUN): model P(start) 0.50 (point 1f: real, not lifted); xp_v2 GW14 3.44, GW15 3.22, GW16 2.71, GW17 3.00, GW18 3.09, GW19 2.68
+
+  PLANNER, GATED (Thiago 0): 38498 plans
+        #  score   gain lostFT   weekly dxP GW14-19            plan
+        1  10.39  11.29   0.90    +4.1  +1.8  +2.8  +2.3  +2.3  +2.4   Mbeumo -> Gibbs-White (NFO, 7.9); Calafiori -> Silva (BOU, 5.2)
+        2  10.27  11.17   0.90    +5.2  -0.3  +3.4  +2.1  +2.5  +2.7   Van Hecke -> Silva (BOU, 5.2); Calafiori -> Hill (BOU, 5.8)
+        3   9.94  10.84   0.90    +3.7  +1.4  +3.1  +2.2  +2.1  +2.7   Mbeumo -> Ødegaard (ARS, 6.6); Calafiori -> Silva (BOU, 5.2)
+        4   9.60  10.50   0.90    +4.2  +1.7  +1.9  +1.9  +2.4  +2.4   Mbeumo -> Barnes (NEW, 6.2); Calafiori -> Silva (BOU, 5.2)
+        5   9.54  10.44   0.90    +3.9  +1.5  +2.4  +1.8  +2.3  +2.8   Mbeumo -> Szoboszlai (LIV, 6.8); Calafiori -> Silva (BOU, 5.2)
+        6   9.32  10.22   0.90    +3.8  +1.5  +2.3  +1.8  +2.2  +2.8   Mbeumo -> Wirtz (LIV, 7.8); Calafiori -> Silva (BOU, 5.2)
+        7   9.32  10.22   0.90    +4.0  +0.7  +3.2  +1.7  +1.7  +3.1   Van Hecke -> Silva (BOU, 5.2); Calafiori -> Murillo (NFO, 5.5)
+        8   9.30  10.20   0.90    +4.7  -0.7  +3.5  +1.6  +2.2  +3.3   Van Hecke -> Silva (BOU, 5.2); Calafiori -> Elvedi (LEE, 4.5)
+        9   9.19  10.09   0.90    +4.8  -0.8  +3.5  +1.5  +2.1  +3.3   Van Hecke -> Silva (BOU, 5.2); Calafiori -> Justin (LEE, 4.6)
+       10   9.18  10.08   0.90    +3.6  +1.7  +2.5  +2.1  +2.0  +2.1   Mbeumo -> Gibbs-White (NFO, 7.9); Calafiori -> Hill (BOU, 5.8)
+     6363   0.00   0.00   0.00    +0.0  +0.0  +0.0  +0.0  +0.0  +0.0   roll
+
+  PLANNER, LIFTED (Thiago if he plays, P(start) 1.0): 38498 plans
+        #  score   gain lostFT   weekly dxP GW14-19            plan
+        1   8.55   9.45   0.90    +4.3  -0.8  +3.4  +1.5  +2.3  +2.7   Van Hecke -> Silva (BOU, 5.2); Calafiori -> Hill (BOU, 5.8)
+        2   8.02   8.92   0.90    +3.2  +1.2  +2.6  +1.3  +1.8  +2.3   Mbeumo -> Gibbs-White (NFO, 7.9); Calafiori -> Silva (BOU, 5.2)
+        3   7.75   8.65   0.90    +3.8  -1.0  +3.5  +1.0  +2.0  +3.3   Van Hecke -> Silva (BOU, 5.2); Calafiori -> Elvedi (LEE, 4.5)
+        4   7.69   8.59   0.90    +3.9  -1.0  +3.5  +0.9  +1.9  +3.3   Van Hecke -> Silva (BOU, 5.2); Calafiori -> Justin (LEE, 4.6)
+        5   7.61   8.51   0.90    +2.9  +0.8  +2.9  +1.3  +1.7  +2.7   Mbeumo -> Ødegaard (ARS, 6.6); Calafiori -> Silva (BOU, 5.2)
+        6   7.60   8.50   0.90    +3.1  +0.3  +3.2  +1.1  +1.5  +3.1   Van Hecke -> Silva (BOU, 5.2); Calafiori -> Murillo (NFO, 5.5)
+        7   7.51   8.41   0.90    +3.3  +1.1  +1.9  +1.2  +1.9  +2.4   Mbeumo -> Barnes (NEW, 6.2); Calafiori -> Silva (BOU, 5.2)
+        8   7.38   8.28   0.90    +3.0  +0.9  +2.2  +1.2  +1.8  +2.8   Mbeumo -> Szoboszlai (LIV, 6.8); Calafiori -> Silva (BOU, 5.2)
+        9   7.16   8.06   0.90    +2.9  +0.9  +2.1  +1.2  +1.7  +2.8   Mbeumo -> Wirtz (LIV, 7.8); Calafiori -> Silva (BOU, 5.2)
+       10   6.93   7.83   0.90    +3.0  +0.4  +2.6  +1.2  +1.9  +2.1   Mbeumo -> Tavernier (BOU, 6.9); Calafiori -> Silva (BOU, 5.2)
+     3428   0.00   0.00   0.00    +0.0  +0.0  +0.0  +0.0  +0.0  +0.0   roll
+
+  NAMED PLANS (point 1b), 3 free transfers, no hits
+  A = Mbeumo -> Barnes (NEW, 6.2); Calafiori -> Hill (BOU, 5.8); bank after 1.9
+    gated  score   8.39  gain   9.29  lostFT 0.90  weekly  +3.7  +1.6  +1.6  +1.7  +2.1  +2.1   planner rank 20
+    lifted score   6.30  gain   7.20  lostFT 0.90  weekly  +2.8  +1.0  +1.6  +1.0  +1.6  +2.1   planner rank 31
+    GW14 XI gated (4-4-2, XI + captain 59.89): Verbruggen 3.21, Hill 6.03, Muharemović 5.70, Gabriel 5.16, De Cuyper 4.98, Barnes 5.03, Groß 4.86, Rogers 4.45, Rudoni 4.32, Haaland 5.26, Barry 4.85
+      captain Hill 6.03, vice Muharemović 5.70; bench: Kelleher (GK) 2.51, 1. Van Hecke 4.28, 2. Slater 3.18, 3. Thiago 0.00
+    GW14 XI lifted (4-3-3, XI + captain 59.90): Verbruggen 3.21, Hill 6.03, Muharemović 5.70, Gabriel 5.16, De Cuyper 4.98, Barnes 5.03, Groß 4.86, Rogers 4.45, Haaland 5.26, Barry 4.85, Thiago 4.32
+      captain Hill 6.03, vice Muharemović 5.70; bench: Kelleher (GK) 2.51, 1. Rudoni 4.32, 2. Van Hecke 4.28, 3. Slater 3.18
+  B = Mbeumo -> Barnes (NEW, 6.2); Calafiori -> Hill (BOU, 5.8); Rogers -> Wirtz (LIV, 7.8); bank after 2.1
+    gated  score   6.99  gain   8.89  lostFT 1.90  weekly  +3.9  +2.1  +1.0  +1.2  +1.5  +2.4   planner rank -
+    lifted score   4.89  gain   6.79  lostFT 1.90  weekly  +3.0  +1.4  +1.0  +0.5  +1.0  +2.4   planner rank -
+    GW14 XI gated (4-4-2, XI + captain 60.11): Verbruggen 3.21, Hill 6.03, Muharemović 5.70, Gabriel 5.16, De Cuyper 4.98, Barnes 5.03, Groß 4.86, Wirtz 4.67, Rudoni 4.32, Haaland 5.26, Barry 4.85
+      captain Hill 6.03, vice Muharemović 5.70; bench: Kelleher (GK) 2.51, 1. Van Hecke 4.28, 2. Slater 3.18, 3. Thiago 0.00
+    GW14 XI lifted (4-3-3, XI + captain 60.11): Verbruggen 3.21, Hill 6.03, Muharemović 5.70, Gabriel 5.16, De Cuyper 4.98, Barnes 5.03, Groß 4.86, Wirtz 4.67, Haaland 5.26, Barry 4.85, Thiago 4.32
+      captain Hill 6.03, vice Muharemović 5.70; bench: Kelleher (GK) 2.51, 1. Rudoni 4.32, 2. Van Hecke 4.28, 3. Slater 3.18
+  C = Mbeumo -> Wirtz (LIV, 7.8); Calafiori -> Hill (BOU, 5.8); bank after 0.3
+    gated  score   8.11  gain   9.01  lostFT 0.90  weekly  +3.3  +1.3  +2.0  +1.6  +1.9  +2.5   planner rank 27
+    lifted score   5.95  gain   6.85  lostFT 0.90  weekly  +2.4  +0.7  +1.9  +1.0  +1.4  +2.5   planner rank 41
+    GW14 XI gated (4-4-2, XI + captain 59.53): Verbruggen 3.21, Hill 6.03, Muharemović 5.70, Gabriel 5.16, De Cuyper 4.98, Groß 4.86, Wirtz 4.67, Rogers 4.45, Rudoni 4.32, Haaland 5.26, Barry 4.85
+      captain Hill 6.03, vice Muharemović 5.70; bench: Kelleher (GK) 2.51, 1. Van Hecke 4.28, 2. Slater 3.18, 3. Thiago 0.00
+    GW14 XI lifted (4-3-3, XI + captain 59.54): Verbruggen 3.21, Hill 6.03, Muharemović 5.70, Gabriel 5.16, De Cuyper 4.98, Groß 4.86, Wirtz 4.67, Rogers 4.45, Haaland 5.26, Barry 4.85, Thiago 4.32
+      captain Hill 6.03, vice Muharemović 5.70; bench: Kelleher (GK) 2.51, 1. Rudoni 4.32, 2. Van Hecke 4.28, 3. Slater 3.18
+  D = roll all; bank after 0.5
+    gated  score   0.00  gain   0.00  lostFT 0.00  weekly  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0   planner rank 6363
+    lifted score   0.00  gain   0.00  lostFT 0.00  weekly  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0   planner rank 3428
+    GW14 XI gated (4-4-2, XI + captain 56.22): Verbruggen 3.21, Muharemović 5.70, Gabriel 5.16, De Cuyper 4.98, Van Hecke 4.28, Groß 4.86, Rogers 4.45, Rudoni 4.32, Mbeumo 3.44, Haaland 5.26, Barry 4.85
+      captain Muharemović 5.70, vice Haaland 5.26; bench: Kelleher (GK) 2.51, 1. Calafiori 3.42, 2. Slater 3.18, 3. Thiago 0.00
+    GW14 XI lifted (4-3-3, XI + captain 57.10): Verbruggen 3.21, Muharemović 5.70, Gabriel 5.16, De Cuyper 4.98, Van Hecke 4.28, Groß 4.86, Rogers 4.45, Rudoni 4.32, Haaland 5.26, Barry 4.85, Thiago 4.32
+      captain Muharemović 5.70, vice Haaland 5.26; bench: Kelleher (GK) 2.51, 1. Mbeumo 3.44, 2. Calafiori 3.42, 3. Slater 3.18
+
+BB TIMING (point 1d): the Bench Boost value each week with the squad held from GW14 (the four outside xp_v2's best XI: planner_live.bb_value minus S8's xi_value; no later transfers, an upper bound on doing nothing)
+  current 15    gated  GW14  9.11  GW15  9.48  GW16  9.99  GW17 10.04  GW18 10.16  GW19 10.41   best GW19; GW15 - GW14 +0.37
+  current 15    lifted GW14 12.54  GW15 13.12  GW16 14.10  GW17 14.03  GW18 14.22  GW19 14.46   best GW19; GW15 - GW14 +0.57
+  after plan A  gated  GW14  9.97  GW15 10.35  GW16 11.37  GW17 11.64  GW18 11.28  GW19 11.78   best GW19; GW15 - GW14 +0.38
+  after plan A  lifted GW14 14.29  GW15 14.59  GW16 15.48  GW17 16.33  GW18 15.83  GW19 15.84   best GW17; GW15 - GW14 +0.31
+
+CLEAN-SHEET FLATTENING (point 1c; only P(cs) flattened GW14-19, every team): (A) realised 2026/27 clean-sheet rate before the deadline; (B) the mean of the model's own P(cs) over GW14-19
+  GATED: defenders = Hill and every DEF bought by the planner's top 10
+    player         club  GW14 as is  flat A  flat B   6-wk sum  flat A  flat B   model P(cs) GW14-19; (A); (B)
+    Silva          BOU         6.29    6.03    5.92      34.66   35.34   34.66   0.45 0.14 0.44 0.40 0.35 0.37; 0.38 (5 of 13); 0.36
+    Hill           BOU         6.03    5.78    5.66      33.27   33.95   33.27   0.45 0.14 0.44 0.40 0.35 0.37; 0.38 (5 of 13); 0.36
+    Elvedi         LEE         5.57    5.38    5.59      32.21   30.98   32.21   0.43 0.14 0.64 0.36 0.44 0.62; 0.38 (5 of 13); 0.44
+    Murillo        NFO         4.83    4.23    5.29      32.08   25.70   32.08   0.23 0.33 0.47 0.29 0.24 0.49; 0.08 (1 of 13); 0.34
+    Justin         LEE         5.60    5.42    5.63      32.03   30.79   32.03   0.43 0.14 0.64 0.36 0.44 0.62; 0.38 (5 of 13); 0.44
+    plan                                                             gain  flat A  flat B   no CS  CS share
+    #1 Mbeumo -> Gibbs-White (NFO, 7.9); Calafiori -> Silva (BOU,   11.29    9.50   10.40    9.76      14%
+    #2 Van Hecke -> Silva (BOU, 5.2); Calafiori -> Hill (BOU, 5.8)  11.17    8.02   10.38    6.53      42%
+    #3 Mbeumo -> Ødegaard (ARS, 6.6); Calafiori -> Silva (BOU, 5.2  10.84    9.73    9.97    9.03      17%
+    A Mbeumo -> Barnes; Calafiori -> Hill                            9.29    8.25    8.51    8.19      12%
+    B Mbeumo -> Barnes; Calafiori -> Hill; Rogers -> Wirtz           8.89    7.69    8.02    7.10      20%
+    C Mbeumo -> Wirtz; Calafiori -> Hill                             9.01    8.03    8.31    7.53      16%
+  LIFTED: defenders = Hill and every DEF bought by the planner's top 10
+    player         club  GW14 as is  flat A  flat B   6-wk sum  flat A  flat B   model P(cs) GW14-19; (A); (B)
+    Silva          BOU         6.29    6.03    5.92      34.66   35.34   34.66   0.45 0.14 0.44 0.40 0.35 0.37; 0.38 (5 of 13); 0.36
+    Hill           BOU         6.03    5.78    5.66      33.27   33.95   33.27   0.45 0.14 0.44 0.40 0.35 0.37; 0.38 (5 of 13); 0.36
+    Elvedi         LEE         5.57    5.38    5.59      32.21   30.98   32.21   0.43 0.14 0.64 0.36 0.44 0.62; 0.38 (5 of 13); 0.44
+    Murillo        NFO         4.83    4.23    5.29      32.08   25.70   32.08   0.23 0.33 0.47 0.29 0.24 0.49; 0.08 (1 of 13); 0.34
+    Justin         LEE         5.60    5.42    5.63      32.03   30.79   32.03   0.43 0.14 0.64 0.36 0.44 0.62; 0.38 (5 of 13); 0.44
+    plan                                                             gain  flat A  flat B   no CS  CS share
+    #1 Van Hecke -> Silva (BOU, 5.2); Calafiori -> Hill (BOU, 5.8)   9.45    7.12    9.04    4.46      53%
+    #2 Mbeumo -> Gibbs-White (NFO, 7.9); Calafiori -> Silva (BOU,    8.92    8.04    8.50    7.40      17%
+    #3 Van Hecke -> Silva (BOU, 5.2); Calafiori -> Elvedi (LEE, 4.   8.65    5.12    8.36    3.05      65%
+    A Mbeumo -> Barnes; Calafiori -> Hill                            7.20    7.02    6.80    5.92      18%
+    B Mbeumo -> Barnes; Calafiori -> Hill; Rogers -> Wirtz           6.79    6.52    6.37    4.90      28%
+    C Mbeumo -> Wirtz; Calafiori -> Hill                             6.85    6.77    6.57    5.26      23%

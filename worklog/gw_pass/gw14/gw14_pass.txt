@@ -1,0 +1,230 @@
+GW PASS  GW14 (deadline 2026-12-05 11:00 UTC) from fpl_export_gw13_2026-12-04.json.gz; generated 2026-12-04 12:44 UTC; information only - no section here is recorded; the transfer default from GW8 is the no-hit planner on xp_v2 (section 3, Ruling, Tue 20 Oct, point 1), the simple rule beside it
+
+==============================================================================
+S5 ODDS CLEAN SHEETS
+==============================================================================
+ODDS LAMBDA LIVE  next deadline GW14 2026-12-05 11:00 UTC; information only (no decision input until adopted)
+  method: per fixture the mean decimal price across bookmakers for h2h (home, draw, away; h2h_lay excluded)
+  and for totals at the 2.5 line (over, under); power de-margin; lambda_total from P(under 2.5)
+  by bisection on the Poisson CDF at 2, the home/away split by bisection on P(home win); P(cs) = exp(-lambda_opp).
+  snapshot odds_2026-12-04T1049Z.json.gz taken 2026-12-04 10:49 UTC (24.2 h before the deadline): 20 events aggregated
+
+  kickoff           home away  lam_h  lam_a P(cs home) P(cs away) books h2h/tot  source
+  2026-12-05 12:30  CHE  LIV   1.41   1.90      0.149      0.245          42/2  odds
+  2026-12-05 15:00  AVL  CRY   2.02   1.12      0.326      0.132          42/4  odds
+  2026-12-05 15:00  BOU  HUL   2.29   0.80      0.448      0.101         42/14  odds
+  2026-12-05 15:00  LEE  IPS   2.15   0.84      0.430      0.116         42/16  odds
+  2026-12-05 15:00  MUN  COV   2.29   1.11      0.330      0.101          42/2  odds
+  2026-12-05 17:30  NFO  BHA   1.29   1.48      0.229      0.275         42/20  odds
+  2026-12-05 20:00  BRE  MCI   1.39   1.90      0.149      0.249          42/2  odds
+  2026-12-06 14:00  EVE  FUL   1.41   1.23      0.291      0.245         42/20  odds
+  2026-12-06 14:00  NEW  SUN   1.75   1.02      0.361      0.173         42/20  odds
+  2026-12-06 16:30  TOT  ARS   1.05   1.66      0.190      0.350         41/20  odds
+
+  our GK/DEF for GW14 (export fpl_export_gw13_2026-12-04.json.gz): bottomup, bottomup_lambda, P(cs) of each fixture, source
+    Verbruggen        BHA  bottomup  3.85  bottomup_lambda  2.76  P(cs) 0.275  odds
+    Van Hecke         TOT  bottomup  4.82  bottomup_lambda  3.62  P(cs) 0.190  odds
+    Gabriel           ARS  bottomup  5.46  bottomup_lambda  4.51  P(cs) 0.350  odds
+    De Cuyper         BHA  bottomup  5.74  bottomup_lambda  4.64  P(cs) 0.275  odds
+    Muharemović       LEE  bottomup  5.50  bottomup_lambda  5.00  P(cs) 0.430  odds
+    Kelleher          BRE  bottomup  3.27  bottomup_lambda  1.90  P(cs) 0.149  odds
+    Calafiori         ARS  bottomup  3.92  bottomup_lambda  3.21  P(cs) 0.350  odds
+
+==============================================================================
+S7 CHIPS
+==============================================================================
+CHIP CALCULATOR  export fpl_export_gw13_2026-12-04.json.gz (GW13 played), next GW14, chips left: BB, FH; budget £99.8m = bank + selling prices
+  xP source: own - the recorded row for GW14 where the log holds one, else the own
+  formula on each week's real fixtures from the fixtures table, GW14-GW19 (no proxy weeks).
+  GW14 has own rows: a player through the gate with no own row counts 0 that week, never the formula (W3fix Ruling 3): 0 in this export.
+  Every Free Hit value: no transfers assumed (our 15 held fixed; an upper bound).
+
+    GW     metric    V_BB    V_FH  ours XI   FH XI   V(none)  V(BB)  V(FH)  V(BB+FH)   action with all chips
+    14        own    2.45    4.38    15.64   20.02        0.00       2.61       5.05       7.64   HOLD
+    15  own-model    2.60    4.96    14.77   19.74        0.00       2.61       5.05       7.64   PLAY BB
+    16  own-model    2.35    4.44    15.91   20.35        0.00       2.61       5.05       7.64   HOLD
+    17  own-model    2.60    4.84    15.80   20.64        0.00       2.61       5.05       7.64   PLAY BB
+    18  own-model    2.61    5.05    15.59   20.64        0.00       2.61       5.05       7.55   PLAY FH
+    19  own-model    2.50    5.55    15.37   20.92        0.00       2.50       0.00       2.50   PLAY BB
+
+  NEXT GAMEWEEK GW14: HOLD   (margin over the best other action +0.15 xP)
+  residuals by position (2026/27 own, graded gameweeks): GK n=187, DEF n=924, MID n=1196, FWD n=255
+  uncertainty: 1000 residual resamples by position (XIs held fixed): margin of HOLD over the best other action 90% [-15.79, +15.45], same action in 63%
+
+  BENCH PREP for GW15: one transfer per bench slot, same position, within bank + selling price (bench counts 1.0 in a BB week)
+    Mbeumo            0.85 -> Wirtz             2.41 (£7.8m, LIV)  gain +1.56
+    Calafiori         0.84 -> Thiaw             1.59 (£4.9m, NEW)  gain +0.76
+    Thiago            0.00 -> Osula             1.74 (£5.8m, NEW)  gain +1.74
+    Kelleher          1.29 -> Roefs             1.48 (£4.8m, SUN)  gain +0.20
+
+  FREE HIT SCREEN not built: no working export (fpl_export_gw<N>.json) in the data folder - never last night's
+
+==============================================================================
+TRANSFER PLANNER: THE XP_V2 NO-HIT DEFAULT, S8 AND THE BASELINE
+==============================================================================
+TRANSFER PLANNER ON XP_V2  GW14-19 from fpl_export_gw13_2026-12-04.json.gz; xp_v2 as tested (odds odds_2026-12-04T1049Z.json.gz, else the fallback); 1 free transfer, no hits (a hit stays a manual call), decay 0.85, schedule boris (1.5, 1.0, 0.6, 0.3); bank 0.5; the default from GW8 (Ruling, Tue 20 Oct, point 1)
+  lambdas GW14: AVL-CRY odds, BOU-HUL odds, BRE-MCI odds, CHE-LIV odds, EVE-FUL odds, LEE-IPS odds, MUN-COV odds, NEW-SUN odds, NFO-BHA odds, TOT-ARS odds
+  lambdas GW15: ARS-BOU odds, BHA-EVE odds, COV-AVL odds, CRY-MUN odds, FUL-BRE odds, HUL-TOT odds, IPS-NEW odds, LIV-LEE odds, MCI-CHE odds, SUN-NFO odds
+  lambdas GW16: ARS-MUN fallback, BHA-IPS fallback, BOU-COV fallback, BRE-NEW fallback, CHE-AVL fallback, LEE-FUL fallback, LIV-TOT fallback, MCI-HUL fallback, NFO-EVE fallback, SUN-CRY fallback
+  lambdas GW17: AVL-LEE fallback, COV-CHE fallback, CRY-ARS fallback, EVE-SUN fallback, FUL-BHA fallback, HUL-LIV fallback, IPS-BRE fallback, MUN-NFO fallback, NEW-MCI fallback, TOT-BOU fallback
+  lambdas GW18: AVL-LIV fallback, COV-BRE fallback, CRY-BOU fallback, EVE-MCI fallback, FUL-ARS fallback, HUL-LEE fallback, IPS-CHE fallback, MUN-SUN fallback, NEW-NFO fallback, TOT-BHA fallback
+  lambdas GW19: ARS-IPS fallback, BHA-MUN fallback, BOU-AVL fallback, BRE-CRY fallback, CHE-NEW fallback, LEE-EVE fallback, LIV-COV fallback, MCI-TOT fallback, NFO-FUL fallback, SUN-HUL fallback
+   #   score    gain  lostFT  weekly dxP                           plan
+   1    7.28    8.28    1.00   +3.4  +0.8  +1.9  +1.8  +1.8  +1.5  Calafiori -> Silva (BOU, 5.2)
+   2    6.06    7.06    1.00   +2.9  +0.7  +1.6  +1.6  +1.5  +1.3  Calafiori -> Hill (BOU, 5.8)
+   3    4.78    5.78    1.00   +1.4  +1.7  +1.5  +1.2  +0.7  +1.6  Calafiori -> Murillo (NFO, 5.5)
+   4    4.76    5.76    1.00   +2.1  +0.3  +1.8  +1.1  +1.2  +1.8  Calafiori -> Elvedi (LEE, 4.5)
+   5    4.66    5.66    1.00   +2.2  +0.2  +1.8  +1.0  +1.2  +1.8  Calafiori -> Justin (LEE, 4.6)
+  DEFAULT: Calafiori -> Silva (BOU, 5.2)
+  the simple rule beside it (best one-week move when its gain > 0, else roll): Calafiori -> Silva (BOU, 5.2); on the planner's score 7.28, week-t gain +3.44
+  information, a Bench Boost in GW14 (week t's bench at full weight), top 3:
+    1    7.29  week-t gain +3.45  Calafiori -> Silva (BOU, 5.2)
+    2    6.08  week-t gain +2.94  Calafiori -> Hill (BOU, 5.8)
+    3    5.01  week-t gain +4.62  Thiago -> Evanilson (BOU, 6.7)
+
+  below, information: S8's planner on own xP, its baseline and the named plans (the default is the xp_v2 planner above)
+TRANSFER PLANNER  export fpl_export_gw13_2026-12-04.json.gz, next GW14, horizon GW14-19; bank £0.5m, free transfers 3 (estimated from the transfer log; confirm in the app); xP = own; pool = top 25 per position by decayed xP; information only
+  price predictor: no source
+
+  TOP 5 PLANS  decay 0.85, schedule boris (1.5, 1.0, 0.6, 0.3): score = decayed gain - 4 x hits - lost FT value
+   #   score    gain  hits  lostFT  weekly dxP                           plan
+   1   10.91   11.81     0    0.90   +2.8  +3.3  +2.3  +2.8  +2.6  +3.2  Rogers -> Wirtz (LIV, £7.8m); Mbeumo -> Barnes (NEW, £6.2m)
+   2   10.38   11.28     0    0.90   +2.5  +2.5  +2.7  +3.0  +2.7  +3.3  Mbeumo -> Wirtz (LIV, £7.8m); Calafiori -> Hill (BOU, £5.8m)
+   3   10.28   11.18     0    0.90   +2.5  +2.5  +2.6  +2.9  +2.7  +3.3  Rogers -> Wirtz (LIV, £7.8m); Calafiori -> Hill (BOU, £5.8m)
+   4   10.19   11.09     0    0.90   +2.1  +3.0  +2.4  +2.9  +2.5  +3.6  Rogers -> Wirtz (LIV, £7.8m); Mbeumo -> Gibbs-White (NFO, £7.9m)
+   5   10.10   11.00     0    0.90   +2.5  +2.3  +2.6  +2.9  +2.7  +3.3  Van Hecke -> Hill (BOU, £5.8m); Rogers -> Wirtz (LIV, £7.8m)
+
+  TOP 5 PLANS  decay 0.85, schedule solver (2.1, 1.8, 1.5, 1.1): score = decayed gain - 4 x hits - lost FT value
+   #   score    gain  hits  lostFT  weekly dxP                           plan
+   1    9.21   11.81     0    2.60   +2.8  +3.3  +2.3  +2.8  +2.6  +3.2  Rogers -> Wirtz (LIV, £7.8m); Mbeumo -> Barnes (NEW, £6.2m)
+   2    8.68   11.28     0    2.60   +2.5  +2.5  +2.7  +3.0  +2.7  +3.3  Mbeumo -> Wirtz (LIV, £7.8m); Calafiori -> Hill (BOU, £5.8m)
+   3    8.58   11.18     0    2.60   +2.5  +2.5  +2.6  +2.9  +2.7  +3.3  Rogers -> Wirtz (LIV, £7.8m); Calafiori -> Hill (BOU, £5.8m)
+   4    8.49   11.09     0    2.60   +2.1  +3.0  +2.4  +2.9  +2.5  +3.6  Rogers -> Wirtz (LIV, £7.8m); Mbeumo -> Gibbs-White (NFO, £7.9m)
+   5    8.40   11.00     0    2.60   +2.5  +2.3  +2.6  +2.9  +2.7  +3.3  Van Hecke -> Hill (BOU, £5.8m); Rogers -> Wirtz (LIV, £7.8m)
+
+  exploratory, no hits (Boris's schedule, no bar): top plan Rogers -> Wirtz; Mbeumo -> Barnes  score 10.91, gain 11.81, hits 0
+  exploratory, hit buffer 3.0 (Boris's schedule, no bar): top plan Rogers -> Wirtz; Mbeumo -> Barnes  score 10.91, gain 11.81, hits 0
+
+  BASELINE (best one-week move with a free transfer when its gain > 0, else roll; never a hit): Rogers -> Barnes (NEW, £6.2m)
+  planner top plan: Rogers -> Wirtz (LIV, £7.8m); Mbeumo -> Barnes (NEW, £6.2m)
+  planner, no hits: Rogers -> Wirtz (LIV, £7.8m); Mbeumo -> Barnes (NEW, £6.2m)
+  DEFAULT = the baseline; the planner's top plan is the note (RULING S8 verifier FAIL item d)
+
+  NAMED PLANS (bundle amendment 1): free transfers 3 (the planner's estimate), planner estimate 3; score = decayed gain - 4 x hits - lost FT value, Boris's schedule, decay 0.85
+   #   score    gain  hits  lostFT  weekly dxP                           plan
+   1       -       -     -       -                                       Thiago -> Joao Pedro: missing input: the market: no player named Joao Pedro
+   2    0.00    0.00     0    0.00   +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  roll: roll
+   3    7.94    8.24     0    0.30   +1.6  +2.3  +1.6  +2.3  +1.8  +2.5  best single bench upgrade under Bench Boost (the first week's term values all 15): Mbeumo -> Wirtz (LIV, £7.8m)   (GW term 1 under Bench Boost)
+
+==============================================================================
+S9 LEAGUE, CAPTAIN AND EFFECTIVE OWNERSHIP
+==============================================================================
+LEAGUE  2026-12-04: settled through GW12, 26 gameweeks left; coming deadline GW14 (GW13 played, not yet settled); points net of hits; B=10000, 90% CI, seed 20261018; information only
+  scores from the totals chain (RULING S9 decisions, point 2): 5 stored rows were provisional
+    WARN provisional: Revelstoke FC GW12 stored 64, chain 55 (-9)
+    WARN provisional: ReturnOfTheDjedi FC GW12 stored 65, chain 60 (-5)
+    WARN provisional: No More Mr. Rice Guy GW12 stored 53, chain 50 (-3)
+    WARN provisional: Skori FC GW12 stored 47, chain 42 (-5)
+    WARN provisional: PyroNeniZlocin GW12 stored 36, chain 32 (-4)
+  pooled sigma_d = 17.80 [13.98, 19.16] points a gameweek (root mean square over rivals); our sigma = 16.14 [10.65, 19.33]; without chip weeks sigma_d = 16.86 [11.59, 18.79]
+  variance line = sigma_d x sqrt(n) = 90.7 points
+
+  rival                   n         sigma_j [90%]        sigma_dj [90%]    rho   gap        P(above j) [90%]  line
+  ReturnOfTheDjedi FC    12    19.53 [11.3, 24.4]    18.33 [13.1, 21.5]   0.49    38    0.338 [0.297, 0.349]  inside
+  Bruno Dos Tres         12    19.33 [13.3, 22.8]    16.74 [11.4, 20.1]   0.57    82    0.183 [0.125, 0.201]  inside
+  Skori FC               12    20.99 [10.7, 27.7]    21.44 [13.8, 25.2]   0.36   -93    0.847 [0.829, 0.904]  inside
+  No More Mr. Rice Guy   12     21.69 [7.4, 28.3]     12.41 [8.2, 15.1]   0.82   -10    0.544 [0.541, 0.556]  inside
+  Revelstoke FC          12    18.43 [10.8, 23.6]    19.92 [13.2, 24.5]   0.34     6    0.474 [0.466, 0.476]  inside
+  PyroNeniZlocin         12    15.25 [10.6, 17.6]    16.53 [10.8, 20.0]   0.45  -187    0.980 [0.972, 0.996]  inside
+
+  threat set (rivals ahead of us): ReturnOfTheDjedi FC w=0.330, Bruno Dos Tres w=0.407, Revelstoke FC w=0.262
+  drift version (information only): our XI by own for GW14 from GW12 picks = 17.4 xP
+    ReturnOfTheDjedi FC    their XI (GW12 picks)  18.1 xP, drift  -0.7/GW over 6 -> P(above) 0.321 (zero drift 0.338)
+    Bruno Dos Tres         their XI (GW12 picks)  17.9 xP, drift  -0.5/GW over 6 -> P(above) 0.175 (zero drift 0.183)
+    Skori FC               their XI (GW12 picks)  14.1 xP, drift  +3.3/GW over 6 -> P(above) 0.893 (zero drift 0.847)
+    No More Mr. Rice Guy   their XI (GW12 picks)  14.5 xP, drift  +2.9/GW over 6 -> P(above) 0.618 (zero drift 0.544)
+    Revelstoke FC          their XI (GW12 picks)  15.7 xP, drift  +1.7/GW over 6 -> P(above) 0.520 (zero drift 0.474)
+    PyroNeniZlocin         their XI (GW12 picks)  10.4 xP (3 starters without an own row), drift  +7.1/GW over 6 -> P(above) 0.994 (zero drift 0.980)
+
+  league EO from the threat set's last settled picks (ReturnOfTheDjedi FC GW12, Bruno Dos Tres GW12, Revelstoke FC GW12); the coming gameweek's picks are hidden until its deadline
+  our 15 (GW12 picks) for GW14: relative xP = (our multiplier - EO) x own
+  player           pos   own mult    EO  rel xP
+  Barry            FWD  1.77    2  0.00    3.54
+  Haaland          FWD  1.70    1  0.93    0.12
+  Groß             MID  1.56    1  0.59    0.63
+  Gabriel          DEF  1.51    1  0.41    0.90
+  Muharemović      DEF  1.51    1  0.74    0.40
+  De Cuyper        DEF  1.46    1  0.59    0.60
+  Verbruggen        GK  1.45    1  0.00    1.45
+  Rudoni           MID  1.43    1  0.00    1.43
+  Slater           MID  1.18    1  0.00    1.18
+  Van Hecke        DEF  1.06    1  0.41    0.63
+  Rogers           MID  1.00    1  0.59    0.41
+
+  CAPTAIN TABLE GW14: our XI by own xP, any position; allowed differential = cost <= 0.5 xP (before GW25) and a lower threat-set EO than the top; free variance = cost < 0.3 and a lower EO
+  rank player           pos   own    EO  cost  flags
+     1 Barry            FWD  1.77  0.00  0.00  
+     2 Haaland          FWD  1.70  0.93  0.07  
+     3 Groß             MID  1.56  0.59  0.21  
+     4 Gabriel          DEF  1.51  0.41  0.26  
+     5 Muharemović      DEF  1.51  0.74  0.26  
+     6 De Cuyper        DEF  1.46  0.59  0.31  
+     7 Verbruggen        GK  1.45  0.00  0.32  
+     8 Rudoni           MID  1.43  0.00  0.34  
+     9 Slater           MID  1.18  0.00  0.59  
+    10 Van Hecke        DEF  1.06  0.41  0.71  
+    11 Rogers           MID  1.00  0.59  0.77  
+  a DEF or GK topped our XI's own xP in 4 of 9 settled gameweeks with own rows
+
+==============================================================================
+OWN v XP_V2 AS TESTED: XI, BENCH AND CAPTAIN
+==============================================================================
+  GW14: from GW8 xp_v2 as tested picks the XI and captain (RULING S6b acceptance point 1); own is printed beside it; vetoes on hard facts only
+  own = the recorded row where the log holds one (14 of 15); xp_v2 as tested = tools/xp_v2_live.py (not recorded) from fpl_export_gw13_2026-12-04.json.gz, odds odds_2026-12-04T1049Z.json.gz (10 of 10 fixtures from odds), priors 2025/26 (S11); no xp_v2 for Thiago (0 in the choice: status not a, under 45 minutes in the last four, or no fixture)
+  slot  own                               xp_v2 as tested                   
+     1   Verbruggen        GK  1.45       Verbruggen        GK  3.21
+     2 * Gabriel          DEF  1.51       Muharemović      DEF  5.70
+     3 * Muharemović      DEF  1.51       Gabriel          DEF  5.16
+     4   De Cuyper        DEF  1.46       De Cuyper        DEF  4.98
+     5   Van Hecke        DEF  1.06       Van Hecke        DEF  4.28
+     6   Groß             MID  1.56       Groß             MID  4.86
+     7 * Rudoni           MID  1.43       Rogers           MID  4.45
+     8 * Slater           MID  1.18       Rudoni           MID  4.32
+     9 * Rogers           MID  1.00       Mbeumo           MID  3.44
+    10 * Barry            FWD  1.77       Haaland          FWD  5.26
+    11 * Haaland          FWD  1.70       Barry            FWD  4.85
+    12   Kelleher          GK  1.13       Kelleher          GK  2.51
+    13 * Mbeumo           MID  0.85       Calafiori        DEF  3.42
+    14 * Calafiori        DEF  0.83       Slater           MID  3.18
+    15   Thiago           FWD  0.00       Thiago           FWD  0.00
+  captain: own Barry (1.77)  |  xp_v2 as tested Muharemović (5.70)   *
+  9 slots differ; the XI differs; DEFAULT = xp_v2 as tested (slots 1-11, the bench order and the captain)
+
+==============================================================================
+KEEPER LINE: OWN P(START) AND THE S12 KEEPER LOCK
+==============================================================================
+  GW14: own P(start) = the recorded minutes row; keeper lock = S12 minutes v2 (not adopted; 0.95 / 0.05 / 0 by starts in the club's last 3); xp_v2 = xp_v2 as tested (section 5)
+  Verbruggen        BHA  own P(start)  1.00   keeper lock  0.95   xp_v2  3.21
+  Kelleher          BRE  own P(start)  1.00   keeper lock  0.95   xp_v2  2.51
+
+==============================================================================
+CAPTAIN TABLE: S14 POINTS DISTRIBUTIONS (INFORMATION ONLY)
+==============================================================================
+  GW14: the points distribution of xp_v2 as tested (S14, option (a): its mean is xp_v2; no saves term); information only until S14 passes and Boris accepts
+  player           pos   mean   P>=10   P>=15  p90
+  Muharemović      DEF   5.70   0.120   0.018   10
+  Haaland          FWD   5.26   0.137   0.024   11
+  Gabriel          DEF   5.16   0.114   0.023   10
+  De Cuyper        DEF   4.98   0.121   0.025   11
+  Groß             MID   4.86   0.115   0.016   10
+  Barry            FWD   4.85   0.103   0.014   10
+  Rogers           MID   4.45   0.108   0.016   10
+  Rudoni           MID   4.32   0.095   0.010    9
+  Van Hecke        DEF   4.28   0.094   0.012    9
+  Mbeumo           MID   3.44   0.085   0.023    8
+  Calafiori        DEF   3.42   0.053   0.011    8
+  Verbruggen        GK   3.21   0.004   0.000    7
+  Slater           MID   3.18   0.023   0.001    7
+  Kelleher          GK   2.51   0.000   0.000    6
+  Thiago           FWD  no xp_v2 forecast
+  captain Muharemović (xp_v2 5.70): no option within 0.3 xP; the captain rule is unchanged (highest xp_v2 in the XI)

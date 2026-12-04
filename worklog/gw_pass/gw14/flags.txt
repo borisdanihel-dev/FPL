@@ -1,0 +1,29 @@
+FLAGS  GW14 (deadline 2026-12-05 11:00 UTC) (Boris, rulings of Fri 4 Dec 12:35 UTC, point 1e); information, read-only
+  data a426aa7, export fpl_export_gw13_2026-12-04.json.gz (generated 2026-12-04T10:49:49+00:00); code debd503 (modified tracked files 0); script sha256 97cda2d1063206a2d9b133dd8c3c42fc9a2b257c6ea019a0d07b6afddfa4d026; generated 2026-12-04 12:46 UTC
+  news time: not held - neither the export nor fpl.sqlite carries FPL's news_added (reported, not substituted)
+  cautions: S12's count (yellow cards in league matches before the deadline); ban: one booking from a ban by S12's rule,
+  P(ban) = min(1, rate90 x P(start)) with xp_v2's P(start), as the BAN RISK section
+
+  OUR 15
+    player          club  pos  status   chance  cautions  ban / news
+    Kelleher        BRE   GK   a             -         0  no news
+    Verbruggen      BHA   GK   a             -         0  no news
+    Calafiori       ARS   DEF  a           100         1  no news
+    De Cuyper       BHA   DEF  a             -         4  ONE FROM A BAN (club match 14 next), P(ban) 0.300; no news
+    Gabriel         ARS   DEF  a             -         2  no news
+    Muharemović     LEE   DEF  a             -         1  no news
+    Van Hecke       TOT   DEF  a           100         3  no news
+    Groß            BHA   MID  a             -         4  ONE FROM A BAN (club match 14 next), P(ban) 0.288; no news
+    Mbeumo          MUN   MID  a             -         2  no news
+    Rogers          CHE   MID  a             -         3  no news
+    Rudoni          COV   MID  a           100         1  no news
+    Slater          HUL   MID  a             -         2  no news
+    Barry           EVE   FWD  a             -         0  no news
+    Haaland         MCI   FWD  a           100         0  no news
+    Thiago          BRE   FWD  a           100         4  ONE FROM A BAN (club match 14 next), P(ban) 0.089; no news
+
+  TARGETS  (Barnes NEW, Hill BOU, Wirtz LIV)
+    player        club  why       status   chance  price  starts4  mins4  xp_v2  P(start)  cautions  ban / news
+    Barnes        NEW   named     a             -    6.2        4    360   5.03      1.00         1  no news
+    Hill          BOU   named     a             -    5.8        4    360   6.03      1.00         1  no news
+    Wirtz         LIV   named     a           100    7.8        4    358   4.67      1.00         1  no news

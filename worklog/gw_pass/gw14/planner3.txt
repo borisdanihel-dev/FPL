@@ -1,0 +1,25 @@
+TRANSFER PLANNER ON XP_V2  GW14-19 from fpl_export_gw13_2026-12-04.json.gz; xp_v2 as tested (odds odds_2026-12-04T1049Z.json.gz, else the fallback); 3 free transfer, no hits (a hit stays a manual call), decay 0.85, schedule boris (1.5, 1.0, 0.6, 0.3); bank 0.5; the default from GW8 (Ruling, Tue 20 Oct, point 1)
+  lambdas GW14: AVL-CRY odds, BOU-HUL odds, BRE-MCI odds, CHE-LIV odds, EVE-FUL odds, LEE-IPS odds, MUN-COV odds, NEW-SUN odds, NFO-BHA odds, TOT-ARS odds
+  lambdas GW15: ARS-BOU odds, BHA-EVE odds, COV-AVL odds, CRY-MUN odds, FUL-BRE odds, HUL-TOT odds, IPS-NEW odds, LIV-LEE odds, MCI-CHE odds, SUN-NFO odds
+  lambdas GW16: ARS-MUN fallback, BHA-IPS fallback, BOU-COV fallback, BRE-NEW fallback, CHE-AVL fallback, LEE-FUL fallback, LIV-TOT fallback, MCI-HUL fallback, NFO-EVE fallback, SUN-CRY fallback
+  lambdas GW17: AVL-LEE fallback, COV-CHE fallback, CRY-ARS fallback, EVE-SUN fallback, FUL-BHA fallback, HUL-LIV fallback, IPS-BRE fallback, MUN-NFO fallback, NEW-MCI fallback, TOT-BOU fallback
+  lambdas GW18: AVL-LIV fallback, COV-BRE fallback, CRY-BOU fallback, EVE-MCI fallback, FUL-ARS fallback, HUL-LEE fallback, IPS-CHE fallback, MUN-SUN fallback, NEW-NFO fallback, TOT-BHA fallback
+  lambdas GW19: ARS-IPS fallback, BHA-MUN fallback, BOU-AVL fallback, BRE-CRY fallback, CHE-NEW fallback, LEE-EVE fallback, LIV-COV fallback, MCI-TOT fallback, NFO-FUL fallback, SUN-HUL fallback
+   #   score    gain  lostFT  weekly dxP                           plan
+   1   10.39   11.29    0.90   +4.1  +1.8  +2.8  +2.3  +2.3  +2.4  Mbeumo -> Gibbs-White (NFO, 7.9); Calafiori -> Silva (BOU, 5.2)
+   2   10.27   11.17    0.90   +5.2  -0.3  +3.4  +2.1  +2.5  +2.7  Van Hecke -> Silva (BOU, 5.2); Calafiori -> Hill (BOU, 5.8)
+   3    9.94   10.84    0.90   +3.7  +1.4  +3.1  +2.2  +2.1  +2.7  Mbeumo -> Ødegaard (ARS, 6.6); Calafiori -> Silva (BOU, 5.2)
+   4    9.60   10.50    0.90   +4.2  +1.7  +1.9  +1.9  +2.4  +2.4  Mbeumo -> Barnes (NEW, 6.2); Calafiori -> Silva (BOU, 5.2)
+   5    9.54   10.44    0.90   +3.9  +1.5  +2.4  +1.8  +2.3  +2.8  Mbeumo -> Szoboszlai (LIV, 6.8); Calafiori -> Silva (BOU, 5.2)
+   6    9.32   10.22    0.90   +3.8  +1.5  +2.3  +1.8  +2.2  +2.8  Mbeumo -> Wirtz (LIV, 7.8); Calafiori -> Silva (BOU, 5.2)
+   7    9.32   10.22    0.90   +4.0  +0.7  +3.2  +1.7  +1.7  +3.1  Van Hecke -> Silva (BOU, 5.2); Calafiori -> Murillo (NFO, 5.5)
+   8    9.30   10.20    0.90   +4.7  -0.7  +3.5  +1.6  +2.2  +3.3  Van Hecke -> Silva (BOU, 5.2); Calafiori -> Elvedi (LEE, 4.5)
+   9    9.19   10.09    0.90   +4.8  -0.8  +3.5  +1.5  +2.1  +3.3  Van Hecke -> Silva (BOU, 5.2); Calafiori -> Justin (LEE, 4.6)
+  10    9.18   10.08    0.90   +3.6  +1.7  +2.5  +2.1  +2.0  +2.1  Mbeumo -> Gibbs-White (NFO, 7.9); Calafiori -> Hill (BOU, 5.8)
+  DEFAULT: Mbeumo -> Gibbs-White (NFO, 7.9); Calafiori -> Silva (BOU, 5.2)
+  the simple rule beside it (best one-week move when its gain > 0, else roll): Calafiori -> Silva (BOU, 5.2); on the planner's score 7.98, week-t gain +3.44
+  information, a Bench Boost in GW14 (week t's bench at full weight), top 3:
+    1   13.10  week-t gain +8.07  Calafiori -> Silva (BOU, 5.2); Thiago -> Evanilson (BOU, 6.7)
+    2   12.43  week-t gain +8.32  Calafiori -> Silva (BOU, 5.2); Thiago -> Calvert-Lewin (LEE, 6.1)
+    3   12.01  week-t gain +7.79  Calafiori -> Silva (BOU, 5.2); Thiago -> N.Jackson (AVL, 7.2)
+  roll: rank 6363 of 38498, score 0.00

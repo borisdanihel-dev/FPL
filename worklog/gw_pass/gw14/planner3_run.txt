@@ -1,0 +1,9 @@
+tool: worklog/gw_pass/gw14/planner3.py
+args: --code C:/GIT/FPL --data C:\Users\Boris\AppData\Local\Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/gw14_data --hist C:/GIT/FPL/historical --out C:\Users\Boris\AppData\Local\Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/gw14/out/planner3
+commit: debd503e8237ef40716e4acd48438da833caea92
+modified tracked files at the run: 0
+start_utc: 2026-12-04T12:45:42+00:00
+end_utc: 2026-12-04T12:45:55+00:00
+duration_s: 13
+outputs:
+  planner3.txt  sha256 d8fe12700303f390ee8e89e652a41b53846f83b5ffee87e68b51f7924527982f
