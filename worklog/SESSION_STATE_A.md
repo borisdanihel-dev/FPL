@@ -53,6 +53,11 @@ every item, before the push. A fresh session reads `CLAUDE.md`,
     - The comparison: gw_pass and planner_live are byte-identical from both copies (PASS, 77 of 77).
     - Verifier PASS (`worklog/verify_histrepo.md`); write guard clean. Report:
       `worklog/cc_2026-12-04_histrepo.md`.
+    - **Merged** to master by fast-forward at 17:46 UTC (`f1d834a..b88a289`), after 900 OK on a fresh clone of
+      `b88a289`. The secret-scan run on the push succeeded (17:47 UTC).
+    - Repo size, fresh single-branch clone of the merged master `b88a289`: pack 10.80 MiB, `.git` 11,411,813
+      bytes, checkout 33,994,744 bytes. Before (`93d83a0`): 4.85 MiB, 5,163,320 and 6,566,626.
+    - Branch `histrepo` deleted (merged); the scratch data worktree removed.
     - Open decisions (the report's list): the name; the six read-only PC files; `hist/` on master (+5.9 MiB per
       clone); the three older tests that look for `ROOT/historical`.
   - **Rulings of 16:55 UTC** (verbatim in the new `prereg/lessons.md`, `f1d834a`): both start after Saturday's
