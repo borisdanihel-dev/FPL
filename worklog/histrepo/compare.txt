@@ -1,0 +1,32 @@
+HISTREPO COMPARISON  (prereg/histrepo.md; item point 3)
+  code 51f5bbe7008642114daefa8d59bf57114a77ef57 (modified tracked files 0); data a426aa7b1b42a7ffc28f71fff342f80993b98915; PC copy C:\GIT\FPL\historical
+  frozen clock for runs A and B: 2026-12-04T17:00:00Z; generated 2026-12-04 17:08 UTC
+  compare.py sha256 a935e389c30887994006d4ae6a36fa057f1043d02f3aef82df8e72fe061a4881; frozen_run.py sha256 fd5cbed207f36c69da32b07b5a187895276cd75bd5423b75c36c50d441e1bcea
+  manifest vs PC copy before the runs: 22 of 22 files match
+  manifest vs the clone's hist/ (committed copy): 22 of 22 files match
+  gw_pass A: exit 0; gw14_pass.txt, run.txt, xp_v2_all.csv
+  gw_pass B: exit 0; gw14_pass.txt, run.txt, xp_v2_all.csv
+  gw_pass C: exit 0; gw14_pass.txt, run.txt, xp_v2_all.csv
+  gw_pass A vs B (PC copy vs committed copy):
+    gw14_pass.txt: byte-identical (A 4085d15b3c3c685b, B 4085d15b3c3c685b; 19695 bytes)
+    run.txt: 1 line(s) differ, only the args: line
+      A: args: --data C:\Users\Boris\AppData\Local\Temp\claude\0131a5cb73db9b13\442a647f-7693-4ced-b840-0df7f5bfd943\scratchpad\hr_data --hist C:\GIT\FPL\historical --out C:/Users/Boris/AppData/Local/Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/hr_runs\gw_pass\A
+      B: args: --data C:\Users\Boris\AppData\Local\Temp\claude\0131a5cb73db9b13\442a647f-7693-4ced-b840-0df7f5bfd943\scratchpad\hr_data --out C:/Users/Boris/AppData/Local/Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/hr_runs\gw_pass\B
+    xp_v2_all.csv: byte-identical (A d59e6383cab03852, B d59e6383cab03852; 28656 bytes)
+  gw_pass B vs C (frozen clock vs real clock, information):
+    gw14_pass.txt: 1 line(s) differ
+      -GW PASS  GW14 (deadline 2026-12-05 11:00 UTC) from fpl_export_gw13_2026-12-04.json.gz; generated 2026-12-04 17:00 UTC; information only - no section here is recorded; the transfer default from GW8 is
+      +GW PASS  GW14 (deadline 2026-12-05 11:00 UTC) from fpl_export_gw13_2026-12-04.json.gz; generated 2026-12-04 17:10 UTC; information only - no section here is recorded; the transfer default from GW8 is
+    xp_v2_all.csv: 0 line(s) differ
+  planner_live A: exit 0; planner_live_gw14.txt, run.txt
+  planner_live B: exit 0; planner_live_gw14.txt, run.txt
+  planner_live C: exit 0; planner_live_gw14.txt, run.txt
+  planner_live A vs B (PC copy vs committed copy):
+    planner_live_gw14.txt: byte-identical (A 5b4d40e47708b62b, B 5b4d40e47708b62b; 2430 bytes)
+    run.txt: 1 line(s) differ, only the args: line
+      A: args: --data C:\Users\Boris\AppData\Local\Temp\claude\0131a5cb73db9b13\442a647f-7693-4ced-b840-0df7f5bfd943\scratchpad\hr_data --hist C:\GIT\FPL\historical --out C:/Users/Boris/AppData/Local/Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/hr_runs\planner_live\A
+      B: args: --data C:\Users\Boris\AppData\Local\Temp\claude\0131a5cb73db9b13\442a647f-7693-4ced-b840-0df7f5bfd943\scratchpad\hr_data --out C:/Users/Boris/AppData/Local/Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/hr_runs\planner_live\B
+  planner_live B vs C (frozen clock vs real clock, information):
+    planner_live_gw14.txt: 0 line(s) differ
+  manifest vs PC copy after the runs: 22 of 22 files match
+VERDICT: PASS (77 of 77 checks)
