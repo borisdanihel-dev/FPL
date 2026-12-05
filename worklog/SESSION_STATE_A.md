@@ -16,6 +16,9 @@ every item, before the push. A fresh session reads `CLAUDE.md`,
     `plans.py` set 3 at run time.
   - **Saturday's nightly:** a one-shot session check is armed for Sat 08:03 UTC (point 2). It fires only if this
     session is still open.
+    - **Done Sat 5 Dec 09:03 UTC** (the check fired then, not at 08:03): the data commit "nightly 2026-12-05" is `2d019b8`,
+      committed 2026-12-05T03:03:51Z. STATUS WARN, checks 29/30: the one WARN is check 17, price-date gaps (no
+      snapshot on 2026-11-05); check 27 is the manual SKIP. No dispatch; nothing logged.
   - **runcommit** (re-approved in advance for Sat 5 Dec 19:30-21:00 UTC, first):
     - branch `runcommit-v2`, local only, worktree `scratchpad/rc2`;
     - commits: `3cbd04f` (`7f44c65` cherry-picked), `ca22021` (answers 1-4), `a484400` (`test_fpl`'s minutes-note
