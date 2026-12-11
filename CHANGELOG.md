@@ -4778,3 +4778,22 @@ The dry branches `dry/W3fix` and `data-dryrun-W3fix` are deleted after this entr
 - Suite by discovery, real Python first on PATH: master `ed435d6` 900 OK (11 skipped) before; 900 OK (11 skipped)
   after.
 - Only `CLAUDE.md` changes among the docs, and the edit is an append: the bytes before the section are unchanged.
+
+## 2026-12-11 — capcheck: the captain check GW8-14 (information only; prereg `prereg/capcheck.md`, method pinned `9acb617`)
+
+- **Rules compared:** (a) highest xp_v2 in the XI, (b) highest xp_v2 among MID/FWD, (c) highest-owned in the XI.
+  - xp_v2 is the point-in-time record: the log for GW11-14, the pre-deadline GW pass files for GW8-10.
+  - Ownership comes from the last export before each deadline.
+- **No rule change.** A change needs a pre-registered prospective test.
+
+**Measured** (code `90099c1`, data `ff3b212`; `worklog/capcheck/capcheck.txt`):
+- Captain points GW8-14: (a) 28, (b) 30, (c) 37, actual 30. GW11-14: 10, 18, 25 and 12. Seven weeks are too few to
+  separate the rules.
+- Mean actual minus forecast, every player with a forecast:
+  - DEF -0.41 [-0.59, -0.23]
+  - MID -0.12 [-0.27, +0.03]
+  - FWD +0.40 [+0.03, +0.80]
+  - GK +0.63 [+0.25, +1.02]
+- Starters only: DEF +0.09, MID +0.43, FWD +1.21.
+- Defenders bought that week as (a)'s captain: GW10 Gabriel +6, GW11 De Cuyper -1, GW14 Hill -5 against (b).
+- GW15 on the 11 Dec data: (a) De Cuyper 5.68; (b) and (c) Haaland 5.57.

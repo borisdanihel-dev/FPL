@@ -7,6 +7,34 @@ of `worklog/SESSION_STATE_B.md` on `origin/lane-b`. Updated at the end of
 every item, before the push. A fresh session reads `CLAUDE.md`,
 `BUILD_PLAN.md` and this file, then waits for the next instruction.
 
+- **NOW (Fri 11 Dec, 23:04 UTC): the GW15 freeze; Boris's rulings of Fri 11 Dec 10:20 UTC.** They reached the
+  session at 22:30 UTC, after their 16:00 (summary) and 21:00 (S8d merge) times. Verbatim in `prereg/capcheck.md`
+  (new), `S8d.md`, `lessons.md`, `W6.md`, `runcommit.md`, `W3fix.md`, `W5.md` and `histtests.md` (`c368bca`).
+  Nothing landed between Sat 5 Dec and today: runcommit and T1/T2 did not land on Sat 5. GW15 deadline Sat 12 Dec
+  13:30 UTC; freeze since Fri 11 Dec 07:30 UTC (tools, worklog and docs only).
+  - **Python on this PC:** `python` on PATH resolves to the Microsoft Store alias. Put
+    `/c/Users/Boris/AppData/Local/Python/bin` first before any suite (`worklog/lessons/notes.md`).
+  - **1. capcheck DONE** (information): method pinned `9acb617`; results `0fd84c8` (`worklog/capcheck/`:
+    `capcheck.txt`, `run.txt`, `summary.md`), posted 22:36 UTC.
+    - Captain points GW8-14: (a) 28, (b) 30, (c) 37, actual 30.
+    - xp_v2 runs high on DEF (-0.41 [-0.59, -0.23]) and low on FWD (+0.40 [+0.03, +0.80]).
+    - GW15: (a) De Cuyper; (b) and (c) Haaland.
+    - Candidate for later: a pre-registered prospective test of (a) against (b).
+  - **2. S8d built, not merged:** branch `S8d` (origin), code `4ff3c4c`, `test_S8c` adaptation `9c86910` (prereg
+    addendum `909fe31`), head `bc62969`.
+    - The count on the real data is 2 FT for GW15.
+    - Suites on a fresh clone: 911 OK plain (11 skipped) and with data (4 skipped).
+    - 5 of 5 mutants red.
+    - The verifier was launched at 23:03 UTC. Report draft:
+      `scratchpad/cc_2026-12-11_S8d.md` (to commit with the verifier's report).
+    - Merge after the GW15 deadline (Sat 12 Dec, after 13:30 UTC): rebase onto master, suite on a fresh clone,
+      then fast-forward.
+  - **3. lessons DONE** (docs only): acceptance pinned `fc0f80d`; the section `a0e8e8e` (nine lines; check PASS
+    5 of 5; suite 900 OK before and after).
+  - **4. W6 suspensions (information):** `worklog/W6_suspensions.md`. Yes, the data allows it: the pre-deadline
+    export's status `s` marks suspension weeks (47 of 47 played 0 minutes, GW4-14). It needs a runner change.
+  - **Not today:** runcommit, T1/T2, W5, histtests. runcommit is re-approved in advance for Sat 12 Dec 19:30-21:00
+    UTC, first; T1/T2 after it, else the next free night. W5 and histtests stay on Boris's click.
 - **NOW (Fri 4 Dec, 12:49 UTC): the GW14 pass, and landings from Sat 5 Dec.** The session stopped Sat 28 Nov ~11:50
   UTC while Boris was away; nothing landed after that. Boris's rulings of Fri 4 Dec 12:35 UTC are verbatim in
   `prereg/bundle.md`, `runcommit.md`, `W3fix.md` and `W5.md` (`debd503`). Boris has 3 FT for GW14 (bank 0.5). GW14
