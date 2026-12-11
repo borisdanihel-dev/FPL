@@ -130,3 +130,17 @@ verifier PASS and a clean write guard.
   the counts of single and pair candidates evaluated now, the triple count extrapolated, and the time per
   evaluation.
 - No re-tuning after viewing results.
+
+## Addendum (pinned Fri 11 Dec 22:57 UTC, before the change it describes; the commit time governs)
+
+The full suite on `4ff3c4c` (fresh clone, real Python first on PATH) ran 911 tests: 1 failure and 3 errors, all
+in `tests/test_S8c.py`. The design above did not foresee them. Four S8c tests run `planner_live.plan` or
+`gw_pass.bundle` on S8c's toy export, which has no transfer log, so the estimate is now 5 where S8c fixed 1. At 5
+the roll is forbidden and the toy's 15 breaks the club cap, so no plan scores.
+
+- **The fix:** those four tests pass `free_transfers=1` to `planner_live.plan` and `gw_pass.bundle`, seven calls
+  in all (lines 58, 73, 76, 82, 89, 122 and 258 on `4ff3c4c`). Their toy scenario was built for 1 FT, and their
+  assertions are unchanged, `test_the_plans_are_s8s_with_no_hits_and_one_ft`'s k = 1 included. Where the count
+  comes from is S8d's own tests' job.
+- No other test changes. Acceptance: the full suite passes on the fresh clone, plain and with `FPL_DATA_DIR`.
+- A decision for the chat, since the ruling did not name these tests.
