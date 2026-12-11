@@ -7,14 +7,16 @@ transfer suggestion; hits stay a manual call.
            builder.live_matrix: the Odds API snapshot where it prices the
            fixture, else the fallback fitted on results before the
            deadline); every fixture's source is printed
-  planner  S8's rank_plans unchanged: our 15 at selling prices, 1 free
-           transfer, hits forbidden, decay 0.85, Boris's schedule
+  planner  S8's rank_plans unchanged: our 15 at selling prices, the free
+           transfers from the transfer log (S8d: the own planner's
+           estimator, cap 5, a missed deadline counts as a roll; or
+           --free-transfers N), hits forbidden, decay 0.85, Boris's schedule
   beside   the simple rule (S8's baseline_plan on the same matrix: the best
            one-week move when its gain > 0, else roll)
   BB       information: every plan re-scored with week t's value = all 15
            + the captain (a Bench Boost in week t), re-ranked
 
-    python tools/planner_live.py [--data DIR] [--hist ROOT] [--out DIR]
+    python tools/planner_live.py [--data DIR] [--hist ROOT] [--out DIR] [--free-transfers N]
 """
 import argparse
 import os
@@ -36,7 +38,7 @@ import xp_v2_replay as XR                                         # noqa: E402
 from console_utf8 import utf8_console                             # noqa: E402
 from provenance import Run                                        # noqa: E402
 
-FREE_TRANSFERS = 1                  # the ruling: 1 FT
+FT_CAP = PL.MAX_FT                  # 5: the most free transfers that can be banked
 DECAY = PL.DECAY                    # 0.85
 SCHEDULE = "boris"
 TOP = 5
@@ -45,6 +47,21 @@ TOP_BB = 3
 
 class MissingInput(XR.MissingInput):
     """A required input is missing: reported, never substituted."""
+
+
+def free_transfers(d, override=None):
+    """(k, how): the free transfers for the export's next gameweek (S8d, prereg/S8d.md). The own planner's
+    estimator on the export's transfer and chip log (1 a gameweek, banked to 5; a gameweek with no transfers, a
+    missed deadline included, rolls one; a wildcard or free hit keeps what was banked), or the explicit override,
+    1 to 5. An estimate: confirm in the app."""
+    if override is not None:
+        if not 1 <= override <= FT_CAP:
+            raise MissingInput(f"free transfers {override}: outside 1-{FT_CAP}")
+        return override, "override"
+    return E.estimate_free_transfers(d), "from the transfer log"
+
+
+_count_free_transfers = free_transfers   # plan()'s argument of the same name shadows the function
 
 
 def fixture_sources(d, target, weeks_n, book, model):
@@ -100,8 +117,9 @@ def plan_text(ev):
                                                    for o, n in zip(ev["outs"], ev["ins"]))
 
 
-def plan(data_dir, hist_root, out=print):
+def plan(data_dir, hist_root, out=print, free_transfers=None):
     d, path, target, weeks_xp, srcs, p_start, snap = live_inputs(data_dir, hist_root)
+    k, k_how = _count_free_transfers(d, free_transfers)
     squad = CH.my_squad(d)
     budget, why = E.selling_budget(d)
     if budget is None:
@@ -109,18 +127,19 @@ def plan(data_dir, hist_root, out=print):
     bank = budget - sum(r["selling"] for r in squad)
     market = [{"id": p["id"], "name": p["web_name"], "team": p["team"], "pos": p["pos"], "price": p["price"],
                "status": p["status"]} for p in d["all_players"] if p["status"] == "a" and (p.get("mins_last4") or 0) >= 45]
-    scored, pool = PL.rank_plans(squad, bank, market, weeks_xp, FREE_TRANSFERS, p_start, DECAY, PL.SCHEDULES[SCHEDULE],
+    scored, pool = PL.rank_plans(squad, bank, market, weeks_xp, k, p_start, DECAY, PL.SCHEDULES[SCHEDULE],
                                  hits_allowed=False)
     if not scored:
         raise MissingInput("no plan scored")
-    simple = PL.baseline_plan(squad, bank, pool, weeks_xp[0], FREE_TRANSFERS)
+    simple = PL.baseline_plan(squad, bank, pool, weeks_xp[0], k)
     simple_ev = next((ev for ev in scored if PL.plan_key(ev) == PL.plan_key({"outs": simple[0], "ins": simple[1]})), None)
     bb = bb_rescore(scored, squad, weeks_xp[0])
     weeks = list(range(target, target + len(weeks_xp)))
     out(f"TRANSFER PLANNER ON XP_V2  GW{weeks[0]}-{weeks[-1]} from {os.path.basename(path)}; xp_v2 as tested (odds "
-        f"{snap or 'none before the deadline'}, else the fallback); {FREE_TRANSFERS} free transfer, no hits (a hit stays a manual "
+        f"{snap or 'none before the deadline'}, else the fallback); {k} free transfer{'' if k == 1 else 's'}, no hits (a hit stays a manual "
         f"call), decay {DECAY}, schedule {SCHEDULE} {PL.SCHEDULES[SCHEDULE]}; bank {bank:.1f}; the default from GW8 (Ruling, Tue 20 Oct, "
         f"point 1)")
+    out(f"  free transfers: {k} ({k_how}; cap {FT_CAP}, a missed deadline counts as a roll) - confirm in the app")
     by_week = defaultdict(list)
     for u, h, a, s in srcs:
         by_week[u].append(f"{h}-{a} {s}")
@@ -138,7 +157,8 @@ def plan(data_dir, hist_root, out=print):
     out(f"  information, a Bench Boost in GW{target} (week t's bench at full weight), top {TOP_BB}:")
     for i, ev in enumerate(bb[:TOP_BB], 1):
         out(f"    {i} {ev['score']:7.2f}  week-t gain {ev['gains'][0]:+5.2f}  {plan_text(ev)}" + CF.move_flag(squad, ev["outs"], ev["ins"]))
-    return {"target": target, "scored": scored, "simple": simple, "bb": bb, "sources": srcs, "bank": bank}
+    return {"target": target, "scored": scored, "simple": simple, "bb": bb, "sources": srcs, "bank": bank,
+            "k": k, "k_how": k_how}
 
 
 def main(argv=None):
@@ -147,6 +167,8 @@ def main(argv=None):
     ap.add_argument("--data", default=os.path.join(os.path.dirname(ROOT), "FPL-data"))
     ap.add_argument("--hist", default=os.path.join(ROOT, "hist"))
     ap.add_argument("--out", default=os.path.join(ROOT, "tools", "out", "planner_live"))
+    ap.add_argument("--free-transfers", type=int, default=None,
+                    help="override the count from the transfer log (1-5); without it the own planner's estimate")
     a = ap.parse_args(argv)
     os.makedirs(a.out, exist_ok=True)
     run_ = Run("tools/planner_live.py", a.out, argv)
@@ -155,7 +177,7 @@ def main(argv=None):
     def out(s=""):
         print(s); lines.append(s)
     try:
-        res = plan(a.data, a.hist, out)
+        res = plan(a.data, a.hist, out, free_transfers=a.free_transfers)
     except (MissingInput, XR.MissingInput, OL.MissingInput, CH.MissingInput, SH.MissingInput, PL.MissingInput, B.MissingInput) as e:
         print(f"missing input: {e} - nothing is substituted")
         return 2

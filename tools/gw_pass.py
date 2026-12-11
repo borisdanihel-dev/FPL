@@ -354,7 +354,7 @@ def if_he_plays(data_dir, hist_root, now, res, squad, out):
     return done
 
 
-def bundle(data_dir, out=print, now=None, hist_root=None, keep=None):
+def bundle(data_dir, out=print, now=None, hist_root=None, keep=None, free_transfers=None):
     hist_root = hist_root or os.path.join(ROOT, "hist")
     d, path = CH.newest_export(data_dir)
     log_rows = E.read_log(os.path.join(data_dir, E.LOG_PATH))
@@ -364,12 +364,14 @@ def bundle(data_dir, out=print, now=None, hist_root=None, keep=None):
     out(f"GW PASS  GW{target} (deadline {f'{dl:%Y-%m-%d %H:%M} UTC' if dl else 'not in fpl.sqlite events'}) from {os.path.basename(path)}; generated {now:%Y-%m-%d %H:%M} UTC; "
         f"information only - no section here is recorded; the transfer default from GW8 is the no-hit planner on xp_v2 (section 3, "
         f"Ruling, Tue 20 Oct, point 1), the simple rule beside it")
+    k_ft, k_how = PLV.free_transfers(d, free_transfers)          # S8d: the planner's own count, shown here
+    out(f"  free transfers for GW{target}: {k_ft} ({k_how}) - confirm in the app")
     section(out, SECTIONS[0], lambda: OL.live(data_dir, out, now=now))
     section(out, SECTIONS[1], lambda: CH.live(data_dir, out))
 
     def planner():
         try:
-            PLV.plan(data_dir, hist_root, out)
+            PLV.plan(data_dir, hist_root, out, free_transfers=free_transfers)
             out("")
             out("  below, information: S8's planner on own xP, its baseline and the named plans (the default is the xp_v2 planner above)")
         except Exception as e:                   # missing or failed: said, and the ruling's fallback; nothing substituted
@@ -383,12 +385,13 @@ def bundle(data_dir, out=print, now=None, hist_root=None, keep=None):
         out(f"  planner top plan: {p_text}")
         out(f"  planner, no hits: {n_text}")
         out(f"  {default}")
-        k = CONFIRMED_FT.get(target, inp["k"])
+        k = free_transfers if free_transfers is not None else CONFIRMED_FT.get(target, inp["k"])
         d_ev = {"events": d.get("events") or []}
         p_start = {int(r["player_id"]): float(r["predicted"]) for r in E.forecasts(log_rows, d_ev)
                    if r["source"] == "minutes" and int(r["event"]) == target}
         out("")
-        out(f"  NAMED PLANS (bundle amendment 1): free transfers {k}" + (" confirmed by Boris" if target in CONFIRMED_FT else " (the planner's estimate)")
+        out(f"  NAMED PLANS (bundle amendment 1): free transfers {k}"
+            + (" (override)" if free_transfers is not None else " confirmed by Boris" if target in CONFIRMED_FT else " (the planner's estimate)")
             + f", planner estimate {inp['k']}" + ("" if k == inp["k"] else "  [DIFFERS]")
             + f"; score = decayed gain - 4 x hits - lost FT value, Boris's schedule, decay {PL.DECAY}")
         out(f"  {'#':>2} {'score':>7} {'gain':>7} {'hits':>5} {'lostFT':>7}  {'weekly dxP':<36} plan")
@@ -488,6 +491,8 @@ def main(argv=None):
     ap.add_argument("--data", default=os.path.join(os.path.dirname(ROOT), "FPL-data"))
     ap.add_argument("--hist", default=os.path.join(ROOT, "hist"), help="xp_v2 as tested: the root holding 2025-26/ and 2026-27/")
     ap.add_argument("--out", default=os.path.join(ROOT, "tools", "out", "gw_pass"))
+    ap.add_argument("--free-transfers", type=int, default=None,
+                    help="override the free-transfer count from the transfer log (1-5), passed to the xp_v2 planner")
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
     run = Run("tools/gw_pass.py", args.out, argv)
@@ -497,7 +502,7 @@ def main(argv=None):
         print(s); lines.append(s)
     keep = {}
     try:
-        target = bundle(args.data, out, hist_root=args.hist, keep=keep)
+        target = bundle(args.data, out, hist_root=args.hist, keep=keep, free_transfers=args.free_transfers)
     except MISSING + (MissingInput,) as e:
         print(f"MISSING INPUT: {e} - stopping; nothing is substituted")
         return 2
