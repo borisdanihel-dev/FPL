@@ -1,0 +1,6 @@
+PASS  1 the last ## section is ## Lessons
+PASS  2 everything before it is byte-identical to the file before the edit
+PASS  3 every lesson line cites a resolvable commit or an existing prereg/worklog path: 9 lines
+PASS  4 the four named lessons
+PASS  5 the add-one-line rule
+VERDICT: PASS (5 of 5)

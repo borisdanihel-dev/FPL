@@ -4762,3 +4762,19 @@ The dry branches `dry/W3fix` and `data-dryrun-W3fix` are deleted after this entr
   - pack 4.85 MiB before, 10.76 MiB after;
   - checkout 6.6 MB before, 33.9 MB after (`hist/` is 27.4 MB).
 - **Verifier:** PASS, with 6 notes, none blocking (`worklog/verify_histrepo.md`).
+
+## 2026-12-11 — lessons: a "Lessons" section at the end of CLAUDE.md (docs only; prereg `prereg/lessons.md`, rulings of 4 Dec 16:55 UTC point 1 and 11 Dec 10:20 UTC point 3)
+
+- **What:** nine lines, one per mistake that cost time this season, each citing the commit or prereg that records
+  it. They include the four the ruling named: time labels from the clock; a ruling counts only once it is in
+  prereg; hard-coded constants such as `FREE_TRANSFERS`; the last-four window counting an unplayed gameweek.
+  The section asks for one line whenever a mistake is found. Today's line: `python` on PATH resolved to the
+  Microsoft Store alias (`worklog/lessons/notes.md`).
+- **No test added.** The nightly runs the suite, so a new test would change what the gate runs.
+
+**Measured:**
+- `worklog/lessons/check.py` (the acceptance pinned in `fc0f80d`): FAIL before the edit (1 of 5), PASS after
+  (5 of 5; `worklog/lessons/check.txt`).
+- Suite by discovery, real Python first on PATH: master `ed435d6` 900 OK (11 skipped) before; 900 OK (11 skipped)
+  after.
+- Only `CLAUDE.md` changes among the docs, and the edit is an append: the bytes before the section are unchanged.

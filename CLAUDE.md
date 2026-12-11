@@ -194,3 +194,18 @@ h. The main session runs Opus 5.5. Effort: xhigh for runner and data steps (1-3)
 - `HISTORICAL_VALIDATION.md` — the 2025/26 backtest plan and its leakage rules.
 - `FPL_PLAN.md` — deadlines (Prague time), chips, the weekly routine.
 - `CHANGELOG.md` — every change and measurement, with the frozen definitions.
+
+## Lessons
+
+One line per mistake that cost time this season, each with the commit or prereg that records it (ruling of Fri 4
+Dec 16:55 UTC, `prereg/lessons.md`). Add one line whenever a mistake is found.
+
+- Take every UTC label from `date -u`, never from an estimate: the session's labels ran ahead of the clock and made a pin look later than its code (`ab552df`).
+- A ruling counts as received only once it is verbatim in prereg, with its receipt time from the clock: a 16:10 UTC text was never delivered (`prereg/W5.md`, `86e50b3`), and the 10:20 UTC rulings of 11 Dec arrived at 22:30 (`c368bca`).
+- Check hard-coded constants against the live state before a pass: `planner_live.FREE_TRANSFERS` was fixed at 1 while Boris had 3 free transfers for GW14 (`cf06cdf`, `prereg/S8d.md`).
+- The last-four window counted a gameweek not yet played: GW13 was recorded with GW9-12 before GW12 had finished, so the gate held 289 players, not 304 (`prereg/W6.md`, `worklog/verify_W3fix_final.md`).
+- A verifier loads its agent file at session start; an amendment made later reaches it only through "the file on disk governs" in the launch prompt (`76d939b`).
+- Before committing a test red, check that it can go green on the intended fix: histrepo's defaults test, as first written, failed on correct code and had to be loosened (`51f5bbe`, `worklog/verify_histrepo.md`).
+- Check that a ruled test can be built before promising it: the decimal-tie test could not catch any XI change, because every XI tied at the top holds the same values (`05825ec`, `36ded64`).
+- A session one-shot fires only while the session is open, and may fire late: the Saturday-nightly check set for 08:03 UTC ran at 09:03, after the 09:00 dispatch cutoff (`4be2872`).
+- Put the real Python first on PATH before a suite run: on 11 Dec `python` resolved to the Microsoft Store alias, and four tests that start `python` by name failed for that alone (`worklog/lessons/notes.md`).
