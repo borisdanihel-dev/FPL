@@ -55,7 +55,7 @@ class Toy(unittest.TestCase):
 
     def test_the_plans_are_s8s_with_no_hits_and_one_ft(self):
         lines = []
-        res = PLV.plan(self.tmp, self.hist, lines.append)
+        res = PLV.plan(self.tmp, self.hist, lines.append, free_transfers=1)
         d, path, target, weeks_xp, srcs, p_start, snap = PLV.live_inputs(self.tmp, self.hist)
         squad = CH.my_squad(d)
         bank = 100.0 - sum(r["selling"] for r in squad)
@@ -70,23 +70,23 @@ class Toy(unittest.TestCase):
         self.assertTrue(any(l.startswith("  the simple rule beside it") for l in lines))
         self.assertTrue(any(l.startswith("  lambdas GW9: ") and "odds" in l for l in lines))
         with mock.patch.object(PLV.PL, "baseline_plan", wraps=PL.baseline_plan) as bp:
-            PLV.plan(self.tmp, self.hist, lambda s: None)
+            PLV.plan(self.tmp, self.hist, lambda s: None, free_transfers=1)
         self.assertEqual(bp.call_args.args[3], weeks_xp[0]); self.assertNotEqual(weeks_xp[0], weeks_xp[1])   # the simple rule on week t
         with mock.patch.object(PLV.PL, "rank_plans", wraps=PL.rank_plans) as rp:
-            PLV.plan(self.tmp, self.hist, lambda s: None)
+            PLV.plan(self.tmp, self.hist, lambda s: None, free_transfers=1)
         args, kw = rp.call_args
         self.assertEqual((args[4], args[6], kw["hits_allowed"]), (1, 0.85, False)); self.assertEqual(args[7], PL.SCHEDULES["boris"])
 
     def test_the_bundle_section_and_its_fallback(self):
         buf = io.StringIO()
-        G.bundle(self.tmp, out=lambda s="": buf.write(s + chr(10)), now=NOW9, hist_root=self.hist)
+        G.bundle(self.tmp, out=lambda s="": buf.write(s + chr(10)), now=NOW9, hist_root=self.hist, free_transfers=1)
         text = buf.getvalue()
         sec = text.split("TRANSFER PLANNER: THE XP_V2 NO-HIT DEFAULT, S8 AND THE BASELINE")[1].split("S9 LEAGUE")[0]
         self.assertIn("TRANSFER PLANNER ON XP_V2", sec); self.assertIn("below, information: S8's planner on own xP", sec)
         self.assertIn("the transfer default from GW8 is the no-hit planner on xp_v2", text.splitlines()[0])
         shutil.rmtree(os.path.join(self.hist, "2025-26"))
         buf = io.StringIO()
-        G.bundle(self.tmp, out=lambda s="": buf.write(s + chr(10)), now=NOW9, hist_root=self.hist)
+        G.bundle(self.tmp, out=lambda s="": buf.write(s + chr(10)), now=NOW9, hist_root=self.hist, free_transfers=1)
         sec = buf.getvalue().split("TRANSFER PLANNER: THE XP_V2 NO-HIT DEFAULT, S8 AND THE BASELINE")[1].split("S9 LEAGUE")[0]
         self.assertIn("the xp_v2 planner: missing input", sec); self.assertIn("the ruling's fallback", sec)
         self.assertNotIn("TRANSFER PLANNER ON XP_V2", sec)
@@ -119,7 +119,7 @@ class UnpricedFixture(unittest.TestCase):
         self.assertEqual(Counter(("week t" if u == target else "later weeks", s) for u, _, _, s in srcs),
                          B.live_matrix(self.tmp, self.hist, PL.HORIZON)[4])                        # the matrix's own sources
         lines = []
-        PLV.plan(self.tmp, self.hist, lines.append)
+        PLV.plan(self.tmp, self.hist, lines.append, free_transfers=1)
         self.assertEqual([l for l in lines if l.startswith(f"  lambdas GW{target}: ")],
                          [f"  lambdas GW{target}: " + ", ".join(f"{h}-{a} {s}" for u, h, a, s in srcs if u == target)])
         self.assertIn(" fallback", lines[[l.startswith(f"  lambdas GW{target}: ") for l in lines].index(True)])
@@ -255,7 +255,7 @@ class CapFlag(unittest.TestCase):
     def test_the_bundle_flags_our_15(self):
         buf = io.StringIO()
         with mock.patch.object(CH, "my_squad", side_effect=self.orig):                           # the toy's own 15, over the cap
-            G.bundle(self.tmp, out=lambda s="": buf.write(s + chr(10)), now=NOW9, hist_root=self.hist)
+            G.bundle(self.tmp, out=lambda s="": buf.write(s + chr(10)), now=NOW9, hist_root=self.hist, free_transfers=1)
         lines = buf.getvalue().splitlines()
         summary = next(l for l in lines if " slots differ; the XI " in l)
         self.assertTrue(summary.endswith("   breaks the cap: ARS 3"), summary)
