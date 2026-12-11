@@ -84,3 +84,49 @@ Standing rule: a WARN or FAIL stops that item only; park it and carry on.
 
 - **Effect here:** S8d starts once the captain check (point 1) is posted. It is built and verified on a branch;
   the merge waits until after Sat 12 Dec 13:30 UTC. The scheduled GW15 message works around it.
+
+## Design and acceptance tests (pinned Fri 11 Dec, before any code; the commit time governs)
+
+Branch `S8d` from master `0fd84c8`. Offline: `tools/planner_live.py` and `tools/gw_pass.py` only; the nightly
+imports neither (`tests/test_S4`'s import test). Merge after the GW15 deadline (Sat 12 Dec 13:30 UTC), after tests,
+verifier PASS and a clean write guard.
+
+- **The count:** the own planner's estimator, `fpl_edge.estimate_free_transfers(d)`, unchanged, on the same
+  export the planner reads. 1 FT a gameweek, banked to a cap of 5; a gameweek with no transfers, a missed deadline
+  included, rolls one; a wildcard or free hit keeps what was banked. On the latest export (gameweek 14, 11 Dec) it
+  gives 2 for GW15 (3 for GW14, 2 used).
+- **planner_live:**
+  - `FREE_TRANSFERS = 1` is removed. A new `free_transfers(d, override=None)` returns `(k, how)`: the estimate
+    with `how = "from the transfer log"`, or the override with `how = "override"`. An override outside 1-5 raises
+    `MissingInput`. Nothing is substituted.
+  - `plan(data_dir, hist_root, out=print, free_transfers=None)` passes `k` to `PL.rank_plans` and
+    `PL.baseline_plan` and prints the line `  free transfers: <k> (<how>; cap 5, a missed deadline counts as a
+    roll) - confirm in the app`. The header shows `<k> free transfer(s)`. The result carries `"k"` and `"k_how"`.
+  - CLI: `--free-transfers N` (the override).
+- **gw_pass:**
+  - CLI: `--free-transfers N`, passed to `planner_live.plan`.
+  - After the header line, it prints `  free transfers for GW<target>: <k> (<how>) - confirm in the app`, from
+    `planner_live.free_transfers` on the same export.
+  - The named plans use the override when given; otherwise they are unchanged (`CONFIRMED_FT`, else the estimate).
+- **Older worklog scripts** that read `PLV.FREE_TRANSFERS` (`worklog/gw_pass/gw8/bb_timing.py`, `gibbs_white.py`,
+  `gw9/bb_timing.py`) now fail loudly if rerun. `gw14/planner3.py` sets the attribute, which the planner no longer
+  reads. They are records of past runs and are not edited.
+- **Acceptance tests** (`tests/test_S8d.py`, hermetic, toy exports in memory):
+  1. **A rolled week:** 1 transfer in GW2, none in GW3 → 2 for GW4.
+  2. **A missed deadline:** Boris's shape this season: a 2-transfer week, then a week with no transfers and the
+     team carried over (the GW13 miss) → the miss counts as a roll (3 for GW14 from the real counts).
+  3. **The cap:** six weeks with no transfers → 5, never 6.
+  4. **The override:** `free_transfers(d, 3)` gives `(3, "override")`; 0 and 6 raise.
+  5. **planner_live:** with toy inputs (live inputs, squad, budget, `rank_plans` and `baseline_plan` patched to
+     record their `k`), both receive the estimate, or the override when given. The printed line holds the count
+     and "confirm in the app". The header no longer says "1 free transfer" when the count is 3.
+  6. **gw_pass:** `--free-transfers` parses to an int and reaches `planner_live.plan`. The line it prints holds the
+     same count as `planner_live.free_transfers` on the same export.
+  - **Red first:** on master, tests 1-3 pass (the estimator exists) and 4-6 are red. The planner never reads the
+    estimator there; that gap is the bug.
+  - **Mutants:** the cap set to 6; the roll removed (a missed week adds 0); `planner_live` back to a fixed 1; the
+    override ignored; gw_pass not passing the count. Each must turn a test red.
+- **Information** (13:45 ruling, point 3): the cost of adding three-move plans when FT >= 3. On the GW15 data:
+  the counts of single and pair candidates evaluated now, the triple count extrapolated, and the time per
+  evaluation.
+- No re-tuning after viewing results.
