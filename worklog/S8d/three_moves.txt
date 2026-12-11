@@ -2,6 +2,6 @@ THREE-MOVE COST  GW15 from fpl_export_gw14_2026-12-11.json.gz; free transfers 2
   pool per position: 1: 18, 2: 25, 3: 25, 4: 25
   single moves (out x in, same position): 361
   candidates built now: 37776 (roll 1, singles 259, pairs 37516 legal of 64980 pairings)
-  build 0.28 s; evaluation 2.86 s (76 us a plan)
+  build 0.28 s; evaluation 2.82 s (75 us a plan)
   triples: 7775940 pairings of three singles; at the pairs' legal share (0.577) about 4,489,415 legal plans
-  extrapolated: building ~34 s, evaluating ~340 s on this PC (information only; nothing is changed)
+  extrapolated: building ~33 s, evaluating ~336 s on this PC (information only; nothing is changed)
