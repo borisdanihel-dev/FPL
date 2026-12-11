@@ -180,5 +180,51 @@ class GwPass(unittest.TestCase):
         self.assertEqual(b.call_args.kwargs.get("free_transfers"), 3)
 
 
+class NamedPlans(unittest.TestCase):
+    """W1 (Boris's ruling of Sat 12 Dec 00:00 UTC, point 1; prereg addendum 2): gw_pass's named plans follow
+    --free-transfers. The planner section runs on the toy with its heavy inputs patched; its errors are not swallowed."""
+
+    def run_named(self, override, confirmed=None):
+        lines, inp = [], {"k": 2, "squad": [], "market": [], "xp_weeks": [[]], "bank": 0.0, "weeks": [14]}
+
+        def only_planner(out, title, fn):
+            if title == GP.SECTIONS[2]:
+                fn()
+        with mock.patch.object(GP.CH, "newest_export", return_value=(boris_like(), "fpl_export_gw13_x.json.gz")), \
+                mock.patch.object(GP.E, "read_log", return_value=[]), \
+                mock.patch.object(GP, "sqlite_deadline", return_value=None), \
+                mock.patch.object(GP, "section", side_effect=only_planner), \
+                mock.patch.object(GP.PLV, "plan", return_value=None), \
+                mock.patch.object(GP.PL, "live", return_value={}), \
+                mock.patch.object(GP, "planner_inputs", return_value=inp), \
+                mock.patch.object(GP, "baseline_note", return_value=("roll", "none", "none", "DEFAULT = the baseline")), \
+                mock.patch.object(GP, "CONFIRMED_FT", confirmed if confirmed is not None else {8: 1}), \
+                mock.patch.object(GP, "named_plans", return_value=[]) as named:
+            GP.bundle("data", lines.append, now=NOW, hist_root="hist", free_transfers=override)
+        self.assertEqual(named.call_count, 1)
+        header = [s for s in lines if s.startswith("  NAMED PLANS")]
+        self.assertEqual(len(header), 1)
+        return named.call_args.args[2], header[0]
+
+    def test_an_override_reaches_the_named_plans(self):
+        k, header = self.run_named(4)
+        self.assertEqual(k, 4)
+        self.assertIn(": free transfers 4 (override), planner estimate 2  [DIFFERS];", header)
+
+    def test_without_an_override_the_estimate(self):
+        k, header = self.run_named(None)
+        self.assertEqual(k, 2)
+        self.assertIn(": free transfers 2 (the planner's estimate), planner estimate 2;", header)
+        self.assertNotIn("[DIFFERS]", header)
+
+    def test_an_override_wins_over_a_confirmed_count(self):
+        k, header = self.run_named(3, confirmed={14: 1})
+        self.assertEqual(k, 3)
+        self.assertIn(": free transfers 3 (override), planner estimate 2  [DIFFERS];", header)
+        k, header = self.run_named(None, confirmed={14: 1})
+        self.assertEqual(k, 1)
+        self.assertIn(": free transfers 1 confirmed by Boris, planner estimate 2  [DIFFERS];", header)
+
+
 if __name__ == "__main__":
     unittest.main()
