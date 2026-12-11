@@ -69,3 +69,20 @@ output `worklog/capcheck/capcheck.txt` with a `run.txt` from `tools/provenance.p
   from the newest export. Applied to the GW14 XI (no GW15 transfer is in `transfers`), plus the 15's top five by
   xp_v2 with position and ownership, for context. Not a captain call: that is the GW15 message's.
 - No rule change follows from this; a change needs a pre-registered prospective test (the ruling).
+
+## Rulings, Sat 12 Dec 00:00 UTC (Boris's message verbatim, received at 23:43 UTC on Fri 11 Dec by the clock (the session's first `date -u` after it: 23:43:31), 16 minutes before its label; for this item: point 7, the GW15 captain; point 6, the follow-up test, pre-registered as its own item)
+
+Rulings (Sat 12 Dec, 00:00 UTC). Record verbatim.
+S8d:
+1. W1: yes. Prereg addendum first, then a test that the named plans follow --free-transfers.
+2. W2: yes, regenerate three_moves.txt with its run.txt.
+3. The four test_S8c tests passing free_transfers=1 explicitly: accepted. They pin the old ruled behaviour on purpose.
+4. Once 1–2 are done and a narrow verifier re-check is PASS, S8d is approved in advance (Part B rule, nine conditions) to land Sun 13 Dec 19:30–21:00 UTC. Not Saturday: Saturday night stays runcommit first, then T1/T2, as approved.
+5. Python alias: Boris will turn off the python App execution aliases. Afterwards check `python --version` and `py -0p`, re-run the four tests and report. If python isn't on PATH once the alias is off, say so; don't change PATH yourself.
+6. Yes: pre-register from GW16, prereg before any number.
+   (i) Decisive test: a position offset for xp_v2 (GK/DEF/MID/FWD), fitted on GW8–15 starters, judged on squared error for starters in GW16–20 against uncorrected xp_v2, with the bar and interval method pinned up front. If it passes, corrected xp_v2 picks the XI and captain under the existing rule (a).
+   (ii) Information only: realised captain points under (a), (b) MID/FWD only and (c) highest-owned, tracked GW16–25.
+7. GW15 captain is Haaland, vice De Cuyper: a human-layer call on the capcheck calibration (starters' FWD +1.21 [+0.68, +1.77] v DEF +0.09). Record it in worklog/gw_pass/gw15/ for grading as an override of rule (a), with that reason.
+
+- **Effect here:** point 7 is recorded in `worklog/gw_pass/gw15/captain.md` before the GW15 deadline. Point 6
+  is the item `posoffset` (`prereg/posoffset.md`). capcheck's own outputs do not change.
