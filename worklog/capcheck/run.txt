@@ -1,0 +1,9 @@
+tool: worklog/capcheck/capcheck.py
+args: --data C:/GIT/FPL-data --out worklog/capcheck
+commit: 90099c1f5f9d4c45ee38c17c9277c680c26e3649
+modified tracked files at the run: 0
+start_utc: 2026-12-11T22:35:39+00:00
+end_utc: 2026-12-11T22:35:59+00:00
+duration_s: 20
+outputs:
+  capcheck.txt  sha256 d279179834448dc3f6e636d5e0f2f985ad8679c8f9effda7ba3e06fbe2cb38b7

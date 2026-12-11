@@ -1,0 +1,77 @@
+CAPTAIN CHECK GW8-14  (prereg/capcheck.md; Boris's ruling of Fri 11 Dec 10:20 UTC, point 1)
+  data ff3b212; entry 3073318; information only, no rule change
+
+  GW8: deadline 2026-10-23 17:30Z; xp_v2 from gw_pass/gw8/xp_v2_all.csv; ownership from fpl_export_gw7_2026-10-23.json.gz (generated 2026-10-23 14:22Z)
+  GW9: deadline 2026-10-31 11:00Z; xp_v2 from gw_pass/gw9/xp_v2_all.csv; ownership from fpl_export_gw8_2026-10-30.json.gz (generated 2026-10-30 22:13Z)
+  GW10: deadline 2026-11-06 18:30Z; xp_v2 from gw_pass/gw10/xp_v2_all.csv; ownership from fpl_export_gw9_2026-11-06.json.gz (generated 2026-11-06 01:48Z)
+  GW11: deadline 2026-11-21 11:00Z; xp_v2 from log xp_v2 2026-11-21T02:49:06+00:00; ownership from fpl_export_gw10_2026-11-21.json.gz (generated 2026-11-21 02:49Z)
+  GW12: deadline 2026-11-27 18:30Z; xp_v2 from log xp_v2 2026-11-27T14:00:38+00:00; ownership from fpl_export_gw11_2026-11-27.json.gz (generated 2026-11-27 14:00Z)
+  GW13: deadline 2026-12-01 18:30Z; xp_v2 from log xp_v2 2026-12-01T10:12:11+00:00; ownership from fpl_export_gw12_2026-12-01.json.gz (generated 2026-12-01 10:12Z)
+  GW14: deadline 2026-12-05 11:00Z; xp_v2 from log xp_v2 2026-12-05T03:03:38+00:00; ownership from fpl_export_gw13_2026-12-05.json.gz (generated 2026-12-05 03:03Z)
+
+1. REALISED CAPTAIN POINTS (the captain's GW points = what the armband adds; vice if the captain played 0 min)
+  GW   rule a                           rule b                           rule c                           actual (Boris)            
+  8    Haaland 8 (xp 5.74)              Haaland 8 (xp 5.74)              Haaland 8 (own 77.2%)            Haaland 8
+  9    Haaland 2 (xp 5.66)              Haaland 2 (xp 5.66)              Haaland 2 (own 78.7%)            Haaland 2
+  10   Gabriel 8 (xp 6.81)              Haaland 2 (xp 5.34)              Haaland 2 (own 79.1%)            Gabriel 8
+  11   De Cuyper 1 (xp 5.88)            Haaland 2 (xp 5.73)              Haaland 2 (own 78.8%)            Haaland 2
+  12   Muharemović 8 (xp 5.66)          Groß 2 (xp 5.31)                 Haaland 9 (own 75.5%)            Muharemović 8
+  13   Van Hecke 0 (xp 5.43)            Haaland 8 (xp 5.38)              Haaland 8 (own 75.8%)            Muharemović 1
+  14   Hill 1 (xp 6.08)                 Haaland 6 (xp 5.23)              Haaland 6 (own 76.5%)            Hill 1
+  sum GW8-14:  a 28, b 30, c 37; actual 30
+  sum GW11-14 (log weeks): a 10, b 18, c 25; actual 12
+
+  Information: the captain under (a) and (b) from each source where both exist
+    GW11 (a): log De Cuyper 5.88; gw_pass Van Hecke 5.87
+    GW11 (b): log Haaland 5.73; gw_pass Haaland 5.69
+    GW12 (a): log Muharemović 5.66; gw_pass Muharemović 5.66
+    GW12 (b): log Groß 5.31; gw_pass Groß 5.30
+    GW14 (a): log Hill 6.08; gw_pass Hill 6.03
+    GW14 (b): log Haaland 5.23; gw_pass Haaland 5.26
+
+2. xp_v2 CALIBRATION BY POSITION, GW8-14 (mean actual - mean forecast; 90% bootstrap interval, player-weeks resampled; correlated within a match, so if anything too narrow)
+  primary: players who started (starts >= 1)
+    pos      n  forecast   actual  actual-forecast       90% interval
+    GK     137      2.84     3.61            +0.77     [+0.38, +1.19]
+    DEF    530      3.40     3.49            +0.09     [-0.14, +0.32]
+    MID    640      3.16     3.59            +0.43     [+0.23, +0.63]
+    FWD    128      3.20     4.41            +1.21     [+0.68, +1.77]
+    MID+FWD   768      3.17     3.72            +0.56     [+0.36, +0.75]
+  secondary: every forecast > 0, started or not
+    pos      n  forecast   actual  actual-forecast       90% interval
+    GK     146      2.76     3.39            +0.63     [+0.25, +1.02]
+    DEF    735      3.03     2.62            -0.41     [-0.59, -0.23]
+    MID    986      2.78     2.66            -0.12     [-0.27, +0.03]
+    FWD    204      2.78     3.18            +0.40     [+0.03, +0.80]
+    MID+FWD  1190      2.78     2.75            -0.03     [-0.17, +0.11]
+  third: Boris's XI only
+    pos      n  forecast   actual  actual-forecast       90% interval
+    GK       7      3.36     5.43            +2.07     [-0.13, +4.23]
+    DEF     26      5.13     4.27            -0.86     [-1.97, +0.23]
+    MID     28      4.76     3.75            -1.01     [-1.98, -0.01]
+    FWD     16      5.04     5.94            +0.90     [-0.62, +2.54]
+    MID+FWD    44      4.86     4.55            -0.32     [-1.18, +0.58]
+
+3. WEEKS WHERE RULE (a)'s CAPTAIN WAS A DEFENDER BOUGHT THAT WEEK
+  GW10: (a) Gabriel DEF xp 6.81, scored 8 (90 min); best MID/FWD (b) Haaland xp 5.34, scored 2 (90 min); xp gap +1.46; result +6 for (a)
+  GW11: (a) De Cuyper DEF xp 5.88, scored 1 (90 min); best MID/FWD (b) Haaland xp 5.73, scored 2 (90 min); xp gap +0.15; result -1 for (a)
+  GW14: (a) Hill DEF xp 6.08, scored 1 (90 min); best MID/FWD (b) Haaland xp 5.23, scored 6 (90 min); xp gap +0.86; result -5 for (a)
+  Also: every week where (a)'s captain was a DEF (bought or not):
+    GW10: Gabriel xp 6.81 scored 8; Haaland xp 5.34 scored 2; bought that week: yes
+    GW11: De Cuyper xp 5.88 scored 1; Haaland xp 5.73 scored 2; bought that week: yes
+    GW12: Muharemović xp 5.66 scored 8; Groß xp 5.31 scored 2; bought that week: no
+    GW13: Van Hecke xp 5.43 scored 0; Haaland xp 5.38 scored 8; bought that week: no
+    GW14: Hill xp 6.08 scored 1; Haaland xp 5.23 scored 6; bought that week: yes
+
+4. GW15 ON THE LATEST DATA (not a captain call; the GW15 message makes it)
+  xp_v2 from the log, made 2026-12-11T11:08:47+00:00; ownership from fpl_export_gw14_2026-12-11.json.gz (generated 2026-12-11 11:08Z)
+  GW15 transfers in the data: 0; the XI is GW14's
+  (a) highest xp_v2 in the XI: captain De Cuyper (DEF, xp 5.68, own 52.5%), vice Haaland (FWD, xp 5.57, own 77.1%)
+  (b) highest xp_v2, MID/FWD only: captain Haaland (FWD, xp 5.57, own 77.1%), vice Groß (MID, xp 5.20, own 47.8%)
+  (c) highest-owned in the XI: captain Haaland (FWD, xp 5.57, own 77.1%), vice De Cuyper (DEF, xp 5.68, own 52.5%)
+  the 15's top five by xp_v2:
+    De Cuyper        DEF  xp 5.68  own 52.5%  XI
+    Haaland          FWD  xp 5.57  own 77.1%  XI
+    Gabriel          DEF  xp 5.46  own 28.7%  XI
+    Van Hecke        DEF  xp 5.41  own 24.3%  bench
+    Groß             MID  xp 5.20  own 47.8%  XI
