@@ -163,3 +163,29 @@ S8d:
   `three_moves.txt` regenerated through `tools/provenance.py`, on a commit with nothing modified.
   Then a narrow verifier re-check. The `test_S8c` change stands as accepted. On PASS, S8d is approved in
   advance to land Sun 13 Dec 19:30-21:00 UTC under BUILD_PLAN Part B's nine conditions; not on Saturday.
+
+## Addendum 2 (pinned Fri 11 Dec 23:45 UTC, before the test it describes; the commit time governs): W1 and W2
+
+Ruled Sat 12 Dec 00:00 UTC, points 1 and 2 (verbatim above).
+
+- **W1, the test:** a new class `NamedPlans` in `tests/test_S8d.py`.
+  - It runs `gw_pass.bundle`'s planner section on the `boris_like()` toy (target GW14, the estimate 3). The
+    expensive inputs are patched: `planner_live.plan` and `planner.live` return nothing to show,
+    `planner_inputs` returns a fixed estimate of 2, and `baseline_note` is fixed. `named_plans` is wrapped so the
+    test sees the count it receives.
+  - Unlike the existing `run_bundle`, the planner section's exceptions are not swallowed.
+  - The cases:
+    1. Override 4: `named_plans` gets k = 4. The NAMED PLANS line reads
+       `free transfers 4 (override), planner estimate 2  [DIFFERS]`.
+    2. No override: k = 2. The line reads `free transfers 2 (the planner's estimate), planner estimate 2`, without
+       `[DIFFERS]`.
+    3. A target in `CONFIRMED_FT` (patched to {14: 1}): an override of 3 wins, with k = 3 and `(override)`. Without
+       the override, k = 1 and `confirmed by Boris`.
+  - Red first: on `eef27da`'s code with line 388 reduced to `k = CONFIRMED_FT.get(target, inp["k"])` (the
+    verifier's W1 mutant), and with the `(override)` label removed. Green on the unchanged code, which is not
+    edited.
+- **W2:** `worklog/S8d/three_moves.py` writes its output through `tools/provenance.Run`, which writes `run.txt`
+  beside it. It is run once on the commit that holds the final code and tests, with no tracked file modified, and
+  the output and `run.txt` are committed after. Its counts must equal the earlier run's; its timings are
+  information.
+- Then the narrow verifier re-check (point 4): W1, W2 and the write guard. The rest stands from `worklog/verify_S8d.md`.
