@@ -131,7 +131,7 @@ verifier PASS and a clean write guard.
   evaluation.
 - No re-tuning after viewing results.
 
-## Addendum (pinned Fri 11 Dec 22:57 UTC, before the change it describes; the commit time governs)
+## Addendum (pinned Fri 11 Dec 22:56 UTC, before the change it describes; the commit time governs; the label first read 22:57, ahead of the clock, corrected from `date -u`)
 
 The full suite on `4ff3c4c` (fresh clone, real Python first on PATH) ran 911 tests: 1 failure and 3 errors, all
 in `tests/test_S8c.py`. The design above did not foresee them. Four S8c tests run `planner_live.plan` or
