@@ -66,3 +66,16 @@ S8d:
 
 - **Effect here:** after Boris turns the alias off, the session checks `python --version` and `py -0p`, reruns
   the four tests and reports. It does not change PATH.
+
+## Rulings, Sat 12 Dec 00:00 UTC, continued (Boris's message verbatim, received at 23:56 UTC on Fri 11 Dec by the clock (the session's first `date -u` after it: 23:56:54), 4 minutes before its label; for this item: point 8, the Python aliases: nothing more)
+
+Rulings (Sat 12 Dec, 00:00 UTC, continued). Record verbatim.
+8. Python aliases: already checked by you (3.14.7, four tests pass). Nothing more.
+9. Item cloudready (tools, docs, setup script only; allowed in the freeze; prereg first). Goal: a Claude Code cloud session on borisdanihel-dev/FPL (Ubuntu 24.04, Python 3.x with uv preinstalled, Limited network) can do everything the PC session does, without the PC. Do it after the S8d re-check and before tonight's 19:30 UTC landings; if it doesn't fit, after the landings.
+   a. A cloud setup script (Bash, under 5 minutes) that installs the Python minor version the nightly pins (e.g. with uv) and nothing else. Give it to Boris as text to paste into the environment's Setup script box.
+   b. Everything the protocol needs that lives only on the PC goes into the repo or gets a cloud equivalent: the verifier's agent definition (.claude/agents/ if it's user-level now), the write guard's read-only data reference (a detached worktree of the data branch instead of C:\GIT\FPL-data), and any Windows-only paths in tools or tests.
+   c. A short "Running in the cloud" section in CLAUDE.md: start from master, read the state file, push only what the protocol already allows, and never run a cloud session and the PC session on the repo at the same time.
+   d. The full suite must pass on Linux. Report anything that's skipped there and why.
+   e. Boris is running a read-only smoke test in a cloud session tonight and will paste its report. Use it as the list of what to fix; don't re-discover it.
+
+- **Effect here:** none; the check is recorded in `worklog/lessons/notes.md` (`81f71c9`).
