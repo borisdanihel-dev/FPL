@@ -144,3 +144,22 @@ the roll is forbidden and the toy's 15 breaks the club cap, so no plan scores.
   comes from is S8d's own tests' job.
 - No other test changes. Acceptance: the full suite passes on the fresh clone, plain and with `FPL_DATA_DIR`.
 - A decision for the chat, since the ruling did not name these tests.
+
+## Rulings, Sat 12 Dec 00:00 UTC (Boris's message verbatim, received at 23:43 UTC on Fri 11 Dec by the clock (the session's first `date -u` after it: 23:43:31), 16 minutes before its label; for this item: points 1-4; point 5 is recorded in prereg/lessons.md)
+
+Rulings (Sat 12 Dec, 00:00 UTC). Record verbatim.
+S8d:
+1. W1: yes. Prereg addendum first, then a test that the named plans follow --free-transfers.
+2. W2: yes, regenerate three_moves.txt with its run.txt.
+3. The four test_S8c tests passing free_transfers=1 explicitly: accepted. They pin the old ruled behaviour on purpose.
+4. Once 1–2 are done and a narrow verifier re-check is PASS, S8d is approved in advance (Part B rule, nine conditions) to land Sun 13 Dec 19:30–21:00 UTC. Not Saturday: Saturday night stays runcommit first, then T1/T2, as approved.
+5. Python alias: Boris will turn off the python App execution aliases. Afterwards check `python --version` and `py -0p`, re-run the four tests and report. If python isn't on PATH once the alias is off, say so; don't change PATH yourself.
+6. Yes: pre-register from GW16, prereg before any number.
+   (i) Decisive test: a position offset for xp_v2 (GK/DEF/MID/FWD), fitted on GW8–15 starters, judged on squared error for starters in GW16–20 against uncorrected xp_v2, with the bar and interval method pinned up front. If it passes, corrected xp_v2 picks the XI and captain under the existing rule (a).
+   (ii) Information only: realised captain points under (a), (b) MID/FWD only and (c) highest-owned, tracked GW16–25.
+7. GW15 captain is Haaland, vice De Cuyper: a human-layer call on the capcheck calibration (starters' FWD +1.21 [+0.68, +1.77] v DEF +0.09). Record it in worklog/gw_pass/gw15/ for grading as an override of rule (a), with that reason.
+
+- **Effect here:** W1: an addendum, then one test that the named plans follow `--free-transfers`. W2:
+  `three_moves.txt` regenerated through `tools/provenance.py`, on a commit with nothing modified.
+  Then a narrow verifier re-check. The `test_S8c` change stands as accepted. On PASS, S8d is approved in
+  advance to land Sun 13 Dec 19:30-21:00 UTC under BUILD_PLAN Part B's nine conditions; not on Saturday.
