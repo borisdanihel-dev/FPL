@@ -27,3 +27,45 @@ Not today, because they touch the nightly: runcommit, T1/T2, W5, histtests.
 Advance approval under the BUILD_PLAN Part B rule, re-dated: runcommit lands Sat 12 Dec 19:30–21:00 UTC, first; T1/T2 after it the same night, else the next free night. W5 and histtests stay on Boris's click.
 
 Standing rule: a WARN or FAIL stops that item only; park it and carry on.
+
+## Method (pinned Fri 11 Dec, before any number is computed; the commit time governs)
+
+Data: `C:\GIT\FPL-data` at `ff3b212` (nightly 2026-12-11), read only. GW8-14 all have `finished = 1` and
+`data_checked = 1`. Entry 3073318. Script: `worklog/capcheck/capcheck.py` (standard library, `python -I`),
+output `worklog/capcheck/capcheck.txt` with a `run.txt` from `tools/provenance.py`.
+
+- **The XI:** `picks` positions 1-11 for the event, as picked before the deadline (no autosubs). GW13 is the team
+  carried over from GW12 (missed deadline); the rules still apply to it.
+- **xp_v2, point in time, one source per week:**
+  - GW11-14: `projection_log.csv`, source `xp_v2`, the last `made_at` before the event's deadline.
+  - GW8-10: no `xp_v2` record exists in the log. The GW pass's `worklog/gw_pass/gwN/xp_v2_all.csv` stands in:
+    each ran and was committed before its deadline (GW8 run 14:25Z, commit 14:26Z, deadline 17:30Z on 23 Oct;
+    GW9 13:14Z / 13:14Z, deadline 11:00Z on 31 Oct; GW10 09:22Z / 09:23Z, deadline 18:30Z on 6 Nov). Labelled
+    by source in every table.
+  - Information only: for GW11, 12 and 14, where both exist, the captain each source gives under (a) and (b).
+- **Ownership (rule c):** `owned_pct` from the newest export (`exports/fpl_export_*.json.gz`) whose `generated`
+  time is before the deadline.
+- **Rules.** Captain = the top of the ordering; vice = the second.
+  - (a) xp_v2 descending over the XI.
+  - (b) xp_v2 descending over the XI's MID and FWD only.
+  - (c) `owned_pct` descending over the XI.
+  - Ties: xp_v2 descending, then `owned_pct` descending, then player id ascending.
+- **Realised captain points:** the captain's GW `total_points` (from `player_gw`; a double gameweek sums its
+  rows), which is what the armband adds. If the captain played 0 minutes, the vice's points count instead
+  (FPL's rule); if both played 0, 0. Per week and summed over GW8-14 and over GW11-14 (the log weeks). Beside
+  them, information: Boris's actual captain and his points (GW7's triple captain is outside the window).
+- **Calibration of xp_v2 by position (GW8-14, the same source per week):**
+  - Primary (the ruling's "starters"): every player with an xp_v2 forecast and `starts >= 1` that GW.
+  - Secondary: every player with a forecast > 0, whether or not he started (no selection on the outcome:
+    conditioning on starting raises the actual mean for every position).
+  - Third: Boris's XI only (small sample).
+  - For each: n, mean forecast, mean actual, mean (actual - forecast) with a 90% bootstrap interval (player-weeks
+    resampled, 4,000 draws, seed 20261211). Player-weeks within one match are correlated, so the intervals are
+    too narrow if anything; stated in the output.
+- **Defenders bought that week:** every week where rule (a)'s captain is a DEF whose `transfers` row has that
+  event. For each: rule (b)'s captain (the best MID/FWD option), the xp_v2 gap ((a) minus (b)), and both
+  players' points.
+- **GW15 on the latest data:** xp_v2 from the last GW15 `xp_v2` record (`2026-12-11T11:08:47Z`); ownership
+  from the newest export. Applied to the GW14 XI (no GW15 transfer is in `transfers`), plus the 15's top five by
+  xp_v2 with position and ownership, for context. Not a captain call: that is the GW15 message's.
+- No rule change follows from this; a change needs a pre-registered prospective test (the ruling).
