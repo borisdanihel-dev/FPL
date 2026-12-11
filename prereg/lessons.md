@@ -33,3 +33,19 @@ Advance approval under the BUILD_PLAN Part B rule, re-dated: runcommit lands Sat
 Standing rule: a WARN or FAIL stops that item only; park it and carry on.
 
 - **Effect here:** point 1 of the 16:55 ruling of 4 Dec is due today, after points 1 and 2.
+
+## Acceptance (point 1), pinned Fri 11 Dec before the CLAUDE.md edit; the commit time governs
+
+Docs only: `CLAUDE.md` alone changes. No test is added to the suite, because the nightly runs the suite and a new
+test would change what the gate runs (the 20:15 ruling's reasoning for histtests). The checks run once, from a
+one-off script, `worklog/lessons/check.py`:
+
+1. `CLAUDE.md` ends with a section headed `## Lessons`, and no `## ` heading follows it.
+2. Everything before that section is byte-identical to `CLAUDE.md` on master before the edit: an append only.
+3. Every lesson is one line starting `- `. Each cites at least one pointer: a commit (7-40 hex characters, which
+   `git cat-file -e <sha>^{commit}` resolves) or a `prereg/` or `worklog/` path that exists.
+4. The four lessons the ruling names are present: time labels from the clock; a ruling counts as received only
+   once it is in prereg; hard-coded constants such as `FREE_TRANSFERS` checked against the live state; the
+   last-four window counts an unplayed gameweek.
+5. The section says that one line is added whenever a mistake is found.
+6. The full suite by discovery passes before and after (`test_fpl.py` reads `CLAUDE.md` sentences).
