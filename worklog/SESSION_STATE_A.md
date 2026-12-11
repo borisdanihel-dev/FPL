@@ -25,10 +25,13 @@ every item, before the push. A fresh session reads `CLAUDE.md`,
     - The count on the real data is 2 FT for GW15.
     - Suites on a fresh clone: 911 OK plain (11 skipped) and with data (4 skipped).
     - 5 of 5 mutants red.
-    - The verifier was launched at 23:03 UTC. Report draft:
-      `scratchpad/cc_2026-12-11_S8d.md` (to commit with the verifier's report).
-    - Merge after the GW15 deadline (Sat 12 Dec, after 13:30 UTC): rebase onto master, suite on a fresh clone,
-      then fast-forward.
+    - **Verifier WARN** (23:27 UTC, Fable 5.2 high; write guard clean). The item is parked; nothing changes until
+      Boris rules. Report `worklog/cc_2026-12-11_S8d.md`, verifier `worklog/verify_S8d.md` (both on the branch,
+      `eef27da`).
+      - W1: the named plans under `--free-transfers` in gw_pass are covered by no test.
+      - W2: `worklog/S8d/three_moves.txt` has no `run.txt`.
+      - Open decisions: W1, W2; the four `test_S8c` calls (addendum `909fe31`); the merge after the GW15 deadline
+        (rebase, fresh-clone suite, fast-forward).
   - **3. lessons DONE** (docs only): acceptance pinned `fc0f80d`; the section `a0e8e8e` (nine lines; check PASS
     5 of 5; suite 900 OK before and after).
   - **4. W6 suspensions (information):** `worklog/W6_suspensions.md`. Yes, the data allows it: the pre-deadline
