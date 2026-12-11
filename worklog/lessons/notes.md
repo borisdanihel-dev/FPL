@@ -13,3 +13,16 @@
   (11 skipped).
 - **From now on:** put the real Python first on PATH before any suite run, and call it by full path in one-off
   commands. The App execution alias is a Windows setting, and only Boris changes it.
+
+## The check after the alias (Boris's ruling of Sat 12 Dec 00:00 UTC, point 5), Fri 11 Dec 23:46-23:49 UTC
+
+- **Resolution, with PATH unchanged:** `python` resolves to `C:\Users\Boris\AppData\Local\Python\bin\python.exe`.
+  `python --version` prints Python 3.14.7. `py -0p` lists one interpreter:
+  `-V:3.14[-64] *   C:\Users\Boris\AppData\Local\Python\pythoncore-3.14-64\python.exe`.
+- **The alias:** `%LOCALAPPDATA%\Microsoft\WindowsApps` holds no `python.exe`, only `pythonw.exe` and the
+  PythonManager entry. Whether that is the setting Boris changed, the session cannot tell. It reports what it found.
+- **The four tests:** run on master `1a3ee6f` with PATH unchanged: 4 OK in 86 s, only ResourceWarnings, as before.
+  - `test_fpl.BatchRecordCheck` (2)
+  - `test_fpl.NightlyRunner.test_bat_and_nightly_write_the_same_forecasts_and_report`
+  - `tests.test_S3.Hermetic.test_the_git_using_tests_pass_with_an_empty_home`
+- The session changed no PATH or setting.
