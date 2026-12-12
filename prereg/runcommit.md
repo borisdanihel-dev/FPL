@@ -545,3 +545,15 @@ Rulings (Sat 12 Dec, 02:20 UTC). Record verbatim.
 No runner pushes before the GW15 deadline (Sat 12 Dec 13:30 UTC). Tonight's landings are unchanged: runcommit, then T1/T2, at 19:30–21:00 UTC under the advance approval.
 
 - **Effect here:** none; runcommit lands first on Sat 12 Dec 19:30-21:00 UTC under the advance approval.
+
+## Rulings, Sat 12 Dec 12:30 UTC (Boris's message verbatim, received at 12:26 UTC on Sat 12 Dec by the clock (the session's first `date -u` after it: 12:26:27), 4 minutes before its label; for this item: the last two sentences: no runner push before the GW15 deadline; tonight unchanged)
+
+Rulings (Sat 12 Dec, 12:30 UTC). Record verbatim.
+1. Keep "after that fetch" and both added clauses ("that fetch also works on a single-branch clone", "15 skips on Linux, not 13"): accepted as part of point 1.
+2. The keyword checks: leave them. If the "Running in the cloud" section changes again, compare it line by line then. No new item.
+3. DataGate temp folders:
+   a. One-off cleanup now, approved by Boris: delete only the temp folders that test_fpl.DataGate.setUp created (match its exact prefix; older than 1 hour so a running suite isn't hit). Clear the read-only attribute first where needed. Touch nothing else in %TEMP%. Report how many folders were removed and the %TEMP% entry count before and after.
+   b. Later item (name it): DataGate cleans up after itself (tearDown or addCleanup that handles git's read-only files). It's a tests/ change, so it goes through the nightly gate on a landing night, after histtests and W5, on Boris's click.
+No runner pushes before the GW15 deadline (13:30 UTC). Tonight is unchanged: runcommit, then T1/T2, 19:30–21:00 UTC under the advance approval.
+
+- **Effect here:** none; runcommit lands first on Sat 12 Dec 19:30-21:00 UTC under the advance approval.
