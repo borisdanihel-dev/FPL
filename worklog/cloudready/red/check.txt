@@ -1,0 +1,9 @@
+FAIL  1 gw_pass: a missing --data is refused, naming --data: rc 2; names --data: False; names the path: True; out made: True
+FAIL  2 gw_pass: the default sibling missing is refused, naming --data: rc 2; names --data: False; names the sibling: True; out made: True
+FAIL  3 calendar_2627: the default sibling missing is refused, naming --data: rc 1; names --data: False; names the path: True
+FAIL  4 calendar_2627: no hard-coded C:\GIT path; the default is the sibling: C:\GIT in the source: True; DB is the sibling: True
+FAIL  5 calendar_2627: --data without fpl.sqlite is refused, naming --data: rc 1; names --data: True; names C:\Users\Boris\AppData\Local\Temp\tmpbatotcd8\empty_data\fpl.sqlite: False
+FAIL  6 calendar_2627: --data DIR reads DIR/fpl.sqlite: rc 1; first line: no database at --data...
+FAIL  7 tools/cloud_setup.sh: the nightly's Python, uv only, exit 0: tools/cloud_setup.sh missing
+FAIL  8 CLAUDE.md: 'Running in the cloud' right before 'Lessons', the rest unchanged: no '## Running in the cloud' section
+VERDICT: FAIL (0 of 8)
