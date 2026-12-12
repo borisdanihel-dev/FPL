@@ -7,7 +7,7 @@ of `worklog/SESSION_STATE_B.md` on `origin/lane-b`. Updated at the end of
 every item, before the push. A fresh session reads `CLAUDE.md`,
 `BUILD_PLAN.md` and this file, then waits for the next instruction.
 
-- **NOW (Sat 12 Dec, 00:19 UTC): GW15 deadline 13:30 UTC today; tonight 19:30-21:00 UTC runcommit, then T1/T2.**
+- **NOW (Sat 12 Dec, 00:18 UTC): GW15 deadline 13:30 UTC today; tonight 19:30-21:00 UTC runcommit, then T1/T2.**
   Boris's rulings of Sat 12 Dec 00:00 UTC (received 23:43 UTC Fri) and its continuation (23:56 UTC) are verbatim in:
   - `prereg/S8d.md` (on the branch), `runcommit.md`, `W3fix.md`, `capcheck.md` and `lessons.md` (`e31bf7b`, `9bc5a53`);
   - `prereg/posoffset.md` and `prereg/cloudready.md` (new).
