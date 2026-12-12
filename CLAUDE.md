@@ -205,13 +205,14 @@ mappings (ruling 9 of Sat 12 Dec, `prereg/cloudready.md`).
 - **Python:** the Setup script `tools/cloud_setup.sh` links the nightly's 3.14 if it can download it. Otherwise
   the cloud runs the image's 3.13, and the nightly (3.14) is the reference.
 - **Paths:** `C:\GIT\FPL` -> the clone; `C:\GIT\FPL-b` -> none; `C:\GIT\FPL-data` -> a detached worktree of
-  `data` at `/tmp/data` (`git fetch origin data`, then `git worktree add --detach /tmp/data origin/data`).
-  Refresh it only with `git -C /tmp/data checkout --detach origin/data` after a fetch. It is also the write
-  guard's read-only data reference.
+  `data` at `/tmp/data` (`git fetch origin data:refs/remotes/origin/data`, then
+  `git worktree add --detach /tmp/data origin/data`; that fetch also works on a single-branch clone). Refresh it
+  only with `git -C /tmp/data checkout --detach origin/data` after that fetch. It is also the write guard's
+  read-only data reference.
 - **Commands:** run them in `/tmp/data` as on the PC (`cd /tmp/data && python3 <clone>/fpl_nightly.py --restore`).
   Tools take `--data /tmp/data`; `gw_pass` and `calendar_2627` refuse a missing data folder.
-  - The suite, in the clone: `FPL_DATA_DIR=/tmp/data python3 -m unittest discover -v -p "test*.py"`. With it the
-    7 data tests run.
+  - The suite, in the clone: `FPL_DATA_DIR=/tmp/data python3 -m unittest discover -v -p "test*.py"`. The 7 data
+    tests need `--restore` first: on a fresh `/tmp/data` two of them skip (15 skips on Linux, not 13).
   - Expected Linux skips: 11 Windows-only (`fpl_run.bat` under `cmd.exe`, a Windows file lock) and 2 that need
     `historical/2025-26` (PC only; histtests).
 - **Pushes:** only what this file already allows. Never `data`, never a force-push. Update the state file with
