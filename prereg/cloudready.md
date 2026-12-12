@@ -148,3 +148,38 @@ No runner pushes before the GW15 deadline (Sat 12 Dec 13:30 UTC). Tonight's land
   of them skip on a fresh `/tmp/data`) and its fetch (`git fetch origin data:refs/remotes/origin/data` before
   the worktree add), pinned below before the edit; a narrow verifier re-check; then the merge to master on the
   offline path (docs only). Point 2: nothing until Boris pastes the cloud check's report.
+
+## Amendment for ruling point 1 of Sat 12 Dec 02:20 UTC (design pinned 02:17 UTC by the clock, before the edit; the commit time governs)
+
+1. **Two bullets of the section change; nothing else in `CLAUDE.md`.**
+   - **Paths:** the fetch becomes `git fetch origin data:refs/remotes/origin/data`, before the unchanged
+     `git worktree add --detach /tmp/data origin/data`, with a clause that it works on a single-branch clone too.
+     The refresh line's "after a fetch" becomes "after that fetch": on a single-branch clone a plain `git fetch`
+     does not move `origin/data`, so the refresh is right only after the same fetch. This reading of point 1 is
+     listed for the chat.
+   - **The suite:** the 7 data tests need `--restore` first. On a fresh `/tmp/data` two of them skip, the two
+     that read the working export (`ExportSchema.test_real_export_if_present` and
+     `Budget.test_real_export_value_is_prices_plus_bank`), so Linux shows 15 skips, not 13.
+   - The section stays right before `## Lessons` and grows by at most 2 lines.
+2. **Checks:** `worklog/cloudready/fix_check.py`, standard library, run by hand, temporary folders only. It
+   writes `worklog/cloudready/fix/check.txt` with a `run.txt` (`tools/provenance.py`); the red run goes to
+   `fix/red/`.
+   1. **Text.** In the section: the fetch is the explicit refspec and comes before the worktree add; no other
+      fetch of `data`; the refresh says "after that fetch"; the suite bullet names `--restore`, says two of the
+      7 skip on a fresh `/tmp/data`, and gives 15 and 13. Outside the section `CLAUDE.md` is unchanged from
+      `17605ea`. `check.py`'s 8 checks still pass.
+   2. **Git.** A bare repository in a temporary folder holds this repository's `origin/master` and `origin/data`.
+      A normal clone and a single-branch clone (`--single-branch --branch master`) are made of it through
+      `file://`, so the pack protocol runs as over the network. In each clone the section's own commands, taken
+      from `CLAUDE.md` with `/tmp/data` replaced by a temporary path and run without a shell, must make a
+      worktree at the bare `data` tip. Then a probe commit (the same tree) is added to the bare `data`; the
+      section's fetch and refresh commands must move the worktree to it. Git runs with no global or system
+      config. Expected red on the old text (the single-branch clone's worktree add fails), green on the new.
+   3. **Data tests (the measurement behind the sentence; the same on both texts).** With `FPL_DATA_DIR` on the
+      normal clone's fresh worktree, the 7 data tests, run by name, skip exactly the two export tests; after
+      `fpl_nightly.py --restore` in that worktree, none skips.
+3. **Suite:** before and after, by discovery, plain and with `FPL_DATA_DIR`. A docs-only change: the results
+   must be identical.
+4. **Then:** a narrow verifier re-check of this amendment, appended to `worklog/verify_cloudready.md`; the write
+   guard; a section in `worklog/cc_2026-12-12_cloudready.md`; a new CHANGELOG entry; the state file; the merge
+   to master on the offline path.
