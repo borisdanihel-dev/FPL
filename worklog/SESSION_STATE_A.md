@@ -7,6 +7,13 @@ of `worklog/SESSION_STATE_B.md` on `origin/lane-b`. Updated at the end of
 every item, before the push. A fresh session reads `CLAUDE.md`,
 `BUILD_PLAN.md` and this file, then waits for the next instruction.
 
+- **NOW (Sat 12 Dec, 12:26 UTC): ruling ftbar recorded (`prereg/ftbar.md`, received 12:25 UTC); work starts after
+  tonight's landings (runcommit, then T1/T2, 19:30-21:00 UTC).** Offline tools and worklog only.
+  - First the read-only backtest in `worklog/ftbar/` (GW3-14 transfers; report only).
+  - Then the prereg design for rules (a) and (b), pinned before the GW16 deadline (Sat 19 Dec 11:00 UTC); GW25
+    checkpoint.
+  - Until the judgement, the deadline messages apply (a) and (b) as a human-layer call, labelled as such. Open for
+    Boris: whether GW15's messages carry it; the session reads it as from GW16.
 - **NOW (Sat 12 Dec, 02:57 UTC): GW15 deadline 13:30 UTC today; no runner push before it; tonight 19:30-21:00 UTC
   runcommit, then T1/T2, under the advance approval (unchanged).** Boris's rulings of 02:20 UTC (received 02:15 UTC)
   are verbatim in `prereg/cloudready.md`, `datarefusal.md` (new), `histtests.md`, `W5.md`, `runcommit.md` and
