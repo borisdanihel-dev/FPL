@@ -74,3 +74,63 @@ The only missing input was a named plan, "Thiago -> Joao Pedro: … no player na
    * `fpl_nightly.py:139` tells the user to `cd C:\GIT\FPL-data`.
    * There is cp1252 console handling (`console_utf8`, `fpl_edge.py:3971`), and Windows notes about missing time-zone data in `fpl_sync.py` and `checks.py`. The time-zone tests ran here and passed.
 * Not set up in this clone: the `fpl_prepush.py` pre-push hook. That's a once-per-clone step, not a Windows one.
+
+## Design (pinned Sat 12 Dec 00:32 UTC, before any change; the commit time governs)
+
+Scope, from Boris's priorities above. Only these files change: `CLAUDE.md`, `tools/gw_pass.py`,
+`tools/calendar_2627.py`, and new `tools/cloud_setup.sh` and `worklog/cloudready/`. No runner file changes and no
+file under `tests/`: the nightly gate runs `tests/`, so a test there would change what the nightly runs.
+Priorities 4 and 5 change nothing. Priority 6 is the session's duty: the state file is updated with every push.
+
+1. **CLAUDE.md, a section "## Running in the cloud"**, placed before `## Lessons`, which stays the last section.
+   At most about 20 lines:
+   - never at the same time as the PC session;
+   - start from master, read the state file;
+   - `python3 fpl_prepush.py --install` at session start;
+   - the path mapping: `C:\GIT\FPL` -> the clone; `C:\GIT\FPL-data` -> a detached worktree of `data` at
+     `/tmp/data`, refreshed only by a detached checkout of `origin/data`; `C:\GIT\FPL-b` -> none;
+   - `FPL_DATA_DIR=/tmp/data` for the suite, so the 7 data tests run;
+   - `--restore` and the tools run from `/tmp/data` as on the PC;
+   - the Python line (3.14 from the setup script when it can be downloaded, else 3.13, with the nightly as the
+     3.14 reference);
+   - the expected Linux skips;
+   - push only what the protocol already allows.
+   No other line of `CLAUDE.md` changes.
+2. **The data folder is never guessed.**
+   - `tools/gw_pass.py`: if `--data` (default: the repo's sibling `FPL-data`) is not a folder, `main` prints
+     `MISSING INPUT: no data folder at <path> - pass --data DIR, ...` and returns 2, before it creates the output
+     folder. `bundle()` is unchanged.
+   - `tools/calendar_2627.py`:
+     - The hard-coded `C:\GIT\FPL-data\fpl.sqlite` becomes the sibling `FPL-data/fpl.sqlite`, found from the
+       repository.
+     - It takes `--data DIR`, meaning `DIR/fpl.sqlite`.
+     - The positional DB argument still works.
+     - A missing sibling folder or database prints a line naming `--data` and returns 1, as a missing database
+       does today.
+   - The ten other tools with the same sibling default are out of scope; they are listed for the chat.
+3. **`tools/cloud_setup.sh`, the text for the environment's Setup script box.**
+   - It uses Bash. It installs only the Python minor version the nightly pins (3.14), with `uv python install`,
+     under a 240 s timeout, and links it as `python` and `python3` in `/usr/local/bin` (or `~/.local/bin` if
+     that is not writable).
+   - It always exits 0, so a failed download cannot block the environment. It prints what it did, or that the
+     cloud stays on its own 3.13.
+   - Whether 3.14 downloads under Limited network is tested in the next cloud session (priority 3).
+4. **Checks:** `worklog/cloudready/check.py`, standard library, run by hand, with temporary folders only. It
+   writes `check.txt` with a `run.txt`.
+   - gw_pass with a missing `--data`, and with the default when the sibling is missing: return 2; one line
+     naming `--data` and the path; no traceback; no output folder made.
+   - calendar_2627 with the default when the sibling is missing, and with `--data` on a folder without
+     `fpl.sqlite`: return 1 and a line naming `--data`.
+   - calendar_2627 with `--data` on a folder holding a toy `fpl.sqlite`: it reads it.
+   - The setup script's version equals `nightly.yml`'s `python-version`. Its text has no `pip`, `apt` or other
+     install beyond `uv python install`.
+   - `CLAUDE.md`: `## Lessons` is still last, the new section sits right before it, and every other line is
+     unchanged.
+   - Red first on the current code, then green.
+5. **Suite:** before and after, by discovery, on fresh clones on the PC, plain and with `FPL_DATA_DIR`. Linux:
+   the smoke test's run (900 OK, 20 skipped) is the before. The after is tonight's nightly gate, and the next cloud
+   session with `FPL_DATA_DIR`, where the 7 data tests should run.
+6. **Rebase check:** `S8d` also changes `tools/gw_pass.py`'s `main`. A merge of this item and `S8d` is tried in a
+   scratch clone; it must apply without conflict.
+7. Then the verifier, the write guard, the report, the CHANGELOG and the state file. The item merges to master
+   (offline) before the 19:30 UTC landings.
