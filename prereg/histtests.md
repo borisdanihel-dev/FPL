@@ -61,3 +61,15 @@ Advance approval under the BUILD_PLAN Part B rule, re-dated: runcommit lands Sat
 
 Standing rule: a WARN or FAIL stops that item only; park it and carry on.
 
+## Rulings, Sat 12 Dec 02:20 UTC (Boris's message verbatim, received at 02:15 UTC on Sat 12 Dec by the clock (the session's first `date -u` after it: 02:15:04), 5 minutes before its label; for this item: point 4: the one-line message change at fpl_nightly.py:139, in whichever of histtests and W5 lands first)
+
+Rulings (Sat 12 Dec, 02:20 UTC). Record verbatim.
+1. Yes: fix both lines in CLAUDE.md's "Running in the cloud" section. The 7 data tests need --restore, and two of them skip on a fresh /tmp/data; say that. The fetch is `git fetch origin data:refs/remotes/origin/data` before the worktree add. Narrow re-check, then merge on the same offline path (docs only).
+2. Yes: Boris will paste tools/cloud_setup.sh into the fpl environment and run a read-only cloud check after the GW15 deadline. Nothing for you until he pastes its report.
+3. Yes, as a later item (offline tools, low priority, after S8d and W5): the clear --data refusal for the twelve other tools that default to the sibling FPL-data.
+4. Leave fpl_nightly.py:139 for the next runner landing (histtests or W5, whichever lands first), as a one-line message change listed in that item's prereg.
+No runner pushes before the GW15 deadline (Sat 12 Dec 13:30 UTC). Tonight's landings are unchanged: runcommit, then T1/T2, at 19:30–21:00 UTC under the advance approval.
+
+- **Effect here:** if histtests lands before W5, its change list includes the one-line message change of
+  `fpl_nightly.py:139` (the restore hint `cd C:\GIT\FPL-data`), listed in its design before any code; W5 then
+  does not carry it.

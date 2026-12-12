@@ -727,3 +727,14 @@ S8d:
 7. GW15 captain is Haaland, vice De Cuyper: a human-layer call on the capcheck calibration (starters' FWD +1.21 [+0.68, +1.77] v DEF +0.09). Record it in worklog/gw_pass/gw15/ for grading as an override of rule (a), with that reason.
 
 - **Effect here:** none; T1/T2 follow runcommit on Sat 12 Dec, else the next free night.
+
+## Rulings, Sat 12 Dec 02:20 UTC (Boris's message verbatim, received at 02:15 UTC on Sat 12 Dec by the clock (the session's first `date -u` after it: 02:15:04), 5 minutes before its label; for this item: the last two sentences: no runner push before the GW15 deadline; tonight's landings unchanged)
+
+Rulings (Sat 12 Dec, 02:20 UTC). Record verbatim.
+1. Yes: fix both lines in CLAUDE.md's "Running in the cloud" section. The 7 data tests need --restore, and two of them skip on a fresh /tmp/data; say that. The fetch is `git fetch origin data:refs/remotes/origin/data` before the worktree add. Narrow re-check, then merge on the same offline path (docs only).
+2. Yes: Boris will paste tools/cloud_setup.sh into the fpl environment and run a read-only cloud check after the GW15 deadline. Nothing for you until he pastes its report.
+3. Yes, as a later item (offline tools, low priority, after S8d and W5): the clear --data refusal for the twelve other tools that default to the sibling FPL-data.
+4. Leave fpl_nightly.py:139 for the next runner landing (histtests or W5, whichever lands first), as a one-line message change listed in that item's prereg.
+No runner pushes before the GW15 deadline (Sat 12 Dec 13:30 UTC). Tonight's landings are unchanged: runcommit, then T1/T2, at 19:30–21:00 UTC under the advance approval.
+
+- **Effect here:** none; T1/T2 follow runcommit on Sat 12 Dec 19:30-21:00 UTC, else the next free night.

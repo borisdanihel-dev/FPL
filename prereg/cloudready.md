@@ -134,3 +134,17 @@ Priorities 4 and 5 change nothing. Priority 6 is the session's duty: the state f
    scratch clone; it must apply without conflict.
 7. Then the verifier, the write guard, the report, the CHANGELOG and the state file. The item merges to master
    (offline) before the 19:30 UTC landings.
+
+## Rulings, Sat 12 Dec 02:20 UTC (Boris's message verbatim, received at 02:15 UTC on Sat 12 Dec by the clock (the session's first `date -u` after it: 02:15:04), 5 minutes before its label; for this item: points 1-2; point 3 is the item `datarefusal` (prereg/datarefusal.md); point 4 is recorded in prereg/histtests.md and prereg/W5.md; the last two sentences in prereg/runcommit.md and prereg/W3fix.md)
+
+Rulings (Sat 12 Dec, 02:20 UTC). Record verbatim.
+1. Yes: fix both lines in CLAUDE.md's "Running in the cloud" section. The 7 data tests need --restore, and two of them skip on a fresh /tmp/data; say that. The fetch is `git fetch origin data:refs/remotes/origin/data` before the worktree add. Narrow re-check, then merge on the same offline path (docs only).
+2. Yes: Boris will paste tools/cloud_setup.sh into the fpl environment and run a read-only cloud check after the GW15 deadline. Nothing for you until he pastes its report.
+3. Yes, as a later item (offline tools, low priority, after S8d and W5): the clear --data refusal for the twelve other tools that default to the sibling FPL-data.
+4. Leave fpl_nightly.py:139 for the next runner landing (histtests or W5, whichever lands first), as a one-line message change listed in that item's prereg.
+No runner pushes before the GW15 deadline (Sat 12 Dec 13:30 UTC). Tonight's landings are unchanged: runcommit, then T1/T2, at 19:30–21:00 UTC under the advance approval.
+
+- **Effect here:** point 1: an amendment to the section's suite line (the 7 data tests need `--restore`; two
+  of them skip on a fresh `/tmp/data`) and its fetch (`git fetch origin data:refs/remotes/origin/data` before
+  the worktree add), pinned below before the edit; a narrow verifier re-check; then the merge to master on the
+  offline path (docs only). Point 2: nothing until Boris pastes the cloud check's report.
