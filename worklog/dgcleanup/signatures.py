@@ -33,7 +33,8 @@ from provenance import Run                                        # noqa: E402
 
 NAME = re.compile(r"^tmp[a-z0-9_]{8}$")
 OBJ = re.compile(r"[\\/]objects[\\/]([0-9a-f]{2})[\\/]([0-9a-f]{38})$")
-MIXED = {"tests.test_S3.Hermetic", "tests.test_S8c_p5.SigningOffInEveryTestRepo"}   # they rerun other classes' tests
+MIXED = {"tests.test_S3.Hermetic", "tests.test_S8c_p5.SigningOffInEveryTestRepo"}   # they rerun other classes' tests;
+#   they give signatures only for kinds no other class leaves (S8c_p5's own [bare])
 MIN_BLOB = 100
 
 
@@ -109,16 +110,18 @@ def main(argv=None):
         sig_blob = defaultdict(dict)        # kind -> {blob id: (class, first line)}
         sig_file = defaultdict(dict)        # kind -> {(relpath, sha256): class}
         produced = defaultdict(set)         # kind -> classes that left it
-        for cls in sorted(os.listdir(a.attr)):
+        order = sorted(c for c in os.listdir(a.attr) if os.path.isdir(os.path.join(a.attr, c)))
+        order = [c for c in order if c not in MIXED] + [c for c in order if c in MIXED]
+        for cls in order:
             cdir = os.path.join(a.attr, cls)
-            if not os.path.isdir(cdir) or cls in MIXED:
-                continue
             by_kind = defaultdict(list)
             for n in os.listdir(cdir):
                 p = os.path.join(cdir, n)
                 if os.path.isdir(p):
                     by_kind[kind_of(p)].append(p)
             for kind, folders in by_kind.items():
+                if cls in MIXED and produced[kind]:
+                    continue                # a kind another class makes: the mixed class only reran that class
                 produced[kind].add(cls)
                 objs = [loose_objects(p) for p in folders]
                 common = set(objs[0]).intersection(*objs[1:]) if objs else set()

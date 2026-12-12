@@ -1,0 +1,142 @@
+140 functions call tempfile.mkdtemp (188 calls)
+file:line | scope | calls | git | cleanup | names joined in the scope
+test_fpl.py:382 | Regressions.test_diff_with_no_previous_export_still_reports | 1 | - | finally rmtree | fpl_export_gw3.json
+test_fpl.py:462 | ExternalProjections._csv | 1 | - | none | proj.csv
+test_fpl.py:525 | ExternalProjections.test_defcon_correction_recovers_missing_points | 1 | - | finally rmtree | p.csv
+test_fpl.py:573 | ProjectionLogKey.setUp | 1 | - | addCleanup rmtree ignore_errors | fpl.sqlite, fpl_edge.py, log.csv, migrate_data_branch.py, own, projection_log.csv, tools, xg
+test_fpl.py:808 | ProjectionLog.setUp | 1 | - | tearDown rmtree | log.csv
+test_fpl.py:1029 | BottomUpModel.test_blank_gameweek_gets_no_forecast | 1 | - | finally rmtree | log.csv
+test_fpl.py:1056 | BottomUpModel.test_double_gameweek_sums_both_fixtures | 1 | - | finally rmtree | log.csv
+test_fpl.py:1056 | BottomUpModel.logged | 1 | - | finally rmtree | log.csv
+test_fpl.py:1085 | BottomUpModel.test_both_models_log_side_by_side | 1 | - | finally rmtree | log.csv
+test_fpl.py:1455 | OwnModelAtGW18._record | 1 | - | finally rmtree | log.csv
+test_fpl.py:1514 | ExportGrain.test_double_gameweek_exports_one_row_per_player | 1 | - | finally rmtree | fpl_sync.py
+test_fpl.py:1599 | CanonicalContract.test_both_adapters_emit_the_same_contract | 1 | - | finally rmtree | -
+test_fpl.py:1635 | HistoricalAdapter._canon | 1 | - | finally rmtree | -
+test_fpl.py:1663 | HistoricalAdapter.test_missing_file_stops_rather_than_substituting | 1 | - | finally rmtree | teams.csv
+test_fpl.py:1759 | MinutesBaseline._record | 1 | - | finally rmtree | log.csv
+test_fpl.py:1812 | MinutesBaseline.test_all_four_sources_log_side_by_side | 1 | - | finally rmtree | log.csv
+test_fpl.py:2045 | _calibration | 1 | - | finally rmtree | log.csv
+test_fpl.py:2141 | SyncExportsSettledFlags.test_export_carries_data_checked_and_unfinished_fixtures | 1 | - | finally rmtree | fpl_sync.py
+test_fpl.py:2226 | ExportWindow._export_at | 1 | - | finally rmtree ignore_errors | -
+test_fpl.py:2259 | Shipping.setUp | 1 | - | tearDown rmtree | FPL, archive, backup, drive, fpl.sqlite, fpl_2026-09-22.txt, fpl_export_gw5.json, fpl_export_gw5_2026-09-20.json, nope.txt, outbox, work
+test_fpl.py:2365 | RecordResilience.setUp | 1 | - | tearDown rmtree | fpl_export_gw3.json, projection_log.csv, status.tmp
+test_fpl.py:2497 | BatchRecordCheck._run | 1 | - | finally rmtree ignore_errors | fpl_run.bat, reports
+test_fpl.py:2557 | StrandedTmp.setUp | 1 | - | tearDown rmtree | projection_log.csv
+test_fpl.py:3297 | WildcardCrossPosition.test_cli_formation_and_split_reach_the_section | 1 | - | finally rmtree ignore_errors | fpl_export_gw3.json
+test_fpl.py:3907 | SyncNetwork._main | 1 | - | finally rmtree ignore_errors | t.sqlite
+test_fpl.py:3985 | NightlyRunner._world | 1 | - | addCleanup rmtree ignore_errors | -
+test_fpl.py:4147 | NightlyRunner.test_code_and_data_live_apart | 1 | - | addCleanup rmtree ignore_errors | MODE, exports, fpl_export_gw3.json, logs, reports, watchlist.txt
+test_fpl.py:4185 | NightlyRunner._data_repo | 1 | git | addCleanup rmtree ignore_errors | .gitignore, exports, fpl_export_gw5.json, fpl_export_gw5_2026-10-01.json, fpl_export_gw6_2026-10-04.json, src
+test_fpl.py:4240 | NightlyRunner.test_restore_refuses_the_code_folder_and_a_folder_without_exports | 1 | - | addCleanup rmtree ignore_errors | -
+test_fpl.py:4267 | NightlyRunner.test_on_one_date_the_gzipped_export_wins | 1 | - | addCleanup rmtree ignore_errors | exports, fpl_export_gw7.json, fpl_export_gw7_2026-10-17.json, src
+test_fpl.py:4280 | NightlyRunner.test_the_gzipped_archive_is_byte_stable | 1 | - | addCleanup rmtree ignore_errors | a, b, fpl_export_gw7.json
+test_fpl.py:4539 | WatchFile.setUpClass | 1 | git | tearDownClass rmtree | projection_log.csv, watch_2026-10-07.txt, watchlist.txt
+test_fpl.py:4687 | FreeHit.setUpClass | 1 | - | tearDownClass rmtree | fpl_export_gw3.json, projection_log.csv, report.txt
+test_fpl.py:5040 | DataGate.setUp | 1 | git | addCleanup rmtree ignore_errors | fpl.sql, fpl.sqlite, fpl_sync.py, migrate_data_branch.py, projection_log.csv, rebuilt.sqlite, tools
+test_fpl.py:5429 | BackupStep.setUp | 1 | - | addCleanup rmtree ignore_errors | .github, backup.sh, bin, date, gh, gh.log, gh.state, nightly.yml, workflows
+test_fpl.py:5595 | Publish.setUp | 1 | git | addCleanup rmtree ignore_errors | .git, fpl.sql, fpl.sqlite, rebase-merge, remote.git
+test_fpl.py:5809 | PrePush.setUp | 1 | git | addCleanup rmtree ignore_errors | clone, data-worktree, fpl_prepush.py, remote.git, reports, watch_2026-10-18.txt
+test_fpl.py:6040 | StepTwoSync.test_a_list_line_without_a_date_or_a_reason_lists_nothing | 1 | - | addCleanup rmtree ignore_errors | gaps.txt
+test_fpl.py:6148 | StepTwoSync._export | 1 | - | addCleanup rmtree ignore_errors | -
+test_fpl.py:6289 | StepTwoEdge.test_the_stuck_command_exits_one_and_names_the_gameweek | 1 | - | addCleanup rmtree ignore_errors | fpl_edge.py, fpl_export_gw3.json
+test_fpl.py:6327 | StepTwoEdge.test_a_double_gameweek_is_one_row_with_two_fixtures | 1 | - | addCleanup rmtree ignore_errors | -
+test_fpl.py:6446 | StepTwoSelling._squad | 1 | - | addCleanup rmtree ignore_errors | -
+test_fpl.py:6525 | StepTwoRuleset.test_every_live_and_historical_row_carries_its_ruleset | 1 | - | addCleanup rmtree ignore_errors | -
+tests/test_FJ.py:264 | MainEndToEnd.setUp | 1 | - | tearDown rmtree | checkpoint.txt, out
+tests/test_S10.py:167 | Normalise.setUp | 1 | - | addCleanup rmtree ignore_errors | 2025-26, 2026-27, elements_positions.csv, game_config.json, merged_gw.csv, out.csv, players_raw.csv
+tests/test_S10b.py:75 | Reproduction.setUp | 1 | - | addCleanup rmtree ignore_errors | -
+tests/test_S10b.py:90 | Reproduction.test_the_share_the_managers_and_a_miss | 1 | - | addCleanup rmtree ignore_errors | -
+tests/test_S10b.py:110 | Normalise.setUp | 1 | - | addCleanup rmtree ignore_errors | out.csv
+tests/test_S10b.py:140 | CLI.test_the_season_argument_and_run_txt | 1 | - | finally rmtree ignore_errors | n.csv, out, rules_test_2024-25.txt
+tests/test_S14.py:156 | Toy2526.setUpClass | 3 | - | tearDownClass rmtree | rescored.csv
+tests/test_S14.py:230 | LiveAndBundle.test_captain_table_live_and_in_the_bundle | 2 | - | finally rmtree ignore_errors | 2025-26
+tests/test_S14.py:270 | CLI.test_cli_run_txt_and_isolation | 5 | - | finally rmtree ignore_errors | captain_gw9.txt, out, points_pmf_2025-26.txt
+tests/test_S15.py:217 | Season.setUpClass | 2 | - | tearDownClass rmtree | 2023-24, 2024-25, rescored.csv
+tests/test_S15.py:286 | Live.test_wildcard_freehit_bb | 2 | - | finally rmtree ignore_errors | -
+tests/test_S15.py:331 | Live.test_the_difference_is_against_the_cap_on_build | 2 | - | finally rmtree ignore_errors | -
+tests/test_S15.py:354 | Live.test_the_rule_under_bench_boost | 2 | - | finally rmtree ignore_errors | -
+tests/test_S15.py:370 | Live.test_the_cap_flag | 2 | - | finally rmtree ignore_errors | -
+tests/test_S15.py:399 | Live.test_rule_keeps_to_the_live_budget | 2 | - | finally rmtree ignore_errors | -
+tests/test_S15.py:416 | Live.test_rule_short_of_a_squad_is_reported_not_substituted | 2 | - | finally rmtree ignore_errors | -
+tests/test_S15.py:439 | Isolation.test_cli_and_isolation | 1 | - | finally rmtree ignore_errors | none
+tests/test_S16.py:108 | Database.setUp | 1 | - | addCleanup rmtree ignore_errors | fpl.sqlite, none.sqlite
+tests/test_S16_part1.py:42 | Counts.setUp | 1 | - | addCleanup rmtree ignore_errors | 2019-20, 2022-23, 2024-25, 2025-26
+tests/test_S16_part1.py:137 | Isolated.test_it_runs_isolated | 1 | - | addCleanup rmtree ignore_errors | 2024-25, 2025-26, blank_double.py, tools
+tests/test_S3.py:325 | TheChecks.test_15_a_real_corrupt_file_is_a_fail | 1 | - | addCleanup rmtree ignore_errors | x.sqlite
+tests/test_S3.py:566 | ChecksMain.setUp | 1 | git | addCleanup rmtree ignore_errors | fpl.sqlite, fpl_export_gw7.json, reports, status_dryrun.txt
+tests/test_S3.py:640 | PublishOnAFail.setUp | 1 | git | addCleanup rmtree ignore_errors | fpl.sqlite, remote.git, reports, run, seed
+tests/test_S3.py:714 | BackupRun.setUp | 1 | - | addCleanup rmtree ignore_errors | github_output, reports, status.txt
+tests/test_S3.py:737 | BackupRun.test_it_exits_without_writing_when_the_status_file_exists | 1 | - | addCleanup rmtree ignore_errors | github_output
+tests/test_S3.py:806 | FailureIssue.setUp | 1 | git | addCleanup rmtree ignore_errors | reports, status.txt
+tests/test_S3.py:943 | RetryPolicy.test_the_sync_prints_its_stats_even_when_it_stops_early | 1 | - | addCleanup rmtree ignore_errors | -
+tests/test_S3.py:1026 | Hermetic.test_the_git_using_tests_pass_with_an_empty_home | 1 | git | addCleanup rmtree ignore_errors | empty.gitconfig
+tests/test_S3.py:1086 | FastTrack.test_the_nightly_runs_the_checks_last_and_a_fail_turns_it_red | 1 | - | addCleanup rmtree ignore_errors | __pycache__
+tests/test_S3.py:1106 | FastTrack.test_the_nightly_says_tests_ok_only_on_a_green_suite | 1 | - | addCleanup rmtree ignore_errors | -
+tests/test_S6b.py:74 | Toys.setUpClass | 3 | - | tearDownClass rmtree | rescored.csv, x.csv
+tests/test_S6b.py:231 | CLI.test_cli_and_isolation | 3 | - | finally rmtree ignore_errors | out, rescored_2025-26.csv, run.txt, xp_v2_replay_2025-26.txt
+tests/test_S6c.py:97 | Toys.setUpClass | 3 | - | finally rmtree ignore_errors, tearDownClass rmtree | rescored.csv
+tests/test_S6c.py:174 | Toys.test_window_fdr_side_and_double | 1 | - | finally rmtree ignore_errors | -
+tests/test_S6c.py:200 | Toys.test_personal_prior_filter_and_ambiguous_names | 2 | - | finally rmtree ignore_errors | -
+tests/test_S6c.py:316 | Info2627.test_last_snapshot_lockdown_and_not_available | 1 | - | finally rmtree ignore_errors | fpl.sqlite
+tests/test_S6c.py:361 | CLI.test_cli | 4 | - | finally rmtree ignore_errors | missing, out, run.txt, s6c_2025-26.txt
+tests/test_S6d.py:108 | AsTested.test_core_equals_s6b_replay | 2 | - | finally rmtree ignore_errors | -
+tests/test_S6d.py:131 | Live.setUp | 2 | - | tearDown rmtree | 2025-26, 2026-27, E0_toy27_fetched_2026-10-18.csv, elements_positions.csv, exports, fpl.sqlite, fpl_export_gw8_2026-10-17.json.gz, none.csv
+tests/test_S6d.py:253 | Bundle.test_section_five_and_the_keeper_line | 2 | git | finally rmtree ignore_errors | 2025-26
+tests/test_S6d.py:291 | CLI.test_cli_run_txt_and_isolation | 2 | - | finally rmtree ignore_errors | 2025-26, out, xp_v2_live_gw9.txt
+tests/test_S6e.py:76 | Toy.setUpClass | 3 | - | tearDownClass rmtree | rescored.csv
+tests/test_S6e2.py:84 | Toy.setUpClass | 2 | - | finally rmtree ignore_errors, tearDownClass rmtree | 2023-24, 2024-25, none, r.csv, rescored.csv, run.txt, s6e2_2024-25.txt
+tests/test_S6e2.py:172 | Toy.test_cli_and_isolation | 1 | - | finally rmtree ignore_errors | none, run.txt, s6e2_2024-25.txt
+tests/test_S6f.py:56 | Toy.setUpClass | 2 | git | finally rmtree ignore_errors, tearDownClass rmtree | 2023-24, 2024-25, fd.csv, merged_gw.csv, none, r.csv, rescored.csv, run.txt, s6f_2024-25.txt
+tests/test_S6f.py:123 | Toy.test_defcon_counts_are_refused | 1 | - | finally rmtree ignore_errors | merged_gw.csv, r.csv
+tests/test_S6f.py:172 | Toy.test_cli_run_txt_and_isolation | 1 | - | finally rmtree ignore_errors | none, run.txt, s6f_2024-25.txt
+tests/test_S8b.py:32 | Toy.setUpClass | 2 | - | finally rmtree ignore_errors, tearDownClass rmtree | 2023-24, 2024-25, none, r.csv, rescored.csv, src.csv
+tests/test_S8b.py:140 | Toy.test_restored_after_an_error_and_isolation | 1 | - | finally rmtree ignore_errors | none
+tests/test_S8c.py:38 | Toy.setUp | 2 | - | tearDown rmtree | 2025-26
+tests/test_S8c.py:100 | UnpricedFixture.setUp | 2 | - | tearDown rmtree | -
+tests/test_S8c.py:159 | CapFlag.setUp | 2 | - | tearDown rmtree | -
+tests/test_S8c.py:279 | XpV2Csv.setUp | 3 | - | addCleanup rmtree ignore_errors | 2025-26, exports, gw9_pass.txt, run.txt, xp_v2_all.csv
+tests/test_S8c.py:339 | XpV2Csv.test_the_print_is_the_same_without_the_csv | 1 | - | addCleanup rmtree ignore_errors | gw9_pass.txt, xp_v2_all.csv
+tests/test_S8c.py:403 | IfHePlays.setUp | 2 | - | addCleanup rmtree ignore_errors | exports, gw9_pass.txt, own_check.csv, xp_v2_all.csv
+tests/test_S8c.py:428 | IfHePlays.run_main | 1 | - | addCleanup rmtree ignore_errors | gw9_pass.txt, xp_v2_all.csv
+tests/test_S8c_p5.py:39 | SigningOffInEveryTestRepo.setUp | 1 | git | addCleanup rmtree ignore_errors | bare, f, hostile.gitconfig, no-such-gpg
+tests/test_W1.py:88 | FplEp._record | 1 | - | addCleanup rmtree ignore_errors | log.csv
+tests/test_W1.py:140 | FplEp.test_the_cli_writes_record_skip_and_exits_zero | 1 | - | addCleanup rmtree ignore_errors | fpl_edge.py, st.txt
+tests/test_W1.py:218 | OddsCollector.setUp | 1 | - | addCleanup rmtree ignore_errors | .github, fpl.sqlite, fpl_odds.py, nightly.yml, odds, workflows
+tests/test_W1.py:314 | OddsCollector.test_the_key_goes_to_the_api_and_nowhere_else | 1 | - | none | -
+tests/test_W1.py:358 | OddsCollector.test_a_dry_run_calls_the_api_only_with_odds_live | 1 | - | none | -
+tests/test_W1.py:374 | OddsCollector.test_the_api_is_called_only_in_github_actions | 1 | - | addCleanup rmtree ignore_errors | odds
+tests/test_W1.py:392 | OddsCollector.test_the_command_line_reads_github_actions_from_its_environment | 1 | - | addCleanup rmtree ignore_errors | -
+tests/test_W1.py:423 | OddsAppendOnly.setUp | 1 | git | addCleanup rmtree ignore_errors | fpl.sqlite, odds, odds_2026-10-18T2141Z.json.gz, odds_2026-10-19T2141Z.json.gz, projection_log.csv
+tests/test_W1.py:474 | BigFiles.test_a_big_file_is_found_and_named | 1 | - | addCleanup rmtree ignore_errors | .git, odds
+tests/test_W1.py:564 | OddsNeverCostsTheNight.test_a_crashing_collector_and_the_night_still_commits | 1 | git | addCleanup rmtree ignore_errors | .gitignore, MODE, code, data, fpl.sqlite, fpl_export_gw3.json, projection_log.csv, remote.git, seed
+tests/test_W1.py:632 | NightlyOrder.test_the_odds_step_has_the_key_and_the_suite_does_not | 1 | - | addCleanup rmtree ignore_errors | collecting odds ..., recording forecasts for next GW ..., syncing FPL API ...
+tests/test_W1b.py:309 | DueGate.setUp | 1 | git | addCleanup rmtree ignore_errors | data, fpl.sqlite, github_output
+tests/test_W1b.py:420 | Hook.setUp | 1 | git | addCleanup rmtree ignore_errors | fpl.sqlite, tool.py
+tests/test_W2.py:122 | SyncColumns.test_the_export_skips_a_flagged_row | 1 | - | finally rmtree ignore_errors | fpl_export_gw7.json
+tests/test_W2.py:142 | SixthSource.setUp | 1 | - | addCleanup rmtree ignore_errors | exports, fpl.sqlite, fpl_export_gw8_2026-10-17.json.gz, fpl_lambda.py, projection_log.csv, tools
+tests/test_W2.py:265 | ReportSections.test_the_chips_section_names_the_export_and_its_date | 1 | - | finally rmtree ignore_errors | -
+tests/test_W2.py:283 | ReportSections.test_byte_identical_to_the_tools | 2 | - | finally rmtree ignore_errors | -
+tests/test_W2.py:306 | ReportSections.test_a_missing_input_is_one_skipped_line_and_the_report_is_appended | 1 | - | finally rmtree ignore_errors | fpl_x.txt
+tests/test_W2.py:334 | ReportSections.test_any_exception_in_a_section_is_skipped_and_the_other_runs | 1 | - | finally rmtree ignore_errors | fpl_x.txt
+tests/test_W2.py:381 | ReportSections.test_a_crash_never_reddens_the_night | 1 | - | finally rmtree ignore_errors | fpl_2026-10-05.txt, reports
+tests/test_W2.py:442 | ChipLookup.test_chips_in_consecutive_gameweeks_both_row_orders | 1 | - | finally rmtree ignore_errors | fpl.sqlite
+tests/test_W2fix.py:56 | VicePromotion.run_case | 1 | - | finally rmtree ignore_errors | -
+tests/test_W2fix.py:90 | VicePromotion.test_captain_with_no_player_gw_row_counts_as_0_minutes | 1 | - | finally rmtree ignore_errors | fpl.sqlite
+tests/test_W3.py:99 | toy_world | 3 | - | none | -
+tests/test_W3.py:174 | SyncExport.test_all_players_carry_code_and_names | 1 | - | finally rmtree ignore_errors | fpl_export_gw7.json
+tests/test_W3.py:195 | PriorFile.setUp | 1 | - | tearDown rmtree | 2025-26, bad.json, historical, merged_gw.csv, none.json, p.json
+tests/test_W3.py:308 | Forecast.test_the_record_rows_and_skips_without_a_database | 1 | - | finally rmtree ignore_errors | none.json, odds, projection_log.csv
+tests/test_W3.py:358 | StatusGateInTheRecord._record | 1 | - | finally rmtree ignore_errors | odds, projection_log.csv
+tests/test_W3.py:442 | BanRisk.test_the_section_by_hand | 2 | - | finally rmtree ignore_errors | exports, fpl.sqlite
+tests/test_W3.py:531 | Realised.test_equals_info_2627_and_the_guard | 1 | - | finally rmtree ignore_errors | fpl.sqlite
+tests/test_W3.py:561 | Realised.test_a_source_without_rows_is_not_recorded | 1 | git | finally rmtree ignore_errors | -
+tests/test_W3.py:587 | FinishedProvisional.test_the_migration_appends_it_last | 1 | - | finally rmtree ignore_errors | fpl.sql, new.sqlite, old.sqlite
+tests/test_W3.py:651 | BanRiskProvisional.test_provisional_counted_and_labelled_in_progress_not | 2 | - | finally rmtree ignore_errors | fpl.sqlite
+tests/test_W3.py:677 | BanRiskProvisional.test_without_provisional_the_rows_are_s12s | 2 | - | finally rmtree ignore_errors | -
+tests/test_W3.py:729 | BundleGrading.setUp | 2 | git | addCleanup rmtree ignore_errors | .github, fpl.sqlite, nightly.yml, workflows
+tests/test_W3.py:832 | Sections.test_in_the_report_and_check_31 | 3 | git | finally rmtree ignore_errors | none.json
+tests/test_W3fix.py:149 | OneScale.setUpClass | 1 | - | tearDownClass rmtree | projection_log.csv
+tests/test_W3fix.py:292 | InjuryCrisisStillFlags.test_three_flagged_starters_without_own_rows_still_trigger | 1 | - | finally rmtree ignore_errors | projection_log.csv
+tests/test_W3fix.py:320 | ChipsScreenOnTonightsExport.setUp | 1 | - | tearDown rmtree | fpl_export_gw7.json
+tests/test_bundle.py:178 | Toy.test_bundle_on_the_toy_export_reports_missing_sections | 1 | - | finally rmtree ignore_errors | fpl.sqlite, gw8_pass.txt, nowhere, out

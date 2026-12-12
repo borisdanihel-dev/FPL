@@ -1,0 +1,9 @@
+tool: worklog/dgcleanup/sites.py
+args: (none)
+commit: a27c5b79d469d03c22b4e4254fbd5ea65f5fc4f1
+modified tracked files at the run: 0
+start_utc: 2026-12-12T13:29:52+00:00
+end_utc: 2026-12-12T13:29:53+00:00
+duration_s: 1
+outputs:
+  sites.txt  sha256 5a7c59640d6c5304c4bd458cc903d74e802d845996015d95bb6684338f7be67e

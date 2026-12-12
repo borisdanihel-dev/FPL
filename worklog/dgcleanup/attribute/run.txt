@@ -1,0 +1,9 @@
+tool: worklog/dgcleanup/attribute.py
+args: C:/Users/Boris/AppData/Local/Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/dg_attr2 --out C:/Users/Boris/AppData/Local/Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/dg_attr2_out
+commit: a27c5b79d469d03c22b4e4254fbd5ea65f5fc4f1
+modified tracked files at the run: 0
+start_utc: 2026-12-12T13:29:49+00:00
+end_utc: 2026-12-12T13:34:22+00:00
+duration_s: 273
+outputs:
+  attribute.txt  sha256 91491a3ffdf437b6451eea9d1b5dbdd9a5ef3db1b6ca3960a779183221010cee
