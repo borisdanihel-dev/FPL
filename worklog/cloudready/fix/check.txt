@@ -1,0 +1,5 @@
+PASS  1 CLAUDE.md: the two bullets say what ruling point 1 asks; nothing else changes: failed parts []; fetch ['git fetch origin data:refs/remotes/origin/data']; add ['git worktree add --detach /tmp/data origin/data']; refresh ['git -C /tmp/data checkout --detach origin/data']; section grows 1
+PASS  2 check.py's 8 checks still pass: check.py: VERDICT: PASS (8 of 8)
+PASS  3 git: the section's commands make and refresh /tmp/data on a normal and a single-branch clone: normal: fetch rc 0, worktree add rc 0, at the data tip True; single-branch: fetch rc 0, worktree add rc 0, at the data tip True; normal: a plain 'git fetch' moves origin/data True (information); the section's fetch rc 0, refresh rc 0, at the probe True; single-branch: a plain 'git fetch' moves origin/data False (information); the section's fetch rc 0, refresh rc 0, at the probe True
+PASS  4 data tests: two of the 7 skip on a fresh worktree; none after --restore (measured): fresh: rc 0, ran 7, skipped ['test_real_export_if_present', 'test_real_export_value_is_prices_plus_bank']; --restore rc 0; after it: rc 0, ran 7, skipped []
+VERDICT: PASS (4 of 4)
