@@ -324,3 +324,242 @@ first, and every mutant the prereg names turns a test red. It is a WARN and not 
 new logic, the named plans following the override in `gw_pass`, is protected by no test in the whole suite, and
 because `three_moves.txt` carries no provenance file. Neither is a wrong number. Both are for Boris to rule on
 before the merge.
+
+## Re-check (Sat 12 Dec)
+
+**RE-CHECK VERDICT: PASS**
+
+Verifier: Fable 5.2 (`claude-fable-5-2`); effort as launched, not confirmable from inside the run.
+Run from 23:52 UTC on Fri 11 Dec to 00:16 UTC on Sat 12 Dec 2026 (`date -u`).
+I read `.claude/agents/backtest-verifier.md` from disk first; it is the same text as my loaded instructions.
+
+This is the narrow re-check of Boris's ruling of Sat 12 Dec 00:00 UTC, point 4. It covers only what changed from
+`eef27da` to `0efd5ac` (the head of `S8d` and of the local tracking ref `origin/S8d`; not on master). Everything
+above stands as written, the WARN included for the state it describes (`bc62969`). No session transcript or chat
+log was read. No public GitHub read was made. No key-like string appears below (hashes are cut to 4 characters).
+
+W1 and W2 are closed as ruled. The new test fails on both mutants the addendum names and passes on the unchanged
+code. `three_moves.txt` now has a `run.txt` on the commit that holds the final code, and its counts are the
+earlier run's. The suite goes from 911 OK to 914 OK. No file under `tools/` and no runner file changed.
+
+### Decisions for the chat (information; none is a failed check)
+
+1. **`NamedPlans` only tries an override above the other count** (4 against an estimate of 2; 3 against 2 and
+   against a confirmed 1). Three mutants of line 388 and line 394 that take the override only when it is the
+   larger number stay green (R11, X2, X4 below). The code has no such condition, and through the test's own
+   helper an override of 1 gives k = 1, `(override)` and `[DIFFERS]`, also over a confirmed 3. Section 7 above
+   has the real run at `--free-transfers 1`. An override below the estimate is the likely real use (a transfer
+   already made that the export does not show). One more case, an override of 1 against the estimate of 2, would
+   close it.
+2. **What `named_plans` does with the count is tested for the roll only.** The new test replaces `named_plans`
+   with a mock that returns no rows, so it checks the count that arrives and the header line, not the scoring.
+   In `tests/test_bundle.py` the function is called with 1, and with 5 for the roll. With the named swap and the
+   bench upgrade both scored at a fixed 1 inside `named_plans`, the full suite is still 914 OK. That code is from
+   bundle amendment 1 and S8d did not change it; it is the same kind of gap as decision 5 above. The code is
+   right: with the real `named_plans` in the same harness, the lost FT value is 1.00, 0.60 and 0.00 at 1, 2 and
+   5, and the roll is refused at 5.
+3. **The addendum says `named_plans` is "wrapped"; the test replaces it** (`return_value=[]`). What the test
+   asserts is what the addendum lists. Said for exactness only.
+4. **`run.txt`'s SHA-256 is of the file as the tool wrote it (LF, 520 bytes), which is the committed blob.** A
+   fresh checkout on Windows holds the file with CRLF (527 bytes, SHA-256 `b29a...`), because of
+   `* text=auto` and `core.autocrlf`. This is true of every text output with a `run.txt` in the repository, not
+   new here. Compare against `git show`, as the launch does.
+5. **The nightly's test gate gains the three tests** from the first night after the merge (discovery over
+   `tests/`). They open no file, start no process and read no clock. The whole module runs in 0.7 s here. I
+   could not run on Linux.
+
+### The five points of the launch
+
+| # | Point | Result |
+|---|---|---|
+| 1 | Order: ruling and addendum 2 before the test and the script; addendum 2 is what was built | PASS |
+| 2 | W1: `NamedPlans` hermetic, red on both named mutants, green on the unchanged code | PASS, with decisions 1 and 2 |
+| 3 | W2: `run.txt` on `acbd13f`, 0 modified, hash equals the blob, counts equal, no write outside `--out` | PASS |
+| 4 | Scope: only `prereg/S8d.md`, `tests/test_S8d.py` and `worklog/S8d/*` | PASS |
+| 5 | Full suite on a fresh clone of `0efd5ac`, plain and with the data | PASS: 914 OK both ways |
+
+### The agent file's checks, for the change only
+
+| Check | Result |
+|---|---|
+| Prereg committed before the first code commit | PASS: `dad9b8c`, `7077ddc`, then `1b216e7`, `acbd13f` |
+| 1 Point in time | nothing new to check: no forecast, feature or metric changed; `tools/` is the same bytes as at `4ff3c4c` |
+| 2 Clean-checkout suite | PASS: 911 OK before (`eef27da`), 914 OK after (`0efd5ac`) |
+| 3, 4 Pre-registered evaluation and metric | not applicable. The ruling is in the prereg under a "verbatim" heading. Addendum 2 is unedited since `7077ddc`; from `eef27da` to the head the prereg only gained lines |
+| 5 Recording path | PASS: five files changed, none of them a module the runner loads |
+| 6 Mutation spot-check | 19 mutants, 14 red. On lines 388 to 398: 12 of 15 red, 3 survive (decision 1). The count line at the top of the pass: 1 of 1 red. Inside `named_plans`: 1 of 3 red, 2 survive (decision 2), and the suite is green with those two together |
+| 7 Secrets | PASS: no key, no `apiKey=`, no Authorization value in the five files or the five commit messages |
+
+### R1. Order
+
+All times UTC, author and committer dates equal.
+
+| Commit | Time (Fri 11 Dec) | What |
+|---|---|---|
+| `eef27da` | 23:27:23 | the first report, parked on WARN |
+| `dad9b8c` | 23:45:00 | the ruling of Sat 12 Dec 00:00 UTC into `prereg/S8d.md` (19 lines added) |
+| `7077ddc` | 23:45:30 | addendum 2 (26 lines added) |
+| `1b216e7` | 23:46:01 | `tests/test_S8d.py`, class `NamedPlans` (46 lines added) |
+| `acbd13f` | 23:46:22 | `worklog/S8d/three_moves.py` through `tools/provenance.Run` |
+| `0efd5ac` | 23:46:39 | `three_moves.txt` and `run.txt` |
+
+- The order holds by commit. The test follows the addendum by 31 s, so its text was written before the
+  addendum's commit; the commit order is all git can show. The run in `run.txt` starts in the second of
+  `acbd13f`'s commit (23:46:22) and ends at 23:46:28, before `0efd5ac`.
+- The ruling is in the prereg with its seven points, under a "verbatim" heading, with its receipt time
+  (23:43:31, 16 minutes before its own label). I cannot compare it with the chat.
+- Addendum 2 against the code, line by line:
+  - a class `NamedPlans` in `tests/test_S8d.py`, on `boris_like()` (target GW14);
+  - `planner_live.plan` and `planner.live` patched, `planner_inputs` fixed at an estimate of 2, `baseline_note`
+    fixed;
+  - the planner section called directly, so its exceptions are not swallowed;
+  - the three cases with the pinned header text, `[DIFFERS]` absent in case 2;
+  - `CONFIRMED_FT` patched to `{14: 1}` in case 3, both halves;
+  - W2 as written.
+  All there. The one difference is decision 3.
+
+### R2. W1, the `NamedPlans` test
+
+**Hermetic.** The three tests under an audit hook, from an empty working folder, with and without
+`TZ=Pacific/Kiritimati` and `LC_ALL=C`:
+
+- 3 pass.
+- No audit event at all while they run: no file opened, no folder touched, no process, no socket, no sqlite.
+- No clock read: `datetime.now` in `gw_pass` and eight other loaded modules was probed and never called (the
+  test passes `now=NOW`). The one `time.strftime` call is the header formatting that fixed time.
+- The environment is unchanged. Nothing is printed.
+- The whole module (14 tests) under the same hook: every file event is inside the temporary folder.
+
+**Red and green.** Scratch clone of `0efd5ac`, one change each, the file restored after. The six planner
+modules (`test_bundle`, `test_S8`, `test_S8b`, `test_S8c`, `test_S8c_p5`, `test_S8d`; 57 tests, OK unchanged).
+`tools/gw_pass.py` is the same bytes at `eef27da` and at `0efd5ac`, so this is the addendum's "on `eef27da`'s
+code".
+
+| Mutant | Result |
+|---|---|
+| R1 **my W1 mutant:** line 388 `k = CONFIRMED_FT.get(target, inp["k"])` | RED, 2 failures: `test_an_override_reaches_the_named_plans`, `test_an_override_wins_over_a_confirmed_count` |
+| R2 **the `(override)` label removed** (line 394) | RED, the same 2 |
+| R3 a confirmed count wins over the override (k) | RED `test_an_override_wins_over_a_confirmed_count` |
+| R4 a confirmed count wins over the override (label) | RED, the same |
+| R5 the header is right but `named_plans` gets the estimate | RED, 2 |
+| R6 no override: `CONFIRMED_FT` ignored | RED `test_an_override_wins_over_a_confirmed_count` |
+| R7 `[DIFFERS]` never shown | RED, 2 |
+| R8 `[DIFFERS]` always shown | RED `test_without_an_override_the_estimate` |
+| R9 "planner estimate" shows k | RED, 2 |
+| R10 "free transfers" shows the estimate | RED, 2 |
+| R12 the override plus one | RED, 2 |
+| X3 the smaller of the override and the other count | RED, 2 |
+| X5 the count line at the top of the pass: the larger of the override and the estimate | RED `GwPass.test_the_override_is_passed_through` |
+| **R11 the override used only when above the estimate** | **green** (decision 1) |
+| **X2 the larger of the override and the other count** | **green** (decision 1) |
+| **X4 the label says `(override)` only above the estimate** | **green** (decision 1) |
+| N2 inside `named_plans`: the roll scored at 1, not k | RED `test_bundle.NamedPlans.test_named_swap_roll_and_the_bench_boost_upgrade` |
+| **N1 inside `named_plans`: the named swap scored at 1** | **green** (decision 2) |
+| **N3 inside `named_plans`: the bench upgrade scored at 1** | **green** (decision 2) |
+| N1 and N3 together, full suite | **green: 914 OK (skipped 11)** |
+
+**What the patches hide.** The ten patches:
+
+- `newest_export`: the toy export. `section`: only the planner section runs, called directly. `CONFIRMED_FT`:
+  its real value, `{8: 1}`, or `{14: 1}` in case 3.
+- `planner_live.plan` and `planner.live`: mocked. The override reaching `plan` is `GwPass`'s test, not this one.
+- `planner_inputs`: fixed, with an estimate of 2. On this toy the real estimate is 3, so the count line at the
+  top of the pass and "planner estimate" would disagree. No assertion reads the first, and in a real run both
+  come from the same estimator on the same export.
+- `baseline_note`, `sqlite_deadline`, `read_log`: fixed; none of them touches k.
+- `named_plans`: a mock. This is the one that matters, and it is decision 2.
+
+Line 388, the label, `[DIFFERS]` and the call run unpatched. My own runs, not part of the suite:
+
+| Run | Result |
+|---|---|
+| the test's helper, override 1 | k = 1; `free transfers 1 (override), planner estimate 2  [DIFFERS]` |
+| override 2 (equal to the estimate) | k = 2; `(override)`, no `[DIFFERS]` |
+| override 1 over a confirmed 3 | k = 1; `(override)`, `[DIFFERS]` |
+| the same harness with the real `named_plans` on `test_bundle`'s toy, no override (estimate 1) | lost FT 1.00 on the swap and the bench upgrade |
+| override 2 | lost FT 0.60 on both; `[DIFFERS]` |
+| override 5 | lost FT 0.00 on both; `roll: not allowed: 5 banked, never sit on 5` |
+
+### R3. W2, `three_moves.txt` and `run.txt`
+
+- `run.txt` at `0efd5ac`: tool `worklog/S8d/three_moves.py`; commit `acbd13f8...`; "modified tracked files at
+  the run: 0"; 23:46:22 to 23:46:28 UTC; one output, `three_moves.txt`, SHA-256 `c531...`.
+- `git show 0efd5ac:worklog/S8d/three_moves.txt | sha256sum` gives `c531...`: equal, all 64 characters. The
+  working file in `C:\GIT\FPL` is the same (decision 4 for a fresh checkout).
+- `acbd13f` is the final code: `0efd5ac` differs from it in `run.txt` and `three_moves.txt` only.
+- Counts: against the earlier file (`eef27da`) two lines differ, both timings (2.86 s and 76 us became 2.82 s
+  and 75 us; about 34 s and 340 s became 33 s and 336 s). Every count line is identical: 361 single moves;
+  37,776 candidates (1 roll, 259 singles, 37,516 legal pairs of 64,980); 7,775,940 triples; about 4,489,415
+  legal; free transfers 2; export `fpl_export_gw14_2026-12-11.json.gz`.
+- My run, on a fresh clone of `acbd13f`, my copy of the data (equal to the worktree at `ff3b212`, 401 files),
+  `--out` in my scratch folder:
+  - `run.txt` names `acbd13f8...` with 0 modified tracked files, and its hash equals my output file;
+  - the output equals the committed blob but for the two timing lines (mine 0.31 s, 3.32 s, 88 us, under load);
+  - what it prints equals the file.
+- Writes, under an audit hook:
+  - the script opens two files for writing, `three_moves.txt` and `run.txt`, both in `--out`;
+  - it starts git twice (`rev-parse HEAD`, `status --porcelain --untracked-files=no`) and opens `fpl.sqlite`
+    read-only;
+  - Python itself writes `__pycache__` beside the modules it imports (20 files in the clone; none with `-B`);
+  - after the run: `git status` in the clone is empty, `.git/index` has the same hash, and the data copy is
+    unchanged (hash, size, time).
+- With no `--out` (the default, its own folder) on a clone of `0efd5ac`: `git status` shows exactly
+  `worklog/S8d/run.txt` and `worklog/S8d/three_moves.txt`, the second changed in the two timing lines only.
+- A missing `--out` folder or a missing data folder: it stops with a traceback and writes nothing, no `run.txt`
+  either.
+
+### R4. Scope
+
+- `git diff --name-status eef27da..0efd5ac`: M `prereg/S8d.md`, M `tests/test_S8d.py`, A `worklog/S8d/run.txt`,
+  M `worklog/S8d/three_moves.py`, M `worklog/S8d/three_moves.txt`. Nothing else.
+- No `.github/`, `fpl_*.py`, `checks.py`, `p1_eval.py`, `test_fpl.py`, `tools/`, `analysis/` or `hist/` file.
+  `git diff 4ff3c4c..0efd5ac -- tools/` is empty.
+- No Python or workflow file outside `worklog/S8d/` names `three_moves` or `worklog/S8d`.
+- `tests/test_S8d.py` gained 46 lines and lost none; the 11 earlier tests are untouched.
+
+### R5. The full suite
+
+Fresh clones, by discovery (`python -m unittest discover -v -p "test*.py" -s . -t .`), Python 3.14.7 found as
+`python` with no PATH change, `ODDS_API_KEY` unset.
+
+| Clone | Result |
+|---|---|
+| `eef27da` (before) | 911 tests, OK (skipped 11) |
+| `0efd5ac` (after), plain | 914 tests, OK (skipped 11) |
+| `0efd5ac` with `FPL_DATA_DIR` = the data worktree | 914 tests, OK (skipped 4) |
+
+- These equal the session's counts. The three new tests are the only difference in the list of tests run.
+- The data worktree is unchanged after the data run and at the end: 401 files, same hash, size and time, and
+  equal to its state at the end of the first run.
+- Each clone's `git status` is empty after its run.
+
+### Commands that changed anything outside my scratch folder
+
+My scratch folder is
+`C:\Users\Boris\AppData\Local\Temp\claude\0131a5cb73db9b13\442a647f-7693-4ced-b840-0df7f5bfd943\scratchpad\vfy_s8d_re`.
+
+1. This section, appended to `C:\GIT\FPL\worklog\verify_S8d.md`. Nothing above it is changed.
+2. `git -C <the data worktree> status --short` at 23:53 UTC rewrote that worktree's index,
+   `C:\GIT\FPL\.git\worktrees\s8d_data\index` (cached file times only). No file, ref or commit moved; the 401
+   data files are unchanged. I should have left it at `rev-parse`.
+3. `git status --short` in the session's scratch clones `s8d_clone`, `s8d_clone2` and `s8d_clone3` at 00:00 UTC
+   touched each `.git` folder's time (a lock file made and removed). Their index files were not rewritten.
+4. Six empty folders in the system temporary folder (`vfy_cwd_*`, `vfy_e2e_*`, `vfy_low_*`), made by my own
+   audit scripts as working folders, and removed by me.
+
+`git status`, `diff`, `log`, `show`, `cat-file` and `clone` (as the source) in `C:\GIT\FPL` changed nothing
+there: its index file still carries the time of `0efd5ac`'s commit. No merge-tree, worktree, checkout or stash
+ran outside my own clones. `C:\GIT\FPL-data` was never opened. Nothing was merged, committed or pushed. No
+source file was edited. My earlier scratch folder `vfy_s8d` was read only (the data copy and two scripts).
+
+VERDICT: PASS (the narrow re-check). Both points of the WARN are closed the way the ruling asked. The ruling and
+addendum 2 were committed before the test and before the script change, and the addendum is what was built. The
+`NamedPlans` test is hermetic, goes red with two failures on my W1 mutant and with two on the label removed,
+and is green on the unchanged code, which was not edited. `three_moves.txt` was regenerated through
+`tools/provenance.Run` on `acbd13f`, the last commit that changes code, with no tracked file modified; the
+hash in `run.txt` is the committed blob's, every count equals the earlier run's, and the script writes only
+into its `--out` folder. The change touches five files, none under `tools/` and none the runner loads, and the
+suite goes from 911 OK to 914 OK, plain and with the data. Two gaps in the tests remain and are for Boris to
+weigh, not failed checks: the new test never tries an override below the other count, and the scoring inside
+`named_plans` (older code that S8d did not change) is tested for the roll only. In both the code is right, shown
+by my own runs.

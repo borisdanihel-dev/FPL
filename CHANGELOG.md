@@ -4762,3 +4762,29 @@ The dry branches `dry/W3fix` and `data-dryrun-W3fix` are deleted after this entr
   - pack 4.85 MiB before, 10.76 MiB after;
   - checkout 6.6 MB before, 33.9 MB after (`hist/` is 27.4 MB).
 - **Verifier:** PASS, with 6 notes, none blocking (`worklog/verify_histrepo.md`).
+
+## 2026-12-12 — S8d: the xp_v2 planner takes its free-transfer count from the transfer log (offline tools; prereg `prereg/S8d.md`)
+
+- **What changed:** `tools/planner_live.py`'s fixed `FREE_TRANSFERS = 1` is gone.
+  - `planner_live.free_transfers(d, override)` returns the own planner's estimate (`fpl_edge.estimate_free_transfers`:
+    cap 5; a gameweek with no transfers, a missed deadline included, rolls one), or an override of 1-5.
+  - The planner prints the count with "confirm in the app" and takes `--free-transfers`.
+  - `tools/gw_pass.py` shows the count after its header and passes it to the planner and to the named plans.
+- **Tests:**
+  - New: `tests/test_S8d.py` (14 tests).
+  - Changed: four `tests/test_S8c.py` tests now pass `free_transfers=1`, accepted by Boris on 12 Dec.
+  - No runner file changes. The new tests join the nightly gate when this lands.
+
+**Measured:**
+- The real data (`ff3b212`) gives 2 free transfers for GW15. The verifier's own ledger agrees on all 12 exports
+  (GW4-GW15).
+- Suite on fresh clones:
+  - master `ed435d6`: 900 OK, plain (11 skipped) and with data (4 skipped);
+  - S8d `0efd5ac`: 914 OK, plain and with data.
+- Mutants: the prereg's five, plus W1's two, all red.
+- Real runs with `--free-transfers 1` equal master's except the new count lines and the named plans.
+  `xp_v2_all.csv` is byte-identical.
+- Information: three-move plans would mean about 4.5 million candidates, against 37,776 now; roughly 340 s to
+  evaluate on the PC (`worklog/S8d/three_moves.txt`, with `run.txt`).
+- Verifier: WARN (W1: no test of the named plans under an override; W2: no `run.txt`). Both were fixed; the
+  re-check gave PASS.
