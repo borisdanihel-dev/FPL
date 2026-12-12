@@ -1,7 +1,8 @@
 # dgcleanup point 3a: the one-off cleanup of DataGate's temp folders (Sat 12 Dec)
 
-Ruling: `prereg/dgcleanup.md` (12:30 UTC, received 12:26 UTC). **Nothing has been deleted.** The session stopped
-before deleting, because the ruling's means, "match its exact prefix", does not single out DataGate's folders.
+Rulings: `prereg/dgcleanup.md` (12:30 UTC, received 12:26 UTC; 13:20 UTC, received 13:14 UTC). At 12:30 the session
+stopped before deleting, because the ruling's means, "match its exact prefix", does not single out DataGate's
+folders. Boris ruled the signature criterion at 13:20; the deletion is reported at the end.
 
 ## What the code does
 
@@ -46,3 +47,28 @@ Delete the 36,528 folders that match all three:
 - holding DataGate's blob.
 
 The read-only attribute is cleared first. Nothing else is touched. Or delete nothing.
+
+## The deletion (ruling of 13:20 UTC, point 1), 13:15-13:17 UTC
+
+`worklog/dgcleanup/delete.py` ran on commit `c4f8e3a` with 0 modified tracked files (`delete.txt`, `run.txt`).
+
+- **Conditions:** a folder was deleted only if it met all four when checked:
+  - its name is `tmp` plus 8 characters;
+  - it was last modified more than 1 hour earlier;
+  - it holds `.git/objects/bd/68a23b6afda4d8c6e811e0cbafdc4cab947aa0`;
+  - its name is in the 12:27 survey's list.
+- Read-only files were made writable, then removed.
+
+| | Count |
+|---|---|
+| Surveyed names | 36,528 |
+| Qualifying when checked | 36,528 |
+| **Removed** | **36,528** |
+| Not fully removed | 0 |
+| File-level failures | 0 |
+| `%TEMP%` top-level entries before | 97,809 |
+| `%TEMP%` top-level entries after | **61,280** |
+
+- The count after is one lower than 97,809 minus 36,528 (61,281). Another program removed an entry of its own
+  during the run. The script removes only folders that meet all four conditions.
+- The count before is one higher than the survey's 97,808, for the same kind of reason.

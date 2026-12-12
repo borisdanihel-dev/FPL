@@ -1,0 +1,9 @@
+tool: worklog/dgcleanup/delete.py
+args: C:/Users/Boris/AppData/Local/Temp C:/Users/Boris/AppData/Local/Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/dg_candidates.txt
+commit: c4f8e3a3692a583e444acee953ef6259a6d01353
+modified tracked files at the run: 0
+start_utc: 2026-12-12T13:15:23+00:00
+end_utc: 2026-12-12T13:17:42+00:00
+duration_s: 139
+outputs:
+  delete.txt  sha256 4936c0e440a98d9fcfa218bafd4265227a4026a7a17bfd8d1aadf7ff7ce1bb3b

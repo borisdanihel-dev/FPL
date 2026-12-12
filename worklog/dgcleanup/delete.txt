@@ -1,0 +1,8 @@
+TEMP: C:/Users/Boris/AppData/Local/Temp
+surveyed names: 36528
+qualifying at deletion time (all four conditions): 36528
+removed: 36528
+not fully removed: 0
+file-level failures: 0
+top-level entries before: 97809
+top-level entries after: 61280
