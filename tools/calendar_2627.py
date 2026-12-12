@@ -3,7 +3,11 @@ tools/calendar_2627.py  -  the 2026/27 calendar mapper (BUILD_PLAN.md Step 16,
 point 2; prereg/S16.md). An offline tool: the nightly runner never imports it.
 Standard library only.
 
-    python tools/calendar_2627.py [DB]     DB defaults to C:\\GIT\\FPL-data\\fpl.sqlite
+    python tools/calendar_2627.py [--data DIR | DB]
+
+DIR is the data branch's worktree and DB is DIR/fpl.sqlite. Without either, DB is fpl.sqlite in the
+repository's sibling folder FPL-data; a missing database is refused, naming --data, and never guessed
+(cloudready).
 
 Maps each cup date of Step 16.2 to the gameweek whose window holds it, the
 window of gameweek g being [deadline g, deadline g+1) from events.deadline_time
@@ -22,7 +26,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 UTC = timezone.utc
-DB = r"C:\GIT\FPL-data\fpl.sqlite"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB = os.path.join(os.path.dirname(ROOT), "FPL-data", "fpl.sqlite")    # the sibling data worktree (cloudready)
 # Step 16.2's dates. The 2026/27 season's March to May fall in 2027.
 DATES = (("Carabao Cup final", date(2027, 3, 21)),
          ("FA Cup quarter-finals", date(2027, 4, 3)),
@@ -127,9 +132,16 @@ def describe(name, m, n_fixtures):
 
 def main(argv=None, say=print):
     argv = sys.argv[1:] if argv is None else argv
-    path = argv[0] if argv else DB
+    if argv[:1] == ["--data"]:
+        if len(argv) < 2:
+            say("--data needs a folder: the data branch's worktree")
+            return 1
+        path = os.path.join(argv[1], "fpl.sqlite")
+    else:
+        path = argv[0] if argv else DB
     if not os.path.exists(path):
-        say(f"no database at {path}")
+        say(f"no database at {path} - pass --data DIR, the data branch's worktree (FPL-data beside the repository on the PC; "
+            f"in the cloud a detached worktree such as /tmp/data), or the database's path; nothing is guessed")
         return 1
     con = connect(path)
     try:

@@ -489,6 +489,10 @@ def main(argv=None):
     ap.add_argument("--hist", default=os.path.join(ROOT, "hist"), help="xp_v2 as tested: the root holding 2025-26/ and 2026-27/")
     ap.add_argument("--out", default=os.path.join(ROOT, "tools", "out", "gw_pass"))
     args = ap.parse_args(argv)
+    if not os.path.isdir(args.data):             # cloudready: the data folder is never guessed
+        print(f"MISSING INPUT: no data folder at {args.data} - pass --data DIR, the data branch's worktree "
+              f"(FPL-data beside the repository on the PC; in the cloud a detached worktree such as /tmp/data); nothing is guessed")
+        return 2
     os.makedirs(args.out, exist_ok=True)
     run = Run("tools/gw_pass.py", args.out, argv)
     lines = []

@@ -195,6 +195,28 @@ h. The main session runs Opus 5.5. Effort: xhigh for runner and data steps (1-3)
 - `FPL_PLAN.md` — deadlines (Prague time), chips, the weekly routine.
 - `CHANGELOG.md` — every change and measurement, with the frozen definitions.
 
+## Running in the cloud
+
+A Claude Code cloud session on borisdanihel-dev/FPL (Ubuntu 24.04, Limited network) follows this file with these
+mappings (ruling 9 of Sat 12 Dec, `prereg/cloudready.md`).
+- **Never at the same time as the PC session.** One session works on the repository at a time.
+- **At start:** `git checkout master && git pull --ff-only`; read `CLAUDE.md`, `BUILD_PLAN.md` and
+  `worklog/SESSION_STATE_A.md`; run `python3 fpl_prepush.py --install`; check `python3 --version`.
+- **Python:** the Setup script `tools/cloud_setup.sh` links the nightly's 3.14 if it can download it. Otherwise
+  the cloud runs the image's 3.13, and the nightly (3.14) is the reference.
+- **Paths:** `C:\GIT\FPL` -> the clone; `C:\GIT\FPL-b` -> none; `C:\GIT\FPL-data` -> a detached worktree of
+  `data` at `/tmp/data` (`git fetch origin data`, then `git worktree add --detach /tmp/data origin/data`).
+  Refresh it only with `git -C /tmp/data checkout --detach origin/data` after a fetch. It is also the write
+  guard's read-only data reference.
+- **Commands:** run them in `/tmp/data` as on the PC (`cd /tmp/data && python3 <clone>/fpl_nightly.py --restore`).
+  Tools take `--data /tmp/data`; `gw_pass` and `calendar_2627` refuse a missing data folder.
+  - The suite, in the clone: `FPL_DATA_DIR=/tmp/data python3 -m unittest discover -v -p "test*.py"`. With it the
+    7 data tests run.
+  - Expected Linux skips: 11 Windows-only (`fpl_run.bat` under `cmd.exe`, a Windows file lock) and 2 that need
+    `historical/2025-26` (PC only; histtests).
+- **Pushes:** only what this file already allows. Never `data`, never a force-push. Update the state file with
+  every push.
+
 ## Lessons
 
 One line per mistake that cost time this season, each with the commit or prereg that records it (ruling of Fri 4
