@@ -4817,3 +4817,23 @@ The dry branches `dry/W3fix` and `data-dryrun-W3fix` are deleted after this entr
 - Verifier: PASS.
 - Not yet run on Linux: the setup script and the changed suite. That is the next cloud session and the first
   nightly after the merge.
+
+## 2026-12-12 — cloudready amendment: two lines of "Running in the cloud" (ruling point 1 of 02:20 UTC; docs only)
+
+- **What changed (`CLAUDE.md`, two bullets of the section):**
+  - The data worktree's fetch is now `git fetch origin data:refs/remotes/origin/data`, before the unchanged
+    worktree add. The refresh runs "after that fetch".
+  - The suite line says the 7 data tests need `--restore` first, and that two of them skip on a fresh `/tmp/data`
+    (15 skips on Linux, not 13).
+- The ruling is verbatim in the six prereg files. `prereg/datarefusal.md` is new: point 3, a later item.
+
+**Measured** (`worklog/cloudready/fix_check.py`):
+- Checks: FAIL 2 of 4 before, PASS 4 of 4 after. All 7 mutants are red.
+- On a single-branch clone, the old worktree add fails with `invalid reference: origin/data`. The new commands make
+  the worktree and refresh it.
+- A plain `git fetch` does not move `origin/data` on a single-branch clone.
+- On a fresh worktree, 2 of the 7 data tests skip: `ExportSchema.test_real_export_if_present` and
+  `Budget.test_real_export_value_is_prices_plus_bank`. After `--restore`, none skips.
+- Suite, fresh clones on the PC: 900 OK before and after, plain (11 skipped) and with data (4 skipped).
+- Verifier re-check: PASS.
+- Not run on Linux.

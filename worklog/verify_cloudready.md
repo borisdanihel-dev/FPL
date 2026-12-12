@@ -248,3 +248,228 @@ the repository and adding no permission. The item's checks go 0 of 8 to 8 of 8 o
 mutants each turn one red, the suite is 900 OK before and after (11 skipped plain, 4 with data), the recording
 path is unmoved, and the merge with S8d conflicts only in CHANGELOG.md. The notes are small and none changes a
 result; the setup script and the Linux suite stay unverified until the next cloud session, as the prereg plans.
+
+## Re-check (Sat 12 Dec, the amendment for ruling point 1)
+
+- **Verdict: PASS**, with 8 notes for the chat. Note 1 is a decision for Boris; none blocks the merge.
+- Verifier: the `backtest-verifier` agent, model Fable 5.2 (`claude-fable-5-2`), effort as launched (agent file:
+  high; I cannot read the effort from inside the run). The agent file on disk was read first; it equals the
+  loaded instructions.
+- Run: Sat 12 Dec 2026, 02:36 to 02:55 UTC by the clock (`date -u` at the start 02:36:03, when this section was written 02:55:26).
+- Verified: local branch `cloudready-fix`, head `5c27da9`, the five commits after `17605ea`. Python 3.14.7,
+  Windows 11, Git Bash, git 2.55.0.
+- Scope: only what changed since `17605ea`. The report above stands for the rest.
+- Everything ran in my own clones under `<scratch>/vcr2`. No session transcript or draft report was read.
+- Data: the worktree `<scratch>/s8d_data` at `ff3b212`, read only: 402 files, none modified since my start, git
+  status clean, 12 ignored working exports. Nothing was run in `C:\GIT\FPL-data`.
+
+### Public GitHub reads (no token, no gh, no credential helper)
+
+| Time (UTC) | URL | Result |
+|---|---|---|
+| 02:48:34 | `https://api.github.com/repos/borisdanihel-dev/FPL/branches/master` | head `077f20f`, committed 02:17:14Z |
+| 02:48:35 | `https://api.github.com/repos/borisdanihel-dev/FPL/branches/data` | head `ff3b212` |
+| 02:48:36 | `https://api.github.com/repos/borisdanihel-dev/FPL/branches/cloudready-fix` | 404, not pushed |
+| 02:49:00 | `https://github.com/borisdanihel-dev/FPL.git`, clone `--single-branch --branch master --filter=blob:none --no-checkout` | `origin/master` `077f20f`, no `origin/data` |
+| 02:49:02 | the same remote, `git fetch origin data` (the old fetch) | rc 0, `FETCH_HEAD` `ff3b212`, still no `origin/data` |
+| 02:49:03 | the same remote, `git fetch origin data:refs/remotes/origin/data` (the new fetch) | rc 0, `origin/data` `ff3b212` |
+| 02:49:04 | the same remote, `git fetch` | rc 0, `origin/data` unchanged |
+
+The prereg commits are on the public master; the check, the edit and the green run are not pushed.
+
+### 1. Order and verbatim: PASS
+
+| Commit | Commit time (UTC) | Files |
+|---|---|---|
+| `c8df2ca` | 02:15:50 | the six prereg files (`datarefusal.md` new) |
+| `077f20f` | 02:17:14 | `prereg/cloudready.md` (the amendment's design) |
+| `29ee866` | 02:21:01 | `worklog/cloudready/fix_check.py`, `fix/red/check.txt`, `fix/red/run.txt` |
+| `3e7adb9` | 02:21:24 | `CLAUDE.md` |
+| `5c27da9` | 02:22:10 | `fix/check.txt`, `fix/run.txt` |
+
+- The history is linear: each commit has one parent, the row above it; `c8df2ca`'s parent is `17605ea`.
+- The working files in `C:\GIT\FPL` agree: `fix_check.py` last written 02:20:26, the red run 02:20:31 to
+  02:20:54 on `077f20f`, `CLAUDE.md` last written 02:21:19, the green run 02:21:25 to 02:21:52 on `3e7adb9`.
+- Verbatim: I typed Boris's message from the launch prompt into a file (1022 bytes, 6 lines, the en dash in
+  "19:30–21:00" as UTF-8). Each of the six prereg files at `5c27da9` holds exactly one copy, byte for byte, as
+  whole lines, first present at `c8df2ca`. No file holds a second or partial copy.
+- Append only: for the five older prereg files, the file at `17605ea` is a byte prefix of the file at
+  `5c27da9`. No CR byte in any of the six.
+- Each heading gives the receipt time from the clock (02:15 UTC, `date -u` 02:15:04), five minutes before the
+  message's own label, and says so. `c8df2ca` was committed at 02:15:50.
+
+### 2. The edit: PASS (one wording decision for Boris, note 1)
+
+- `git diff 17605ea 3e7adb9 -- CLAUDE.md` has one hunk with two replacements, both inside "Running in the
+  cloud": the Paths bullet (old lines 208-210, new 208-211) and the suite sentence (old 213-214, new 214-215).
+- With those two texts put back, the file is byte-identical to `17605ea`'s. `CLAUDE.md` is the same at
+  `3e7adb9` and `5c27da9`.
+- The section grows by 1 line (22 to 23), stays right before `## Lessons`, longest line 114 as before.
+- The fetch is `git fetch origin data:refs/remotes/origin/data`, written before
+  `git worktree add --detach /tmp/data origin/data`. It is the only `git fetch` in the file.
+- The suite sentence: "The 7 data tests need `--restore` first: on a fresh `/tmp/data` two of them skip (15
+  skips on Linux, not 13)." It says what point 1 asks.
+- **"after that fetch" is true.** Measured on my clones (check 3): on a single-branch clone and on a
+  `--depth 1` clone, after `data` moved on the remote,
+  - a plain `git fetch` returns 0 and leaves `origin/data` at the old commit;
+  - the old `git fetch origin data` also returns 0 and moves only `FETCH_HEAD`;
+  - the refresh command then returns 0 and leaves the worktree on the old commit, with no message.
+  Only the explicit fetch moves `origin/data`. With "after a fetch" the bullet would be wrong on the clone that
+  point 1's fetch is for, and wrong silently.
+- **Is it inside point 1?** Inside its purpose, outside its letter. Point 1 names two lines and gives the fetch;
+  it does not mention the refresh sentence. The change is two words in the same bullet, pinned in the prereg
+  before the edit and listed there for the chat. I pass it and list it as note 1.
+- Two more clauses are the session's words, not the ruling's: "that fetch also works on a single-branch clone"
+  (true, measured) and "(15 skips on Linux, not 13)" (arithmetic, check 3; not measured on Linux).
+
+### 3. The claims, in my own clones: PASS
+
+A bare repository in my scratch folder (master `5c27da9`, data `ff3b212`), cloned through `file://`. Git ran
+with an empty global config and no system config. Script: `<scratch>/vcr2/chk3.sh`, output `chk3.out`.
+
+| Clone | New commands (fetch, worktree add) | Old commands |
+|---|---|---|
+| normal | rc 0, rc 0, worktree detached at `ff3b212`, clean | rc 0, rc 0 |
+| `--single-branch --branch master` | rc 0, rc 0, worktree detached at `ff3b212`, clean | fetch rc 0, worktree add rc 128 `fatal: invalid reference: origin/data` |
+| `--depth 1` (my addition; implies single-branch) | rc 0, rc 0, worktree detached at `ff3b212`, clean | the same failure |
+
+- Refresh after `data` moves (a probe commit on the bare `data`): the section's fetch, then its refresh, put
+  the worktree on the probe in all three clones.
+- A plain `git fetch` moves `origin/data` on the normal clone only (the bullets of check 2).
+- The same against the public repository: the table above (a blobless clone without a checkout, so no
+  worktree was made there).
+- The 7 data tests, by name, on a fresh worktree of `ff3b212` (no working export, 82 dated ones), with
+  `FPL_DATA_DIR` set: 5 ok, 2 skipped. The two are `test_fpl.ExportSchema.test_real_export_if_present` and
+  `test_fpl.Budget.test_real_export_value_is_prices_plus_bank`, both "no real export in this folder".
+- After `python <clone>/fpl_nightly.py --restore` run in that worktree (12 working exports written, git status
+  still clean, the 12 ignored): 7 ok, 0 skipped. Without `FPL_DATA_DIR`: 7 skipped.
+- The whole suite by discovery on a second fresh worktree: 900 OK, 6 skipped. With the restored data it is 4
+  (check 6). The difference is those two tests and nothing else.
+- Linux arithmetic: 11 Windows-only plus 2 that need `historical/2025-26` is 13 (the report above, check 6);
+  plus the 2 export tests on a fresh `/tmp/data` is 15. This PC cannot run Linux; see "Not verified".
+
+### 4. fix_check.py: PASS (notes 3 to 7)
+
+- Reading: every folder it makes comes from `tempfile.mkdtemp()`; its own git calls all go through `git_env`
+  (every `GIT_*` variable dropped, an empty file as the global config, `GIT_CONFIG_NOSYSTEM=1`, no prompt). It
+  reads the repository it sits in through a `file://` fetch. It writes `check.txt` and `run.txt` to `--out`.
+- Measured in a fresh clone of `5c27da9` (every file hashed before and after): 0 files added, 2 changed, both
+  in `fix/`. With a hostile global git config in the caller's environment (`clone.defaultRemoteName`,
+  `init.defaultBranch`, `fetch.prune`) it still gives PASS 4 of 4 and the same bytes.
+- The committed records:
+  - `fix/red/check.txt` is FAIL 2 of 4 (checks 1 and 3 red, 2 and 4 green); `fix/red/run.txt` names `077f20f`,
+    0 modified tracked files. I reproduced it on `077f20f` with the script untracked: the same bytes, sha256
+    `6d497f006274...`.
+  - `fix/check.txt` is PASS 4 of 4; `fix/run.txt` names `3e7adb9`, 0 modified tracked files, sha256
+    `e909c4026478...`. `git show 5c27da9:worklog/cloudready/fix/check.txt` hashes to the same value, and so
+    do my four runs on `5c27da9`.
+- The data check has teeth: with `--restore` made a no-op in a scratch copy of `fpl_nightly.py`, check 4 goes
+  red (FAIL 3 of 4; the two export tests still skip).
+- My mutants of `CLAUDE.md` in a scratch clone (`<scratch>/vcr2/mutants.py`, output `mutants.out`): 40 mutants,
+  17 red, 23 missed. For mutants that leave the three commands unchanged, checks 3 and 4 cannot differ from the
+  baseline (the git check reads `CLAUDE.md` only through the commands; the data check does not read it).
+
+| Group | Red | Missed |
+|---|---|---|
+| Paths bullet (17) | fetch reverted; worktree add written first; "after a fetch"; refspec misspelt; refspec into a local branch; `+data:`; no `--detach`; refresh to `origin/master`; a second plain fetch; another remote name (10) | "does not work on a single-branch clone"; "Never refresh it with"; the fetch "after" the worktree add with the order of the text kept; `/tmp/dat` in the prose; "writable data reference"; "after that fetch or a plain `git pull`"; "only" dropped (7) |
+| Suite sentence (13) | `--restore` not named; "three"; 14; "restored `/tmp/data`"; the old sentence (5) | 15 and 13 swapped; "do not need `--restore`"; "two of them do not skip"; "two of them fail"; "The 9 data tests"; `--restore` "last"; "on Windows"; `FPL_DATA_DIR=/tmp/other` (8) |
+| Other bullets of the section (8) | none | "Never `data`" dropped from Pushes; 11 to 12 Windows-only; 2 to 3 historical; "May run at the same time"; 3.13 to 3.12; `git pull` without `--ff-only`; `--restore` dropped from the Commands bullet; a bullet added at the section's end (8) |
+| Outside the section (2) | a Lessons line; a standing rule (2) | none |
+
+- The committed text has none of these faults: the byte comparison of check 2 covers the other bullets, and I
+  read the two changed bullets word by word.
+
+### 5. Scope: PASS
+
+- `git diff --name-only 17605ea..5c27da9`: `CLAUDE.md`, the six prereg files (`W3fix`, `W5`, `cloudready`,
+  `datarefusal`, `histtests`, `runcommit`), `worklog/cloudready/fix_check.py` and the four files under
+  `worklog/cloudready/fix/`. Twelve files.
+- No runner file, nothing under `tests/` or `tools/`, no workflow. Everything outside `CLAUDE.md`, `prereg/`
+  and `worklog/cloudready/` is identical at the two commits (`git diff --quiet`, rc 0).
+- No code, workflow or batch file outside `worklog/` names `fix_check` or `worklog/cloudready`.
+
+### 6. The full suite by discovery, fresh clone of 5c27da9: PASS
+
+| Run | Result | Skipped |
+|---|---|---|
+| plain | 900 tests OK, 271.5 s | 11: the 7 data tests, 2 time-zone database, 2 historical |
+| `FPL_DATA_DIR` = `<scratch>/s8d_data` (restored) | 900 tests OK, 273.8 s | 4: 2 time-zone database, 2 historical |
+| `FPL_DATA_DIR` = a fresh worktree of mine (my addition) | 900 tests OK, 268.0 s | 6: those 4 and the 2 export tests |
+
+The first two match the session's 900 OK, 11 and 4.
+
+### The agent file's checks
+
+- 1 (point-in-time leak): does not apply; the delta makes no forecast, feature or metric.
+- 2 (suite before and after): after, the table above. Before: not rerun; the report above has 900 OK, 11 and 4
+  at `56de99f`, and no file the suite reads as code differs since (check 5).
+- 5 (recording path): not rerun, for the same reason: no code differs.
+- 6 (mutation): check 4.
+- 7 (secrets): the 436 added lines hold no key, no `apiKey=`, no Authorization value. `ODDS_API_KEY` appears
+  as a name only, where `fix_check.py` removes it from the environment it passes on. The long strings are
+  commit ids, SHA-256 values, test names and the scratch path.
+
+### Notes for the chat
+
+1. **Decision: "after that fetch".** Point 1 does not name the refresh sentence. The change is true and needed
+   (check 2). Keep it, or say if it should go back to "after a fetch"; that costs two words. The same applies
+   to the two added clauses ("that fetch also works on a single-branch clone", "(15 skips on Linux, not 13)").
+2. **The refspec has no leading `+`.** If `data` were ever rewritten, the section's fetch would refuse with
+   rc 1 and "non-fast-forward" (measured), on a normal clone too. That fits "nothing ever force-pushes to
+   data". Information only.
+3. **fix_check.py does not prove "nothing else in CLAUDE.md" inside the section.** It compares the text outside
+   the section with `17605ea`; inside it, only the Paths bullet and the suite sentence are examined, by
+   keyword. All 8 of my mutants of the other bullets pass, `check.py`'s 8 checks included. The design's check
+   list says the same ("Outside the section ... unchanged"), so the script does what was pinned; the design's
+   point 1 claims more than its checks test.
+4. **Keyword checks pass negations.** 15 of my 30 mutants of the two bullets pass (the table). The parts that
+   matter most are caught: the fetch, its order, "that fetch", `--restore`, "two", 15.
+5. **Temp folders are left behind on Windows.** Each fix_check.py run leaves 2 small folders in the temp
+   directory. They come from `test_fpl.DataGate.setUp`, whose cleanup is `shutil.rmtree(...,
+   ignore_errors=True)` and cannot delete git's read-only objects; fix_check.py's own folders are removed. A
+   full suite run leaves about 200. The PC's temp directory holds 97,798 entries. Older than this item;
+   `test_fpl.py` is not in the delta.
+6. **With bytecode caching on, fix_check.py writes `__pycache__` folders** in the repository it runs in (the
+   root, `tools/`, `worklog/cloudready/`; all git-ignored). In my environment and the session's
+   `PYTHONDONTWRITEBYTECODE=1` is set and none is written; `C:\GIT\FPL` has no
+   `worklog/cloudready/__pycache__`.
+7. **Two small things in older files.** `tools/provenance.py` runs its two git commands (`rev-parse`, `status`)
+   with the machine's git config, so "no global or system config" holds for the checks' git, not for the
+   `run.txt` lines. `worklog/cloudready/check.py` crashes after its 8 checks when `--out` names a folder that
+   does not exist. Neither changes a result here.
+8. **The public `data` head is `ff3b212`**, the worktree I was given. Both measurements used it.
+
+### Not verified (this PC cannot run Linux)
+
+- The 15 and the 13 on Linux. The 15 rests on arithmetic and on the Windows runs (4 restored, 6 fresh).
+- Whether a Claude Code cloud clone is single-branch, shallow or neither. The section's commands work on all
+  three here.
+- A worktree made from the public repository: my probe there was a blobless clone without a checkout.
+
+### What I changed outside my scratch folder
+
+- Written: this section, appended to `worklog/verify_cloudready.md`. The file's earlier bytes are unchanged.
+- In `C:\GIT\FPL`: only reading git commands (status, log, show, diff, rev-parse, branch, config --get,
+  ls-files) and file reads, and it served as the source of my `file://` clones. Its index file was not
+  rewritten (last written 02:22:56 UTC, before my start). At the end: head `5c27da9`, status shows this file
+  only.
+- In `<scratch>/s8d_data`: reads only (the suite with `FPL_DATA_DIR`, `ls`, git status and log).
+- **In the PC's temp directory (`C:\Users\Boris\AppData\Local\Temp`): 625 `tmp*` folders, 5,941 files,
+  3.8 MB, left by my three suite runs and my first fix_check.py and data-test runs** (note 5). I did not delete them. The
+  list is `<scratch>/vcr2/tmp_new_all.txt` (every top-level entry changed since 02:36 UTC). My later
+  fix_check.py runs used a temp folder inside my scratch folder.
+- Network: the seven public reads in the table. Nothing was pushed, merged or fetched into `C:\GIT\FPL`.
+
+VERDICT: PASS
+
+The ruling is verbatim in all six prereg files, appended and committed before the design, which was committed
+before the check, the red run, the edit and the green run. The edit changes two bullets of "Running in the
+cloud" and nothing else in `CLAUDE.md`: with them put back the file equals `17605ea`'s byte for byte. Both new
+statements hold on my own clones: the explicit fetch makes and refreshes the worktree on a normal, a
+single-branch and a shallow clone where the old fetch fails with "invalid reference: origin/data", and exactly
+two of the 7 data tests skip on a fresh worktree and none after `--restore`. "After that fetch" is true and
+needed, because a plain fetch leaves the worktree silently stale on a single-branch clone; it goes one sentence
+beyond the letter of point 1 and is listed for Boris. The item's check reproduces byte for byte, red on
+`077f20f` and green on the edit, the scope is twelve docs and worklog files with no runner, test or tool file,
+and the suite is 900 OK with 11 skipped plain and 4 with data. The check's gaps (other bullets of the section,
+negations) and the temp folders left on Windows are notes; none changes a result.

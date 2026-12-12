@@ -128,3 +128,93 @@ exit 0
 3. Twelve other tools keep the sibling `FPL-data` default without a clear refusal. Extend the refusal in a later
    item?
 4. `fpl_nightly.py:139`'s `cd C:\GIT\FPL-data` hint is a runner file. Leave it to a runner landing?
+
+## Amendment for ruling point 1 of Sat 12 Dec 02:20 UTC (branch `cloudready-fix` over master `17605ea`)
+
+- **The ruling** (received 02:15 UTC by the clock) is verbatim in `c8df2ca`:
+  - `prereg/cloudready.md`: points 1-2;
+  - `prereg/datarefusal.md`, new: point 3, a later item (the name is the session's proposal);
+  - `prereg/histtests.md` and `prereg/W5.md`: point 4;
+  - `prereg/runcommit.md` and `prereg/W3fix.md`: the last two sentences.
+- **The design** was pinned at 02:17 UTC, before the edit: `077f20f`.
+- **What changed** (`3e7adb9`): two bullets of "Running in the cloud", one line longer; nothing else in `CLAUDE.md`.
+  - Paths: `git fetch origin data:refs/remotes/origin/data`, then the unchanged worktree add, with "that fetch
+    also works on a single-branch clone". The refresh now runs "after that fetch" (was "after a fetch").
+  - The suite: "The 7 data tests need `--restore` first: on a fresh `/tmp/data` two of them skip (15 skips on
+    Linux, not 13)."
+
+### Measured
+
+`worklog/cloudready/fix_check.py`, run by hand: red in `fix/red/` on `077f20f`'s text, green in `fix/` on
+`3e7adb9`, 0 modified tracked files.
+- **Checks:** FAIL 2 of 4 before, PASS 4 of 4 after. Checks 2 (`check.py`'s 8) and 4 (the data tests) give the
+  same result on both texts by design.
+- **Single-branch clone**, made through `file://` so the pack protocol runs as over the network:
+  - The old worktree add fails with `fatal: invalid reference: origin/data`.
+  - The new commands make the worktree at the `data` tip. After a probe commit on `data`, the refresh moves the
+    worktree to it.
+  - A normal clone works with both texts.
+- **The refresh wording:** a plain `git fetch` moves `origin/data` on the normal clone but not on the single-branch
+  clone. Hence "after that fetch".
+- **Data tests**, on a fresh worktree with `FPL_DATA_DIR` set:
+  - 7 ran and 2 skipped: `ExportSchema.test_real_export_if_present` and
+    `Budget.test_real_export_value_is_prices_plus_bank`.
+  - After `--restore`, 7 ran and none skipped.
+- **Mutants:** seven of the text, all red:
+  - the fetch after the worktree add;
+  - "after a fetch";
+  - the old fetch;
+  - no `--restore`;
+  - a typo in the refspec;
+  - a line changed outside the section;
+  - "three" instead of "two".
+- **Suite**, on fresh clones on the PC: 900 OK before (`077f20f`) and after (`5c27da9`), plain (11 skipped) and
+  with data (4 skipped).
+- **A fix to the check before its committed red run.** The check first parsed unittest's text output. It missed
+  skips printed under a test's docstring and reported "skipped []". It now reads unittest's result object.
+
+### Verifier
+
+- **Verdict: PASS** (Fable 5.2, effort high, 02:36-02:55 UTC), appended to `worklog/verify_cloudready.md`.
+  - Write guard clean: only that file changed, 225 lines added, none removed.
+  - Both data worktrees are clean.
+- **Its six checks all pass:**
+  - The ruling is byte for byte in all six prereg files, and those files only gained text.
+  - The edit is the two bullets: with them put back, `CLAUDE.md` is byte-identical to `17605ea`'s.
+  - Both claims hold in its own clones. It used normal, single-branch and shallow clones through `file://`, and a
+    single-branch blobless clone of the public repository.
+  - `fix/` and `fix/red/` reproduce byte for byte.
+  - The scope is twelve docs and worklog files.
+  - The suite gave 900 OK: 11 skipped plain, 4 with data, and 6 on a fresh worktree (the 4 plus the 2 export
+    tests).
+- **"After that fetch" is true and needed.** On a single-branch or shallow clone, a plain `git fetch` and the old
+  `git fetch origin data` both return 0 and leave `origin/data` where it was. The refresh then returns 0 and leaves
+  the worktree on the old commit, silently. The change is inside point 1's purpose but beyond its letter.
+- **Its notes:**
+  - The refspec has no leading `+`, so a rewritten `data` would be refused. That fits the never-force-push rule.
+  - Keyword checks pass negations: 23 of its 40 mutants survive. Of those, 15 are prose negations inside the two
+    bullets and 8 are changes to the section's other bullets. The committed text has none of these faults.
+  - `fix_check.py` does not test "nothing else changes" inside the section. It checks what the design's list
+    pinned, which is less than design point 1 claims.
+  - Temporary folders are left behind. `test_fpl.DataGate.setUp` uses `rmtree(ignore_errors=True)`, which cannot
+    delete git's read-only objects on Windows. A full suite run leaves about 200 folders; this PC's temp directory
+    holds 97,798 entries. Its own runs left 625 `tmp*` folders (3.8 MB), not deleted. This predates the item.
+  - `tools/provenance.py` reads git with the machine's config. `check.py` crashes after its 8 checks when `--out`
+    is a folder that does not exist. Neither changes a result.
+- **Not verified:** the 15 and the 13 on Linux, and what kind of clone a cloud session gets.
+
+### Merge
+
+Offline path, docs only:
+- `master` had not moved since `077f20f`, so the rebase is empty and `master` fast-forwards to this branch.
+- The suite above ran on `5c27da9`. The commits after it add only worklog, CHANGELOG and state text.
+
+### Decisions for the chat
+
+1. Keep "after that fetch" and the two added clauses ("that fetch also works on a single-branch clone"; "15 skips
+   on Linux, not 13"), or revert to the letter of point 1?
+2. Leave the hand-run checks keyword-based (they pass negations), or add a line-level comparison of the whole
+   section in a later item?
+3. Temporary folders: `DataGate.setUp` leaves git's read-only objects behind, about 200 folders per suite run, and
+   `%TEMP%` holds about 98k entries. Fixing it is a `tests/` change, which runs in the nightly gate. Make it a
+   later item, or leave it?

@@ -7,6 +7,27 @@ of `worklog/SESSION_STATE_B.md` on `origin/lane-b`. Updated at the end of
 every item, before the push. A fresh session reads `CLAUDE.md`,
 `BUILD_PLAN.md` and this file, then waits for the next instruction.
 
+- **NOW (Sat 12 Dec, 02:57 UTC): GW15 deadline 13:30 UTC today; no runner push before it; tonight 19:30-21:00 UTC
+  runcommit, then T1/T2, under the advance approval (unchanged).** Boris's rulings of 02:20 UTC (received 02:15 UTC)
+  are verbatim in `prereg/cloudready.md`, `datarefusal.md` (new), `histtests.md`, `W5.md`, `runcommit.md` and
+  `W3fix.md` (`c8df2ca`).
+  - **cloudready amendment DONE** (point 1; verifier re-check PASS, Fable 5.2 high, 02:36-02:55 UTC; write guard
+    clean). On master.
+    - The section's fetch is `git fetch origin data:refs/remotes/origin/data`, and the refresh runs "after that
+      fetch".
+    - The suite line says `--restore` first; two of the 7 data tests skip on a fresh `/tmp/data`.
+    - Checks 2 of 4 before, 4 of 4 after; suite 900 OK before and after.
+    - Report: `worklog/cc_2026-12-12_cloudready.md`, last section.
+    - Open for Boris:
+      - keep "after that fetch" and the two added clauses, or keep to the letter of point 1;
+      - the keyword checks pass negations;
+      - the read-only temp folders that `DataGate.setUp` leaves behind (about 98k entries in `%TEMP%`).
+  - **Point 2:** Boris pastes `tools/cloud_setup.sh` and runs a read-only cloud check after the GW15 deadline.
+    Nothing to do until he pastes its report.
+  - **Point 3:** `datarefusal`, a later item: offline tools, low priority, after S8d and W5. The ruling is recorded;
+    the design is not pinned yet.
+  - **Point 4:** `fpl_nightly.py:139`'s hint changes in whichever of histtests and W5 lands first, listed in that
+    item's prereg before any code.
 - **NOW (Sat 12 Dec, 00:57 UTC): GW15 deadline 13:30 UTC today; tonight 19:30-21:00 UTC runcommit, then T1/T2.**
   Boris's rulings of Sat 12 Dec 00:00 UTC (received 23:43 UTC Fri) and its continuation (23:56 UTC) are verbatim in:
   - `prereg/S8d.md` (on the branch), `runcommit.md`, `W3fix.md`, `capcheck.md` and `lessons.md` (`e31bf7b`, `9bc5a53`);
