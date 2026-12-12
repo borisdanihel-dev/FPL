@@ -1,0 +1,9 @@
+tool: worklog/dgcleanup/signatures.py
+args: C:/Users/Boris/AppData/Local/Temp/claude/0131a5cb73db9b13/442a647f-7693-4ced-b840-0df7f5bfd943/scratchpad/dg_attr2 C:/Users/Boris/AppData/Local/Temp
+commit: f6d1066fb931635065514dc4e10b7bef1b1004ed
+modified tracked files at the run: 0
+start_utc: 2026-12-12T13:34:32+00:00
+end_utc: 2026-12-12T13:35:50+00:00
+duration_s: 78
+outputs:
+  signatures.txt  sha256 9c5ca9cebfde32b966f6f3270df6bbb4855b648306736a192bf8ccf811e6facc

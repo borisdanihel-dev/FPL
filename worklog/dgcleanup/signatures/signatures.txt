@@ -1,0 +1,70 @@
+temp folders (tmp plus 8): 60458; identified: 47446; not identified: 13012
+
+[.git] 16437 folders: identified 11076, not 5361; left by ['test_fpl.DataGate', 'test_fpl.NightlyRunner', 'tests.test_S3.ChecksMain', 'tests.test_W1.OddsAppendOnly', 'tests.test_W1b.Hook', 'tests.test_W3.BundleGrading']
+    3954 by tests.test_S3.ChecksMain
+    3204 by tests.test_W1.OddsAppendOnly
+    2911 by test_fpl.NightlyRunner
+    1007 by tests.test_W1b.Hook
+    7026119dc11166e48f156f610182def8c30ee6ad (test_fpl.DataGate) 'blob: SQLite format 3\x00\x10\x00\x01\x01\x00@  \x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01'
+    a651c69d5925165f52e955925834f0c9f8682c73 (test_fpl.DataGate) 'tree: fpl.sqlite, projection_log.csv'
+    bd68a23b6afda4d8c6e811e0cbafdc4cab947aa0 (test_fpl.DataGate) 'blob: made_at,source,event,player_id,web_name,predicted'
+[remote.git,runner,seed] 11250 folders: identified 11086, not 164; left by ['test_fpl.Publish', 'tests.test_W1b.PushRunPublishes']
+    11062 by test_fpl.Publish
+    24 by tests.test_W1b.PushRunPublishes
+    11fe1d47924ed6a64c8602dab2d3b93e62b2fcdb (test_fpl.Publish) 'blob: SQLite format 3\x00\x10\x00\x01\x01\x00@  \x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01'
+    589254fc89155722dcaa38dd195a78e3574ca665 (test_fpl.Publish) 'tree: .gitignore, fpl.sqlite, projection_log.csv'
+    9973b2156f77b0a5e4961aeebd7939912b357235 (tests.test_W1b.PushRunPublishes) 'tree: .gitignore, fpl.sql, fpl.sqlite, projection_log.csv'
+[clone,remote.git] 8010 folders: identified 7919, not 91; left by ['test_fpl.PrePush']
+    7919 by test_fpl.PrePush
+    aabb8c565cbc345ff697ca61965742827361efb5 (test_fpl.PrePush) 'tree: fpl_edge.py, projection_log.csv'
+[data] 5351 folders: identified 5351, not 0; left by ['tests.test_W1b.DueGate']
+    5351 by tests.test_W1b.DueGate
+    2cde2cd2d7f91fc29474a46cb368d800ed5f8b1d (tests.test_W1b.DueGate) 'tree: fpl.sqlite'
+    645677dd9c81d4d2dcaf69650c6b2b5c5fd1ab4b (tests.test_W1b.DueGate) 'blob: SQLite format 3\x00\x10\x00\x01\x01\x00@  \x00\x00\x00\x02\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01'
+[(empty)] 5228 folders: identified 0, not 5228; left by ['tests.test_W1.OddsCollector']
+[remote.git,run,seed] 4909 folders: identified 4885, not 24; left by ['tests.test_S3.PublishOnAFail']
+    4885 by tests.test_S3.PublishOnAFail
+    8182c140e0c6d2f2442d0895e4a0d7407c011780 (tests.test_S3.PublishOnAFail) 'tree: fpl.sqlite, projection_log.csv, reports'
+    940d99982141ef22983aac17cd29040e59c691a0 (tests.test_S3.PublishOnAFail) 'blob: SQLite format 3\x00\x10\x00\x01\x01\x00@  \x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01'
+[other,remote.git,runner,seed] 3715 folders: identified 3627, not 88; left by ['test_fpl.Publish']
+    3627 by test_fpl.Publish
+    11fe1d47924ed6a64c8602dab2d3b93e62b2fcdb (test_fpl.Publish) 'blob: SQLite format 3\x00\x10\x00\x01\x01\x00@  \x00\x00\x00\x03\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01'
+    589254fc89155722dcaa38dd195a78e3574ca665 (test_fpl.Publish) 'tree: .gitignore, fpl.sqlite, projection_log.csv'
+[odds] 1455 folders: identified 0, not 1455; left by ['tests.test_W1.OddsCollector']
+    file odds/odds_2026-12-12T1334Z.json.gz sha256 8304bf007c263139... (tests.test_W1.OddsCollector)
+[data,remote.git,seed] 1350 folders: identified 1350, not 0; left by ['tests.test_W1.OddsNeverCostsTheNight']
+    1350 by tests.test_W1.OddsNeverCostsTheNight
+    08233a97dc1504756428663ab852b543e75f9e91 (tests.test_W1.OddsNeverCostsTheNight) 'tree: .gitignore, fpl.sqlite, projection_log.csv'
+    1751275adc8a277ca860e92be16f1bae3a58aef1 (tests.test_W1.OddsNeverCostsTheNight) 'blob: ==== run 2026-10-18 UTC, started 2026-12-12 13:34:04 UTC ==='
+    4dcaa32f85ba1c3684305d263c074061c314b0d2 (tests.test_W1.OddsNeverCostsTheNight) 'blob: BEGIN TRANSACTION;'
+    file data/.git/objects/pack/pack-51af5bf949ccc1068974cf0ff1ba37e7e470472a.idx sha256 5d4bc91f698853c0... (tests.test_W1.OddsNeverCostsTheNight)
+    file data/.git/objects/pack/pack-51af5bf949ccc1068974cf0ff1ba37e7e470472a.pack sha256 c8892695d8c7db15... (tests.test_W1.OddsNeverCostsTheNight)
+[fpl.sqlite] 1047 folders: identified 1047, not 0; left by ['tests.test_S14.LiveAndBundle', 'tests.test_S3.RetryPolicy', 'tests.test_S6d.Bundle', 'tests.test_S6d.Live', 'tests.test_S8c.CapFlag', 'tests.test_S8c.IfHePlays', 'tests.test_S8c.Toy', 'tests.test_S8c.XpV2Csv', 'tests.test_W3.Sections']
+    1012 by tests.test_S14.LiveAndBundle
+    35 by tests.test_S3.RetryPolicy
+    file fpl.sqlite sha256 8eb31c669a94a788... (tests.test_S14.LiveAndBundle)
+    file fpl.sqlite sha256 88041853b6b48a6d... (tests.test_S3.RetryPolicy)
+[code] 667 folders: identified 667, not 0; left by ['tests.test_FJ.MainEndToEnd']
+    667 by tests.test_FJ.MainEndToEnd
+    569bd51609c87a21579d48c2a129fab6f5859f63 (tests.test_FJ.MainEndToEnd) 'blob: id,xp_v2'
+    5f29535c30fcdae097b7ffe09ca0b11c5bf54704 (tests.test_FJ.MainEndToEnd) 'blob: tool: tools/gw_pass.py'
+[code,data] 438 folders: identified 438, not 0; left by ['tests.test_FJ.MainEndToEnd']
+    438 by tests.test_FJ.MainEndToEnd
+    569bd51609c87a21579d48c2a129fab6f5859f63 (tests.test_FJ.MainEndToEnd) 'blob: id,xp_v2'
+    5c9e085fbcf0231ff2d212daffc9eee4d09b35e4 (tests.test_FJ.MainEndToEnd) 'blob: tool: tools/gw_pass.py'
+    5f29535c30fcdae097b7ffe09ca0b11c5bf54704 (tests.test_FJ.MainEndToEnd) 'blob: tool: tools/gw_pass.py'
+[bare] 411 folders: identified 0, not 411; left by ['tests.test_S3.Hermetic']
+[seed] 84 folders: identified 0, not 84; left by no class in this run
+[2025-26,2026-27] 31 folders: identified 0, not 31; left by no class in this run
+[exports,odds] 30 folders: identified 0, not 30; left by no class in this run
+[clone] 28 folders: identified 0, not 28; left by no class in this run
+[AppData] 5 folders: identified 0, not 5; left by no class in this run
+[exports] 4 folders: identified 0, not 4; left by no class in this run
+[MODE,checks.py,exports,fpl_edge.py,fpl_export_gw2.json,fpl_export_gw3.json,fpl_hist.py,fpl_lambda.py,fpl_odds.py,fpl_shares.py,fpl_sync.py,fpl_xpr.py,fpl_xpv.py,fpl_xpv2.py,logs,priors,projection_log.csv,reports,test_fpl.py] 1 folders: identified 0, not 1; left by no class in this run
+[2024-25,2025-26] 1 folders: identified 0, not 1; left by no class in this run
+[.git,exports] 1 folders: identified 0, not 1; left by no class in this run
+[exports,logs,reports] 1 folders: identified 0, not 1; left by no class in this run
+[r1,r1b,r2,r2_shallow,r4,r5,r6] 1 folders: identified 0, not 1; left by no class in this run
+[.git,logs,reports] 1 folders: identified 0, not 1; left by no class in this run
+[MODE,checks.py,exports,fpl_edge.py,fpl_export_gw3.json,fpl_odds.py,fpl_sync.py,logs,reports,test_fpl.py] 1 folders: identified 0, not 1; left by no class in this run
+[.git,worklog] 1 folders: identified 0, not 1; left by no class in this run

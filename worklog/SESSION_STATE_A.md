@@ -7,6 +7,18 @@ of `worklog/SESSION_STATE_B.md` on `origin/lane-b`. Updated at the end of
 every item, before the push. A fresh session reads `CLAUDE.md`,
 `BUILD_PLAN.md` and this file, then waits for the next instruction.
 
+- **NOW (Sat 12 Dec, 13:37 UTC): dgcleanup. Tonight is unchanged: runcommit, then T1/T2, 19:30-21:00 UTC.**
+  Rulings of 12:30 (cloudready points accepted; keyword checks stay) and 13:20 UTC are verbatim in `prereg/dgcleanup.md`
+  (and `cloudready.md`, `runcommit.md`, `W3fix.md`).
+  - **Point 1 DONE:** 36,528 of 36,528 DataGate folders removed, 0 failures. `%TEMP%` went from 97,809 to 61,280
+    top-level entries (`worklog/dgcleanup/cleanup.md`, `d7f21ad`).
+  - **Points 2a-2c: proposal only** (`worklog/dgcleanup/proposal.md`; nothing more deleted, no test changed).
+    - 25 test classes leave 204 folders per suite run. The causes are git's read-only objects under
+      `rmtree(ignore_errors=True)`, open SQLite files, and two tests with no cleanup.
+    - Proposed fix: one helper in `test_fpl.py` (`gc.collect`, then `rmtree` that clears read-only), plus a static
+      guard test. It is a `tests/` change, landing after histtests and W5 on Boris's click.
+    - Proposed second cleanup: 47,446 folders identified by the code's own signatures; 13,012 stay.
+    - Open for Boris: the second cleanup; fail or warn when a folder survives; leave the 13,012.
 - **NOW (Sat 12 Dec, 12:26 UTC): ruling ftbar recorded (`prereg/ftbar.md`, received 12:25 UTC); work starts after
   tonight's landings (runcommit, then T1/T2, 19:30-21:00 UTC).** Offline tools and worklog only.
   - First the read-only backtest in `worklog/ftbar/` (GW3-14 transfers; report only).
