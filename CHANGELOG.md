@@ -4797,3 +4797,23 @@ The dry branches `dry/W3fix` and `data-dryrun-W3fix` are deleted after this entr
 - Starters only: DEF +0.09, MID +0.43, FWD +1.21.
 - Defenders bought that week as (a)'s captain: GW10 Gabriel +6, GW11 De Cuyper -1, GW14 Hill -5 against (b).
 - GW15 on the 11 Dec data: (a) De Cuyper 5.68; (b) and (c) Haaland 5.57.
+
+## 2026-12-12 — cloudready: the protocol runs in a Claude Code cloud session (offline: tools, docs, setup script; prereg `prereg/cloudready.md`)
+
+- **What changed:**
+  - `CLAUDE.md` gains "Running in the cloud", before `## Lessons`: the path mapping (`/tmp/data` as a detached
+    worktree of `data`), `FPL_DATA_DIR`, the pre-push hook at start, Python, the expected Linux skips, and the
+    rule that a cloud session and the PC session never run at the same time.
+  - `tools/gw_pass.py` and `tools/calendar_2627.py` refuse a missing data folder, naming `--data`.
+    `calendar_2627` takes `--data` and drops the hard-coded `C:\GIT` path.
+  - New: `tools/cloud_setup.sh`, the environment's Setup script (uv, Python 3.14, always exit 0).
+- Input: Boris's cloud smoke-test report (Sat 12 Dec; 900 OK on Linux, 20 skipped).
+
+**Measured:**
+- Checks (`worklog/cloudready/check.py`): FAIL 0 of 8 before, PASS 8 of 8 after.
+- Suite, fresh clones on the PC: 900 OK before and after, plain (11 skipped) and with data (4 skipped).
+- Real runs equal master's: the gw_pass print except its generated minute, `xp_v2_all.csv` byte-identical, and
+  the calendar output.
+- Verifier: PASS.
+- Not yet run on Linux: the setup script and the changed suite. That is the next cloud session and the first
+  nightly after the merge.

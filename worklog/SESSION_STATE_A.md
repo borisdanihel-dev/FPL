@@ -7,7 +7,7 @@ of `worklog/SESSION_STATE_B.md` on `origin/lane-b`. Updated at the end of
 every item, before the push. A fresh session reads `CLAUDE.md`,
 `BUILD_PLAN.md` and this file, then waits for the next instruction.
 
-- **NOW (Sat 12 Dec, 00:18 UTC): GW15 deadline 13:30 UTC today; tonight 19:30-21:00 UTC runcommit, then T1/T2.**
+- **NOW (Sat 12 Dec, 00:57 UTC): GW15 deadline 13:30 UTC today; tonight 19:30-21:00 UTC runcommit, then T1/T2.**
   Boris's rulings of Sat 12 Dec 00:00 UTC (received 23:43 UTC Fri) and its continuation (23:56 UTC) are verbatim in:
   - `prereg/S8d.md` (on the branch), `runcommit.md`, `W3fix.md`, `capcheck.md` and `lessons.md` (`e31bf7b`, `9bc5a53`);
   - `prereg/posoffset.md` and `prereg/cloudready.md` (new).
@@ -27,12 +27,15 @@ every item, before the push. A fresh session reads `CLAUDE.md`,
       deadline (Sat 19 Dec 11:00 UTC); stop and ask if GW15 has not passed the guard by 09:00 UTC that day.
     - Judge on GW16-20.
     - Captain rules (a), (b) and (c) tracked GW16-25, information only.
-  - **cloudready:** prereg only (`9bc5a53`). It waits for Boris's cloud smoke-test report, which is the fix list
-    (point 9e), then a design commit.
-    - Before tonight's 19:30 landings if it fits, else after them.
-    - Known: the verifier agent file is already tracked; the nightly pins Python 3.14.
-    - A setup-script draft is in the old session's scratchpad (`uv python install 3.14`, then python and python3
-      linked in /usr/local/bin). Re-derive it, don't rely on the scratchpad.
+  - **cloudready DONE** (Sat 12 Dec 00:57 UTC; verifier PASS, write guard clean). On master. Report
+    `worklog/cc_2026-12-12_cloudready.md`.
+    - CLAUDE.md "Running in the cloud".
+    - gw_pass and calendar_2627 refuse a missing data folder.
+    - `tools/cloud_setup.sh` (3.14 via uv), to be tested in the next cloud session.
+    - Open for Boris: amend the section's test line ("after `--restore`") and its fetch
+      (`git fetch origin data:refs/remotes/origin/data`, for a single-branch clone); twelve other tools keep the
+      sibling default; `fpl_nightly.py:139`'s Windows hint (runner).
+    - The S8d rebase on Sunday conflicts only in CHANGELOG.md: keep both entries.
 - **NOW (Fri 11 Dec, 23:04 UTC): the GW15 freeze; Boris's rulings of Fri 11 Dec 10:20 UTC.** They reached the
   session at 22:30 UTC, after their 16:00 (summary) and 21:00 (S8d merge) times. Verbatim in `prereg/capcheck.md`
   (new), `S8d.md`, `lessons.md`, `W6.md`, `runcommit.md`, `W3fix.md`, `W5.md` and `histtests.md` (`c368bca`).
