@@ -1,7 +1,7 @@
-STATUS WARN | generated 2026-12-14T09:43:10Z | next deadline GW16 2026-12-19 11:00 UTC / 2026-12-19 12:00 Prague | checks 28/30 | repo 33 MB
+STATUS WARN | generated 2026-12-15T15:41:54Z | next deadline GW16 2026-12-19 11:00 UTC / 2026-12-19 12:00 Prague | checks 29/30 | repo 34 MB
  1 OK   core endpoints: 4 core calls, all HTTP 200
  2 OK   element-summary failures: no element-summary calls tonight (the nightly sync makes none)
- 3 WARN player count: 683 players; 1 new id(s): 683
+ 3 OK   player count: 683 players (683 last night)
  4 OK   teams: 20 teams
  5 OK   fixtures: 380 fixtures
  6 OK   fixtures per gameweek: 10 in each of GW1-38
@@ -9,24 +9,24 @@ STATUS WARN | generated 2026-12-14T09:43:10Z | next deadline GW16 2026-12-19 11:
  8 OK   required fields: every required element and event field present and typed
  9 OK   element key set: 109 keys, unchanged
 10 OK   distinct prices: 48 distinct prices
-11 OK   price step: 682 players against their previous snapshot, every step within 0.1 a night
-12 OK   price changes: 9 price changes
-13 OK   chance of playing 0: 172 of 683 (25%) at chance 0
+11 OK   price step: 683 players against their previous snapshot, every step within 0.1 a night
+12 OK   price changes: 7 price changes
+13 OK   chance of playing 0: 173 of 683 (25%) at chance 0
 14 OK   position changes: no position changes
 15 OK   SQLite integrity: ok
-16 OK   price-history rows: 62884 -> 63567 rows (+683)
+16 OK   price-history rows: 63567 -> 64250 rows (+683)
 17 WARN price-date gaps: 1 day(s) without a snapshot: 2026-11-05
-18 OK   projection-log growth: new rows bottomup +277, bottomup_lambda +277, fpl_ep +683, minutes +277, own +307, xg +277, xp_v2 +307
+18 OK   projection-log growth: new rows bottomup +274, bottomup_lambda +274, fpl_ep +683, minutes +274, own +305, xg +274, xp_v2 +305
 19 OK   projection-log duplicate keys: 0 duplicate keys
-20 OK   forecast rows after the deadline: 0 of 131561 rows at or after their deadline
+20 OK   forecast rows after the deadline: 0 of 133950 rows at or after their deadline
 21 OK   stuck gameweek: none
-22 OK   manager score reconciliation: 98 entry-gameweeks in GW1-GW14, every one equal; GW15 not locked down: silent mid-gameweek (ruling S3, point 6)
+22 OK   manager score reconciliation: 105 entry-gameweeks in GW1-GW15, every one equal
 23 OK   secret in the files to commit: 7 file(s) to commit, none holds a key pattern or the key value
-24 OK   repo size: 33 MB
-25 OK   run duration: 3.0 min
-26 OK   heartbeat: the last status.txt is 24.4 h old
+24 OK   repo size: 34 MB
+25 OK   run duration: 2.5 min
+26 OK   heartbeat: the last status.txt is 30.0 h old
 27 SKIP workflow state: manual: the Actions tab, Boris's weekly glance (a disabled workflow runs no check, and the token has no actions scope)
 28 OK   test gate: 900 tests green
-29 OK   record: own 307, xg 277, minutes 277, bottomup 277, fpl_ep 683, bottomup_lambda 277 (snapshot odds_2026-12-14T0942Z.json.gz, 277 of 277 players with odds-priced fixtures), xp_v2 307 (snapshot odds_2026-12-14T0942Z.json.gz, 10 of 10 fixtures from odds; prior 2025/26 (S11 file), 485 players keyed by code)
-30 OK   odds snapshot: 21 events (21 with totals), 3121 prices, odds/odds_2026-12-14T0942Z.json.gz 12108 bytes; credits used 64, remaining 436, this request 4
-31 OK   report sections: CHIPS 31 lines, LEAGUE 51 lines, CAPTAIN 20 lines, BAN RISK 4 lines, REALISED 10 lines
+29 OK   record: own 305, xg 274, minutes 274, bottomup 274, fpl_ep 683, bottomup_lambda 274 (snapshot odds_2026-12-15T1541Z.json.gz, 274 of 274 players with odds-priced fixtures), xp_v2 305 (snapshot odds_2026-12-15T1541Z.json.gz, 10 of 10 fixtures from odds; prior 2025/26 (S11 file), 485 players keyed by code)
+30 OK   odds snapshot: 20 events (20 with totals), 3085 prices, odds/odds_2026-12-15T1541Z.json.gz 11993 bytes; credits used 68, remaining 432, this request 4
+31 OK   report sections: CHIPS 31 lines, LEAGUE 58 lines, CAPTAIN 20 lines, BAN RISK 4 lines, REALISED 10 lines
