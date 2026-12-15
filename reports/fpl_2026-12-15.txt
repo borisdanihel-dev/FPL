@@ -1,4 +1,4 @@
-STATUS WARN | generated 2026-12-15T15:41:54Z | next deadline GW16 2026-12-19 11:00 UTC / 2026-12-19 12:00 Prague | checks 29/30 | repo 34 MB
+STATUS WARN | generated 2026-12-15T23:04:07Z | next deadline GW16 2026-12-19 11:00 UTC / 2026-12-19 12:00 Prague | checks 29/30 | repo 34 MB
 
 ==============================================================================
 DIFF  GW14 -> GW15
@@ -25,10 +25,10 @@ DIFF  GW14 -> GW15
   FORM MOVERS  (last-4 points, biggest gains, 60+ mins)
     N.Jackson      AVL  £  7.1 L4  25 (+18)  own  31.6%
     Mateta         CRY  £  6.4 L4  33 (+13)  own   3.1%
-    Fernandez-PardoNEW  £  5.8 L4  14 (+13)  own   0.1%
+    Fernandez-PardoNEW  £  5.8 L4  14 (+13)  own   0.2%
     Ndoye          NFO  £  5.4 L4  15 (+12)  own   0.4%
     Martinez       CHE  £  4.9 L4  11 (+10)  own   3.1%
-    Ødegaard       ARS  £  6.6 L4  20 (+10)  own  15.9%
+    Ødegaard       ARS  £  6.6 L4  20 (+10)  own  16.1%
     Manzambi       AVL  £  6.3 L4  23 (+10)  own   8.7%
     Alysson        AVL  £  5.0 L4  27 (+10)  own   1.9%
     J.Murphy       NEW  £  5.9 L4  14 (+10)  own   0.2%
@@ -215,7 +215,7 @@ DEFCON RATE  (per 90 vs threshold: DEF 10, MID 12)
   DEF (threshold 10/match)
     player         team     £     /90  margin     hit     per game   own%
     Tete           FUL    4.4    14.3    +4.3     4/5 7 14 12 16 13    0.2
-    Hill           BOU    5.9    13.8    +3.8   10/15 14 14 15 20 6 14   10.8
+    Hill           BOU    5.9    13.8    +3.8   10/15 14 14 15 20 6 14   11.0
     Mendy          HUL    4.1    13.5    +3.5    8/10 13 7 9 16 11 18    4.3
     Richards       CRY    4.8    13.2    +3.2   10/15 6 12 11 25 9 8    0.5
     Branthwaite    EVE    5.5    12.8    +2.8   10/14 11 17 12 17 11 11    2.3
@@ -223,10 +223,10 @@ DEFCON RATE  (per 90 vs threshold: DEF 10, MID 12)
     Diomande       NFO    5.3    12.3    +2.3     3/7 5 6 8 13 17 7    0.5
     Burn           NEW    4.8    12.1    +2.1     4/8 11 12 9 12 3 24    0.9
     Danso          SUN    5.0    12.0    +2.0     2/7 4 8 5 13 16 7    0.1
-    Muharemović    LEE    5.4    11.8    +1.8   10/15 14 6 17 7 12 11   13.0
-    O'Nien         SUN    3.9    11.8    +1.8     5/9 4 3 11 12 14 10    2.7
-    Ajayi          HUL    4.2    11.5    +1.5    6/15 8 6 10 12 13 11   11.8
-    Silva          BOU    5.2    11.5    +1.5   11/15 13 16 11 18 5 12    6.4
+    Muharemović    LEE    5.4    11.8    +1.8   10/15 14 6 17 7 12 11   13.1
+    O'Nien         SUN    3.9    11.8    +1.8     5/9 4 3 11 12 14 10    2.8
+    Ajayi          HUL    4.2    11.5    +1.5    6/15 8 6 10 12 13 11   11.9
+    Silva          BOU    5.2    11.5    +1.5   11/15 13 16 11 18 5 12    6.5
     Murillo        NFO    5.5    11.0    +1.0   10/15 11 6 10 10 15 9    2.0
     Disasi         CRY    4.4    11.0    +1.0     6/8 14 13 8 5 11 17    0.1
 
@@ -274,7 +274,7 @@ FORM x FIXTURES  (last-4 pts per £m, weighted by next-6 difficulty)
   DEF
     player         team     £   L4  pts/£m   fdr  score   own%
     F.Kadıoğlu     BHA    4.3   20    4.65  2.67   5.43    1.2
-    O'Nien         SUN    3.9   22    5.64  3.17   5.17    2.7
+    O'Nien         SUN    3.9   22    5.64  3.17   5.17    2.8
     Elvedi         LEE    4.5   23    5.11  3.00   5.11    0.4
     Colwill        CHE    4.8   18    3.75  2.33   5.00    0.9
     Hume           SUN    4.1   22    5.37  3.17   4.92    2.0
@@ -282,9 +282,9 @@ FORM x FIXTURES  (last-4 pts per £m, weighted by next-6 difficulty)
     Thiaw          NEW    4.9   23    4.69  3.17   4.30    2.2
     Hall           NEW    5.2   24    4.62  3.17   4.23   17.6
     Kayode         BRE    4.5   19    4.22  3.00   4.22    6.7
-    Hill           BOU    5.9   21    3.56  2.67   4.15   10.8
+    Hill           BOU    5.9   21    3.56  2.67   4.15   11.0
     Acheampong     CHE    4.5   14    3.11  2.33   4.15    0.5
-    Vuskovic       BHA    5.5   19    3.45  2.67   4.03   13.6
+    Vuskovic       BHA    5.5   19    3.45  2.67   4.03   13.7
 
   MID
     player         team     £   L4  pts/£m   fdr  score   own%
@@ -295,8 +295,8 @@ FORM x FIXTURES  (last-4 pts per £m, weighted by next-6 difficulty)
     Gomes          AVL    5.5   27    4.91  3.17   4.50    0.2
     Gomez          BHA    5.0   19    3.80  2.67   4.43    4.3
     Rudoni         COV    5.1   22    4.31  3.00   4.31    4.6
-    Barnes         NEW    6.5   29    4.46  3.17   4.09   24.3
-    Ødegaard       ARS    6.6   20    3.03  2.33   4.04   15.9
+    Barnes         NEW    6.5   29    4.46  3.17   4.09   24.2
+    Ødegaard       ARS    6.6   20    3.03  2.33   4.04   16.1
     Enzo           MCI    6.8   24    3.53  3.00   3.53    4.1
     Lavia          CHE    5.0   13    2.60  2.33   3.47    0.2
     Manzambi       AVL    6.3   23    3.65  3.17   3.35    8.7
@@ -304,14 +304,14 @@ FORM x FIXTURES  (last-4 pts per £m, weighted by next-6 difficulty)
   FWD
     player         team     £   L4  pts/£m   fdr  score   own%
     Mateta         CRY    6.4   33    5.16  3.50   3.87    3.1
-    Calvert-Lewin  LEE    6.4   24    3.75  3.00   3.75   26.7
+    Calvert-Lewin  LEE    6.4   24    3.75  3.00   3.75   26.8
     Thomas-Asante  COV    5.0   18    3.60  3.00   3.60    0.9
     N.Jackson      AVL    7.1   25    3.52  3.17   3.23   31.6
     Havertz        ARS    7.4   17    2.30  2.33   3.06    5.9
     Barry          EVE    5.7   17    2.98  3.00   2.98   11.3
     Muniz          FUL    5.3   21    3.96  3.50   2.97    1.1
     Delap          NFO    5.3   15    2.83  3.17   2.59    1.5
-    Kostoulas      BHA    5.4   11    2.04  2.67   2.38    5.2
+    Kostoulas      BHA    5.4   11    2.04  2.67   2.38    5.3
     Evanilson      BOU    6.7   13    1.94  2.67   2.26   31.2
     Haaland        MCI   15.8   29    1.84  3.00   1.84   78.0
     Emersonn       IPS    5.3   10    1.89  3.33   1.57    2.3
@@ -511,29 +511,29 @@ CONSISTENCY  (delivery pattern, not total)
 ==============================================================================
 CHIPS (W2: S7 chip calculator)
 ==============================================================================
-CHIP CALCULATOR  export fpl_export_gw15_2026-12-14.json.gz (GW15 played), next GW16, chips left: BB, FH; budget £100.1m = bank + selling prices
+CHIP CALCULATOR  export fpl_export_gw15_2026-12-15.json.gz (GW15 played), next GW16, chips left: BB, FH; budget £100.2m = bank + selling prices
   xP source: own - the recorded row for GW16 where the log holds one, else the own
   formula on each week's real fixtures from the fixtures table, GW16-GW19 (no proxy weeks).
-  GW16 has own rows: a player through the gate with no own row counts 0 that week, never the formula (W3fix Ruling 3): 3 in this export (McBurnie, Tonali, Van Hecke).
+  GW16 has own rows: a player through the gate with no own row counts 0 that week, never the formula (W3fix Ruling 3): 0 in this export.
   Every Free Hit value: no transfers assumed (our 15 held fixed; an upper bound).
 
     GW     metric    V_BB    V_FH  ours XI   FH XI   V(none)  V(BB)  V(FH)  V(BB+FH)   action with all chips
-    16        own    2.59    1.65    15.39   17.03        0.00       3.24       3.03       6.27   HOLD
-    17  own-model    3.24    2.11    15.52   17.63        0.00       3.24       3.03       6.27   PLAY BB
-    18  own-model    3.10    3.03    15.14   18.17        0.00       3.16       3.03       6.20   PLAY FH
-    19  own-model    3.16    2.06    15.16   17.22        0.00       3.16       0.00       3.16   PLAY BB
+    16        own    2.59    1.65    15.39   17.03        0.00       2.77       2.78       5.55   HOLD
+    17  own-model    2.77    2.10    15.53   17.63        0.00       2.77       2.78       5.55   PLAY BB
+    18  own-model    2.56    2.78    15.38   18.17        0.00       2.70       2.78       5.48   PLAY FH
+    19  own-model    2.70    1.81    15.41   17.22        0.00       2.70       0.00       2.70   PLAY BB
 
-  NEXT GAMEWEEK GW16: HOLD   (margin over the best other action +0.65 xP)
+  NEXT GAMEWEEK GW16: HOLD   (margin over the best other action +0.17 xP)
   residuals by position (2026/27 own, graded gameweeks): GK n=249, DEF n=1245, MID n=1622, FWD n=347
-  uncertainty: 1000 residual resamples by position (XIs held fixed): margin of HOLD over the best other action 90% [-19.11, +13.18], same action in 47%
+  uncertainty: 1000 residual resamples by position (XIs held fixed): margin of HOLD over the best other action 90% [-18.96, +12.59], same action in 46%
 
   BENCH PREP for GW17: one transfer per bench slot, same position, within bank + selling price (bench counts 1.0 in a BB week)
-    Slater            0.83 -> Ahoka             1.01 (£4.4m, SUN)  gain +0.18
+    Slater            1.07 -> Ahoka             1.02 (£4.4m, SUN)  gain -0.05
     Thiago            0.77 -> Calvert-Lewin     1.40 (£6.4m, LEE)  gain +0.63
-    Van Hecke         0.66 -> O'Nien            1.29 (£3.9m, SUN)  gain +0.63
-    Verbruggen        1.37 -> Martinez          0.98 (£4.9m, CHE)  gain -0.39
+    Van Hecke         0.00 -> O'Nien            1.29 (£3.9m, SUN)  gain +1.29
+    Verbruggen        1.37 -> Tzolakis          1.06 (£4.7m, HUL)  gain -0.31
 
-  FREE HIT SCREEN from fpl_export_gw15.json (generated 2026-12-15 15:41 UTC) (tonight's export; item N, as amended by W3fix Ruling 3: own where recorded, 0 for a player without an own row in that week, else bottomup; budget = bank + selling prices)
+  FREE HIT SCREEN from fpl_export_gw15.json (generated 2026-12-15 23:03 UTC) (tonight's export; item N, as amended by W3fix Ruling 3: own where recorded, 0 for a player without an own row in that week, else bottomup; budget = bank + selling prices)
   GW   metric      FH XI   ours    gap  not a   shape FH / ours   flag
   GW16 own          17.0   15.4   +1.6      1   3-5-2 / 4-4-2
   GW17 bottomup     55.0   52.9   +2.1      0   5-4-1 / 4-4-2
@@ -608,31 +608,31 @@ LEAGUE  2026-12-15: settled through GW14, 24 gameweeks left; coming deadline GW1
 ==============================================================================
 CAPTAIN (W3: Step 14 captain table)
 ==============================================================================
-  GW16 from fpl_export_gw15.json (generated 2026-12-15 15:41 UTC): the points distribution of xp_v2 as tested (Step 14, option (a): its mean is xp_v2; no saves term); odds odds_2026-12-15T1541Z.json.gz; information: the captain rule is unchanged (the highest xp_v2 in the XI) and there is no tie-break
+  GW16 from fpl_export_gw15.json (generated 2026-12-15 23:03 UTC): the points distribution of xp_v2 as tested (Step 14, option (a): its mean is xp_v2; no saves term); odds odds_2026-12-15T2303Z.json.gz; information: the captain rule is unchanged (the highest xp_v2 in the XI) and there is no tie-break
   player           pos   mean   P>=10   P>=15  p90
-  De Cuyper        DEF   6.46   0.207   0.058   12
+  De Cuyper        DEF   6.45   0.206   0.058   12
   Haaland          FWD   6.21   0.219   0.056   13
-  Hill             DEF   6.05   0.143   0.021   11
-  Groß             MID   5.75   0.166   0.038   12
-  Muharemović      DEF   5.56   0.125   0.016   10
-  Gabriel          DEF   5.48   0.123   0.031   10
+  Hill             DEF   6.06   0.143   0.021   11
+  Groß             MID   5.75   0.165   0.038   12
+  Muharemović      DEF   5.57   0.125   0.016   10
+  Gabriel          DEF   5.49   0.124   0.031   10
   Gibbs-White      MID   5.21   0.142   0.028   11
   Rogers           MID   4.72   0.117   0.022   10
-  Barry            FWD   4.47   0.074   0.007    9
-  Rudoni           MID   4.21   0.095   0.009    9
-  Verbruggen        GK   4.08   0.008   0.000    7
+  Barry            FWD   4.46   0.073   0.007    9
+  Rudoni           MID   4.20   0.095   0.009    9
+  Verbruggen        GK   4.07   0.008   0.000    7
   Kelleher          GK   3.19   0.001   0.000    7
   Slater           MID   3.18   0.023   0.001    7
   Thiago           FWD   2.40   0.054   0.008    7
   Van Hecke        DEF  no xp_v2 forecast
   within 0.3 xP of the captain (information; the captain rule is unchanged - highest xp_v2 in the XI - and there is no tie-break):
-    captain De Cuyper        xp_v2  6.46  mean  6.46  P>=10 0.207  P>=15 0.058  p90 12
+    captain De Cuyper        xp_v2  6.45  mean  6.45  P>=10 0.206  P>=15 0.058  p90 12
     option  Haaland          xp_v2  6.21  mean  6.21  P>=10 0.219  P>=15 0.056  p90 13
 
 ==============================================================================
 BAN RISK (W3: S12 suspensions)
 ==============================================================================
-  GW16 from fpl_export_gw15.json (generated 2026-12-15 15:41 UTC) (S12's rule): cautions = yellow cards in league matches before the deadline; one booking from a ban = 4 with the club's next league match its 18th or earlier, or 9 with it its 31st or earlier; rate90 = cautions per 90 shrunk m/(m+4) to the position's pooled rate; P(ban for the following gameweek) = min(1, rate90 x P(start)), P(start) as xp_v2 as tested; a result FPL has ended but not yet marked finished counts, labelled provisional
+  GW16 from fpl_export_gw15.json (generated 2026-12-15 23:03 UTC) (S12's rule): cautions = yellow cards in league matches before the deadline; one booking from a ban = 4 with the club's next league match its 18th or earlier, or 9 with it its 31st or earlier; rate90 = cautions per 90 shrunk m/(m+4) to the position's pooled rate; P(ban for the following gameweek) = min(1, rate90 x P(start)), P(start) as xp_v2 as tested; a result FPL has ended but not yet marked finished counts, labelled provisional
   De Cuyper         BHA DEF  cautions 4, club match 16 next  rate90 0.272  P(start) 1.00  P(ban) 0.272
   Groß              BHA MID  cautions 4, club match 16 next  rate90 0.257  P(start) 1.00  P(ban) 0.257
   Thiago            BRE FWD  cautions 4, club match 16 next  rate90 0.306  P(start) 0.50  P(ban) 0.153

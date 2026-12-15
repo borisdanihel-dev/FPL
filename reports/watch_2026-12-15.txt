@@ -1,4 +1,4 @@
-WATCH  GW16  export 2026-12-15T15:41  forecasts recorded 2026-12-15T15:41  (own / xg / bu = bottomup / min = P(start), as in projection_log.csv)
+WATCH  GW16  export 2026-12-15T23:03  forecasts recorded 2026-12-15T23:03  (own / xg / bu = bottomup / min = P(start), as in projection_log.csv)
   id    player         team pos     £ st ch%   own    xg    bu   min  fixture                news
   109   Verbruggen     BHA  GK    4.9 a    -   1.4   3.9   4.4  1.00  IPS (H) 2
   82    Kelleher       BRE  GK    5.0 a    -   1.4   3.9   4.0  1.00  NEW (H) 3
