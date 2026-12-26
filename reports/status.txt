@@ -1,4 +1,4 @@
-STATUS WARN | generated 2026-12-25T01:46:03Z | next deadline GW17 2026-12-26 11:00 UTC / 2026-12-26 12:00 Prague | checks 29/30 | repo 39 MB
+STATUS WARN | generated 2026-12-26T01:43:57Z | next deadline GW17 2026-12-26 11:00 UTC / 2026-12-26 12:00 Prague | checks 29/30 | repo 39 MB
  1 OK   core endpoints: 3 core calls, all HTTP 200
  2 OK   element-summary failures: no element-summary calls tonight (the nightly sync makes none)
  3 OK   player count: 686 players (686 last night)
@@ -10,23 +10,23 @@ STATUS WARN | generated 2026-12-25T01:46:03Z | next deadline GW17 2026-12-26 11:
  9 OK   element key set: 109 keys, unchanged
 10 OK   distinct prices: 47 distinct prices
 11 OK   price step: 686 players against their previous snapshot, every step within 0.1 a night
-12 OK   price changes: 3 price changes
+12 OK   price changes: 5 price changes
 13 OK   chance of playing 0: 186 of 686 (27%) at chance 0
 14 OK   position changes: no position changes
 15 OK   SQLite integrity: ok
-16 OK   price-history rows: 70409 -> 71095 rows (+686)
+16 OK   price-history rows: 71095 -> 71781 rows (+686)
 17 WARN price-date gaps: 1 day(s) without a snapshot: 2026-11-05
 18 OK   projection-log growth: new rows bottomup +277, bottomup_lambda +277, fpl_ep +686, minutes +277, own +300, xg +277, xp_v2 +300
 19 OK   projection-log duplicate keys: 0 duplicate keys
-20 OK   forecast rows after the deadline: 0 of 157729 rows at or after their deadline
+20 OK   forecast rows after the deadline: 0 of 160123 rows at or after their deadline
 21 OK   stuck gameweek: none
 22 OK   manager score reconciliation: 112 entry-gameweeks in GW1-GW16, every one equal
 23 OK   secret in the files to commit: 7 file(s) to commit, none holds a key pattern or the key value
 24 OK   repo size: 39 MB
-25 OK   run duration: 3.0 min
-26 OK   heartbeat: the last status.txt is 23.9 h old
+25 OK   run duration: 3.6 min
+26 OK   heartbeat: the last status.txt is 24.0 h old
 27 SKIP workflow state: manual: the Actions tab, Boris's weekly glance (a disabled workflow runs no check, and the token has no actions scope)
 28 OK   test gate: 900 tests green
-29 OK   record: own 300, xg 277, minutes 277, bottomup 277, fpl_ep 686, bottomup_lambda 277 (snapshot odds_2026-12-25T0145Z.json.gz, 277 of 277 players with odds-priced fixtures), xp_v2 300 (snapshot odds_2026-12-25T0145Z.json.gz, 10 of 10 fixtures from odds; prior 2025/26 (S11 file), 486 players keyed by code)
-30 OK   odds snapshot: 21 events (21 with totals), 3311 prices, odds/odds_2026-12-25T0145Z.json.gz 12499 bytes; credits used 112, remaining 388, this request 4
+29 OK   record: own 300, xg 277, minutes 277, bottomup 277, fpl_ep 686, bottomup_lambda 277 (snapshot odds_2026-12-26T0143Z.json.gz, 277 of 277 players with odds-priced fixtures), xp_v2 300 (snapshot odds_2026-12-26T0143Z.json.gz, 10 of 10 fixtures from odds; prior 2025/26 (S11 file), 486 players keyed by code)
+30 OK   odds snapshot: 21 events (21 with totals), 3338 prices, odds/odds_2026-12-26T0143Z.json.gz 12550 bytes; credits used 116, remaining 384, this request 4
 31 OK   report sections: CHIPS 30 lines, LEAGUE 58 lines, CAPTAIN 21 lines, BAN RISK 4 lines, REALISED 11 lines
