@@ -1,0 +1,647 @@
+STATUS WARN | generated 2026-12-31T01:56:41Z | next deadline GW19 2027-01-01 18:30 UTC / 2027-01-01 19:30 Prague | checks 28/30 | repo 41 MB
+
+==============================================================================
+DIFF  GW17 -> GW18
+==============================================================================
+
+  TABLE
+   Bruno Dos Tres         1( =)  1227 (+88)  val 105.1 (+0.2)
+   ReturnOfTheDjedi FC    2( =)  1137 (+83)  val 105.0 (-0.1)
+>> 1. FC Kiripolcz        3(+1)  1107 (+64)  val 102.5 (+0.0)
+   Revelstoke FC          4(-1)  1092 (+49)  val 102.9 (+0.3)
+   No More Mr. Rice Guy   5( =)  1082 (+57)  val 101.3 (+0.1)
+   Skori FC               6( =)  1047 (+123)  val 102.5 (+0.5)
+   PyroNeniZlocin         7( =)   785 (+23)  val  98.6 (+0.0)
+
+  YOUR SQUAD: price moves
+    B.Fernandes    MUN   £11.7 -> £11.8  (+0.1)
+    Calvert-Lewin  LEE   £6.5 -> £6.6  (+0.1)
+    Gomez          LIV   £5.1 -> £4.9  (-0.2)
+    Tavernier      BOU   £6.7 -> £6.6  (-0.1)
+    Thiago         BRE   £7.9 -> £8.0  (+0.1)
+
+  NEW FLAGS (owned by anyone in the league)
+    !! Hill           BOU  d 75%  Head injury - 75% chance of playing
+    !! James          CHE  i 0%  Knee injury - Unknown return date
+
+  FORM MOVERS  (last-4 points, biggest gains, 60+ mins)
+    Wilson         LEE  £  6.1 L4  15 (+15)  own   1.0%
+    Wirtz          LIV  £  8.0 L4  26 (+14)  own  35.9%
+    Rogers         CHE  £  8.1 L4  34 (+14)  own  44.1%
+    Kamara         AVL  £  4.9 L4  14 (+14)  own   0.3%
+    Rashford       MUN  £  6.9 L4  33 (+14)  own   3.0%
+    Barnes         NEW  £  6.8 L4  38 (+13)  own  29.7%
+    Martinez       CHE  £  4.9 L4  12 (+12)  own   3.3%
+    McGinn         AVL  £  5.3 L4  25 (+12)  own   3.0%
+    Kluivert       BOU  £  5.9 L4  23 (+12)  own   1.2%
+    Justin         LEE  £  4.6 L4  25 (+11)  own   3.5%
+
+  CHIPS PLAYED SINCE
+    1. FC Kiripolcz        FH GW18
+    Skori FC               TC GW18
+
+==============================================================================
+LEAGUE  (after GW18)
+==============================================================================
+   team                     GW   tot   gap    val bench  chips left (1st half)
+   Bruno Dos Tres           88  1227     0  105.1    23  -none-
+   ReturnOfTheDjedi FC      83  1137   -90  105.0    10  -none-
+>> 1. FC Kiripolcz          64  1107  -120  102.5     7  BB
+   Revelstoke FC            49  1092  -135  102.9    14  WC FH BB
+   No More Mr. Rice Guy     57  1082  -145  101.3    22  BB
+   Skori FC                123  1047  -180  102.5     8  -none-
+   PyroNeniZlocin           23   785  -442   98.6    12  WC FH BB
+
+==============================================================================
+MINI-LEAGUE OWNERSHIP
+==============================================================================
+
+  YOU DON'T OWN, THEY DO   (forward-looking: every point is a loss)
+  player         team pos      £  rivals  gap/pt
+  Kinsky         TOT  GK     4.5    4/6   -0.67
+  Wirtz          LIV  MID    8.0    4/6   -0.67
+  Rogers         CHE  MID    8.1    4/6   -0.67
+  Barnes         NEW  MID    6.8    3/6   -0.50
+  João Pedro     CHE  FWD    7.8    3/6   -0.50
+  Groß           BHA  MID    6.4    3/6   -0.50
+  De Cuyper      BHA  DEF    5.9    3/6   -0.50
+  Van Hecke      TOT  DEF    5.1    2/6   -0.33
+  Hall           NEW  DEF    5.3    2/6   -0.33
+  Verbruggen     BHA  GK     5.0    2/6   -0.33
+  Rice           ARS  MID    7.4    2/6   -0.33
+  N.Jackson      AVL  FWD    7.0    2/6   -0.33
+
+  YOU OWN, THEY MOSTLY DON'T   (your differentials)
+  player         team pos      £  rivals  gap/pt
+  Bogle          LEE  DEF    4.9    0/6   +1.00
+  Hill           BOU  DEF    6.0    0/6   +1.00
+  Mbeumo         MUN  MID    7.5    0/6   +1.00
+  Steele         BHA  GK     3.8    0/6   +1.00
+  Ahoka          SUN  MID    4.4    0/6   +1.00
+  Diop           IPS  DEF    3.8    0/6   +1.00
+  B.Fernandes    MUN  MID   11.8    1/6   +0.83
+  Gomez          BHA  MID    5.1    1/6   +0.83
+  Tavernier      BOU  MID    6.6    2/6   +0.67
+  Raya           ARS  GK     6.2    3/6   +0.50
+  Silva          BOU  DEF    5.3    3/6   +0.50
+  Muharemović    LEE  DEF    5.5    3/6   +0.50
+
+  CAPTAINCY EFFECT IN GW18   (historical - not a transfer signal)
+  player         team   mult gap  note
+  Raya           ARS       +0.50  
+  Muharemović    LEE       +0.50  
+  B.Fernandes    MUN       +0.50  1 rival(s) played Triple Captain - spent, cannot recur
+  Haaland        MCI       +0.50  
+  Thiago         BRE       +0.50  
+  Silva          BOU       +0.67  
+  Tavernier      BOU       +0.67  
+  Calvert-Lewin  LEE       +0.67  
+  Bogle          LEE       +1.00  
+  Hill           BOU       +1.00  
+  Mbeumo         MUN       +1.00  
+
+  EFFECTIVE OWNERSHIP WITH CAPTAINCY   (rival picks as of GW18; captain = 2, bench = 0, TC = 2)
+  THEIR STAKES YOU DON'T MATCH   (net/pt < 0: every point he scores costs you)
+  player         team pos  mine    EO  start  capt  net/pt
+  Rogers         CHE  MID     0  0.67   4/6    0/6    -0.67
+  Barnes         NEW  MID     0  0.67   3/6    1/6    -0.67
+  Wirtz          LIV  MID     0  0.50   3/6    0/6    -0.50
+  João Pedro     CHE  FWD     0  0.50   3/6    0/6    -0.50
+  De Cuyper      BHA  DEF     0  0.50   3/6    0/6    -0.50
+  Hall           NEW  DEF     0  0.33   2/6    0/6    -0.33
+  Groß           BHA  MID     0  0.33   2/6    0/6    -0.33
+  Rice           ARS  MID     0  0.33   2/6    0/6    -0.33
+  N.Jackson      AVL  FWD     0  0.33   2/6    0/6    -0.33
+  Calafiori      ARS  DEF     0  0.33   2/6    0/6    -0.33
+  Kinsky         TOT  GK      0  0.17   1/6    0/6    -0.17
+  Gabriel        ARS  DEF     0  0.17   1/6    0/6    -0.17
+  YOUR STAKES THEY DON'T MATCH   (net/pt > 0: every point gains on the average rival)
+  player         team pos  mine    EO  start  capt  net/pt
+  Bogle          LEE  DEF     1  0.00   0/6    0/6    +1.00
+  Hill           BOU  DEF     1  0.00   0/6    0/6    +1.00
+  Mbeumo         MUN  MID     1  0.00   0/6    0/6    +1.00
+  Silva          BOU  DEF     1  0.33   2/6    0/6    +0.67
+  B.Fernandes    MUN  MID     1  0.33   1/6    1/6    +0.67
+  Tavernier      BOU  MID     1  0.33   2/6    0/6    +0.67
+  Calvert-Lewin  LEE  FWD     1  0.33   2/6    0/6    +0.67
+  Haaland        MCI  FWD     2  1.50   5/6    4/6    +0.50
+  Raya           ARS  GK      1  0.50   3/6    0/6    +0.50
+  Muharemović    LEE  DEF     1  0.50   3/6    0/6    +0.50
+  Thiago         BRE  FWD     1  0.50   3/6    0/6    +0.50
+
+  PER RIVAL, GW19   (projected: full model, all terms, one unit; picks as of GW18; blanks 0)
+  rival                 their captain    swing  shared  yours  theirs
+  ReturnOfTheDjedi FC   Haaland           +0.5    27.6   26.9    26.4
+  Skori FC              B.Fernandes       +2.6    28.0   26.6    24.0
+  No More Mr. Rice Guy  Barnes            +4.3    13.3   41.3    37.0
+  Bruno Dos Tres        Haaland           +5.9    19.3   35.3    29.4
+  Revelstoke FC         Haaland           +6.0    17.2   37.4    31.4
+  PyroNeniZlocin        Haaland          +20.4     9.6   45.0    24.6
+
+  CAPTAIN COVER, GW19   (MID/FWD in your XI by projection; stake/pt = 2 - EO if captained)
+  candidate      team   proj    EO  capt  stake/pt
+  B.Fernandes    MUN    4.99  0.33   1/6      +1.67
+  Haaland        MCI    4.81  1.50   4/6      +0.50
+  Mbeumo         MUN    4.54  0.00   0/6      +2.00
+  Calvert-Lewin  LEE    4.37  0.33   0/6      +1.67
+  Thiago         BRE    4.30  0.50   0/6      +1.50
+  Tavernier      BOU    3.48  0.33   0/6      +1.67
+  the expected value of a captaincy is its projection alone; EO changes the variance
+  of your rank, not the expectation: the field's captain covers, a differential swings.
+
+  gap/pt = net points gained on the average rival per point that player
+  scores. Ownership gap is what transfers change. The captaincy block
+  reflects one past gameweek only; the EO blocks carry it forward.
+
+==============================================================================
+YOUR SQUAD  (form, flags, next 6 fixtures)
+==============================================================================
+        player         team     £    pts     L4  mins     fdr  xGI/90  conc trim90  med90  fixtures
+XI  GK  Raya           ARS    6.2 pts 76 L4:  8 m 360 fdr 3.3    0.00 1.00!   0.00   0.00  IPSH2 BREH3 HULA3 NEWH3 MCIA5 LIVH4
+XI  DEF Bogle          LEE    4.9 pts 91 L4: 22 m 360 fdr 3.0    0.27 0.21    0.23   0.21  EVEH3 MCIH4 TOTA3 CHEH3 COVA2 BOUH3
+XI  DEF Silva          BOU    5.3 pts 85 L4: 23 m 360 fdr 3.0    0.20 0.27    0.15   0.04  AVLH3 BHAA4 IPSH2 NFOA3 FULH2 LEEA4
+XI  DEF Muharemović    LEE    5.5 pts 92 L4: 21 m 360 fdr 3.0    0.09 0.25    0.07   0.04  EVEH3 MCIH4 TOTA3 CHEH3 COVA2 BOUH3
+XI  DEF Hill           BOU    6.0 pts 86 L4: 17 m 314 fdr 3.0    0.13 0.31    0.10   0.02  AVLH3 BHAA4 IPSH2 NFOA3 FULH2 LEEA4  !! d Head injury - 75% chance of playing
+XI  MID B.Fernandes    MUN   11.8 pts102 L4: 34 m 360 fdr 3.5    0.72 0.20    0.61   0.45  BHAA4 NEWH3 AVLA3 LIVH4 BREA4 CHEH3
+XI  MID Mbeumo         MUN    7.5 pts 70 L4: 16 m 311 fdr 3.5    0.63 0.20    0.54   0.45  BHAA4 NEWH3 AVLA3 LIVH4 BREA4 CHEH3
+XI  MID Tavernier      BOU    6.6 pts 87 L4:  8 m 268 fdr 3.0    0.56 0.16    0.50   0.44  AVLH3 BHAA4 IPSH2 NFOA3 FULH2 LEEA4
+XI  FWD Haaland        MCI   15.9 pts128 L4: 33 m 360 fdr 3.2    0.83 0.11    0.78   0.80  TOTH3 LEEA4 NFOH2 BHAA4 ARSH4 FULA2
+XI  FWD Calvert-Lewin  LEE    6.6 pts 91 L4: 21 m 336 fdr 3.0    0.69 0.22    0.57   0.61  EVEH3 MCIH4 TOTA3 CHEH3 COVA2 BOUH3
+XI  FWD Thiago         BRE    8.0 pts 63 L4: 24 m 350 fdr 3.2    0.66 0.14    0.62   0.67  CRYH2 ARSA5 BHAH4 EVEA3 MUNH2 NFOA3
+BEN GK  Steele         BHA    3.8 pts  0 L4:  0 m   0 fdr 3.2       -     -      -      -  MUNH2 BOUH3 BREA4 MCIH4 NEWA3 HULH3
+BEN MID Gomez          BHA    5.1 pts 94 L4: 32 m 315 fdr 3.2    0.38 0.16    0.34   0.29  MUNH2 BOUH3 BREA4 MCIH4 NEWA3 HULH3
+BEN MID Ahoka          SUN    4.4 pts 33 L4: 12 m 360 fdr 3.2    0.12 0.31    0.09   0.08  HULH3 LIVH4 CHEA4 COVH2 TOTA3 AVLH3
+BEN DEF Diop           IPS    3.8 pts 37 L4: 11 m 315 fdr 3.2    0.05 0.52!   0.03   0.01  ARSA5 COVH2 BOUA3 HULH3 AVLA3 TOTH3
+    xGI/90 = season xGI per 90; conc = best game's share of it ('!' at 0.50+);
+    trim90 = without that game (4+ games); med90 = median per-game rate over 60+ minute
+    games. Printed for a human eye - nothing orders or projects on them.
+
+  BENCH vs XI  GW19   proj = full model, all terms (one unit); each bench player
+  against the lowest-projecting XI player of his own position. Same-position swaps
+  only - the formation is not chosen on the sums. Picks as of the last deadline.
+    bench                proj P(st) share   lowest XI            proj P(st) share  delta  verdict
+    GK  Steele           0.00  0.00  0.00   GK  Raya             4.12  1.00  1.33  -4.12  hold
+    MID Gomez            4.55  1.00  1.17   MID Tavernier        3.48  0.75  0.99  +1.07  SWAP
+    MID Ahoka            4.01  1.00  1.33   MID Tavernier        3.48  0.75  0.99  +0.53  SWAP
+    DEF Diop             3.50  1.00  1.17   DEF Hill             3.58  0.75  1.16  -0.08  hold
+    XI under the frozen flag (minutes share <= 0.667): none
+
+==============================================================================
+FIXTURE TICKER  (next 6, sorted by average difficulty)
+==============================================================================
+  AVL   2.50     BOU (A)3    EVE (A)3    MUN (H)2    FUL (A)2    IPS (H)2    SUN (A)3
+  CHE   2.67     NEW (H)3    CRY (A)2    SUN (H)2    LEE (A)4    NFO (H)2    MUN (A)3
+  TOT   2.67     MCI (A)5    FUL (A)2    LEE (H)3    CRY (A)2    SUN (H)2    IPS (A)2
+  COV   2.83     LIV (A)4    IPS (A)2    EVE (H)3    SUN (A)3    LEE (H)3    CRY (A)2
+  LEE   3.00     EVE (H)3    MCI (H)4    TOT (A)3    CHE (H)3    COV (A)2    BOU (H)3
+  LIV   3.00     COV (H)2    SUN (A)3    CRY (H)2    MUN (A)3    EVE (H)3    ARS (A)5
+  HUL   3.00     SUN (A)3    NFO (A)3    ARS (H)4    IPS (A)2    CRY (H)2    BHA (A)4
+  BOU   3.00     AVL (H)3    BHA (A)4    IPS (H)2    NFO (A)3    FUL (H)2    LEE (A)4
+  EVE   3.17     LEE (A)4    AVL (H)3    COV (A)2    BRE (H)3    LIV (A)4    NEW (H)3
+  BHA   3.17     MUN (H)2    BOU (H)3    BRE (A)4    MCI (H)4    NEW (A)3    HUL (H)3
+  IPS   3.17     ARS (A)5    COV (H)2    BOU (A)3    HUL (H)3    AVL (A)3    TOT (H)3
+  BRE   3.17     CRY (H)2    ARS (A)5    BHA (H)4    EVE (A)3    MUN (H)2    NFO (A)3
+  CRY   3.17     BRE (A)4    CHE (H)3    LIV (A)4    TOT (H)3    HUL (A)3    COV (H)2
+  FUL   3.17     NFO (A)3    TOT (H)3    NEW (A)3    AVL (H)3    BOU (A)3    MCI (H)4
+  SUN   3.17     HUL (H)3    LIV (H)4    CHE (A)4    COV (H)2    TOT (A)3    AVL (H)3
+  MCI   3.17     TOT (H)3    LEE (A)4    NFO (H)2    BHA (A)4    ARS (H)4    FUL (A)2
+  ARS   3.33     IPS (H)2    BRE (H)3    HUL (A)3    NEW (H)3    MCI (A)5    LIV (H)4
+  NFO   3.33     FUL (H)2    HUL (H)3    MCI (A)5    BOU (H)3    CHE (A)4    BRE (H)3
+  MUN   3.50     BHA (A)4    NEW (H)3    AVL (A)3    LIV (H)4    BRE (A)4    CHE (H)3
+  NEW   3.50     CHE (A)4    MUN (A)3    FUL (H)2    ARS (A)5    BHA (H)4    EVE (A)3
+
+==============================================================================
+DEFCON RATE  (per 90 vs threshold: DEF 10, MID 12)
+==============================================================================
+
+  DEF (threshold 10/match)
+    player         team     £     /90  margin     hit     per game   own%
+    Burn           NEW    4.8    18.8    +8.8    6/10 9 12 3 24 12 19    0.8
+    Diop           IPS    3.8    13.1    +3.1    9/17 9 13 9 12 14 16    8.0
+    Thomas         COV    3.9    13.0    +3.0   12/23 4 13 19 10 9 11    5.8
+    Khalaili       CRY    4.9    12.9    +2.9    3/11 9 9 6 7 13 7    0.2
+    Vuskovic       BHA    5.7    12.8    +2.8    7/17 7 8 20 6 14 11   15.6
+    Tarkowski      EVE    6.1    12.8    +2.8    8/14 9 4 19 11 8 13   10.4
+    Disasi         CRY    4.4    12.5    +2.5    8/11 5 11 17 14 8 11    0.1
+    Mendy          HUL    4.1    12.4    +2.4    9/11 7 9 16 11 18 10    4.1
+    Richards       CRY    4.8    12.2    +2.2   13/18 25 9 8 14 11 16    0.5
+    Affengruber    FUL    4.2    12.1    +2.1    8/15 8 9 18 8 11 10    0.3
+    Van den Berg   BRE    4.9    11.8    +1.8    4/12 5 7 12 5 18 12    1.0
+    Van Hecke      TOT    5.1    11.7    +1.7    6/16 3 9 8 12 14 9   19.1
+    Araujo         LIV    5.5    11.3    +1.3    7/13 6 5 15 12 7 15    4.6
+    Greaves        IPS    3.8    10.8    +0.8     2/8 7 6 7 5 8 13    1.1
+    Tete           FUL    4.4    10.7    +0.7     4/8 12 16 13 9 8 8    0.2
+
+  MID (threshold 12/match)
+    player         team     £     /90  margin     hit     per game   own%
+    M.Sangaré      BRE    5.2    17.3    +5.3    5/10 10 11 7 8 22 4    4.3
+    Adams          BOU    5.0    14.8    +2.8    9/16 17 7 12 17 14 16    0.3
+    N.Gonzalez     NEW    5.5    14.0    +2.0    5/11 6 5 12 9 12 18    0.2
+    Gomez          BHA    5.1    14.0    +2.0    4/20 17 4 8 11 10 14    7.5
+    Fernandes      TOT    5.5    13.7    +1.7    6/10 14 15 8 14 13 14    0.6
+    Nyoni          LIV    4.8    13.5    +1.5     3/5 11 16 15 12 11    0.2
+    I.Sangaré      NFO    4.6    13.3    +1.3     1/4    6 13 11 9    0.3
+    Kamara         AVL    4.9    12.1    +0.1    7/16 8 13 14 9 10 14    0.3
+    Caicedo        CHE    5.3    12.0    +0.0    5/12 16 16 11 14 8 10    1.5
+    Joelinton      NEW    5.4    12.0    -0.0     0/5  6 10 6 11 5    0.0
+    Hamer          COV    5.2    11.9    -0.1     2/4    5 9 12 13    0.1
+    Kamada         CRY    5.0    11.8    -0.2    4/18 12 7 15 12 10 10    0.4
+    Ahoka          SUN    4.4    11.8    -0.2     6/9 19 13 14 14 10 9    0.4
+    Garner         EVE    6.0    11.7    -0.3    8/16 6 14 12 12 13 10    0.2
+    Torp           COV    5.2    11.5    -0.5     4/8 5 11 12 12 12 4    0.1
+
+  hit = gameweeks at or above the threshold, out of starts.
+  per game = raw actions per gameweek, oldest first. A player at 10.0/90
+  who went 4-16-10 is a coin flip; one who went 10-10-10 is an asset.
+
+==============================================================================
+FORM x FIXTURES  (last-4 pts per £m, weighted by next-6 difficulty)
+==============================================================================
+
+  GK
+    player         team     £   L4  pts/£m   fdr  score   own%
+    Suzuki         AVL    5.1   22    4.31  2.50   5.39    3.7
+    Trafford       LEE    5.3   25    4.72  3.00   4.72   11.9
+    Kinsky         TOT    4.5   15    3.33  2.67   3.89   16.2
+    Verbruggen     BHA    5.0   19    3.80  3.17   3.48   29.4
+    Tzolakis       HUL    4.8   14    2.92  3.00   2.92   15.4
+    Martinez       CHE    4.9   12    2.45  2.67   2.86    3.3
+    Roefs          SUN    4.8   14    2.92  3.17   2.67    2.2
+    Petrović       BOU    4.5   12    2.67  3.00   2.67    3.9
+    Lammens        MUN    4.7   16    3.40  3.50   2.55    5.8
+    A.Becker       LIV    5.5   14    2.55  3.00   2.55    4.9
+    Leno           FUL    4.5   11    2.44  3.17   2.24    3.6
+    Walton         IPS    4.4   10    2.27  3.17   2.08    0.5
+
+  DEF
+    player         team     £   L4  pts/£m   fdr  score   own%
+    Maatsen        AVL    4.4   23    5.23  2.50   6.53    0.7
+    Elvedi         LEE    4.5   28    6.22  3.00   6.22    1.5
+    Gusto          CHE    4.7   22    4.68  2.67   5.46    0.9
+    Justin         LEE    4.6   25    5.43  3.00   5.43    3.5
+    Harwood-Bellis AVL    4.5   17    3.78  2.50   4.72    0.1
+    Bogle          LEE    4.9   22    4.49  3.00   4.49   12.9
+    O'Nien         SUN    3.9   19    4.87  3.17   4.47    3.4
+    De Cuyper      BHA    5.9   28    4.75  3.17   4.35   56.9
+    Silva          BOU    5.3   23    4.34  3.00   4.34    8.0
+    Pau            AVL    4.4   15    3.41  2.50   4.26    0.4
+    Van den Berg   BRE    4.9   22    4.49  3.17   4.12    1.0
+    Egan           HUL    3.9   16    4.10  3.00   4.10    5.3
+
+  MID
+    player         team     £   L4  pts/£m   fdr  score   own%
+    Manzambi       AVL    6.4   34    5.31  2.50   6.64   12.5
+    McGinn         AVL    5.3   25    4.72  2.50   5.90    3.0
+    Gomez          BHA    5.1   32    6.27  3.17   5.75    7.5
+    Caicedo        CHE    5.3   23    4.34  2.67   5.06    1.5
+    Rogers         CHE    8.1   34    4.20  2.67   4.90   44.1
+    Osorio         CRY    5.4   28    5.19  3.17   4.75    0.2
+    Barnes         NEW    6.8   38    5.59  3.50   4.19   29.7
+    Nyoni          LIV    4.8   20    4.17  3.00   4.17    0.2
+    Kluivert       BOU    5.9   23    3.90  3.00   3.90    1.2
+    Maddison       TOT    6.3   21    3.33  2.67   3.89    2.1
+    Tzolis         ARS    6.0   28    4.67  3.33   3.89    4.0
+    Adams          BOU    5.0   19    3.80  3.00   3.80    0.3
+
+  FWD
+    player         team     £   L4  pts/£m   fdr  score   own%
+    N.Jackson      AVL    7.0   33    4.71  2.50   5.89   29.7
+    Kostoulas      BHA    5.4   29    5.37  3.17   4.92    5.6
+    Delap          NFO    5.3   28    5.28  3.33   4.40    2.5
+    Calvert-Lewin  LEE    6.6   21    3.18  3.00   3.18   31.9
+    Fernandez-PardoNEW    5.8   24    4.14  3.50   3.10    0.7
+    Havertz        ARS    7.6   28    3.68  3.33   3.07    8.9
+    Thiago         BRE    8.0   24    3.00  3.17   2.75   13.1
+    Ansah          HUL    4.9   11    2.24  3.00   2.24    0.1
+    Thomas-Asante  COV    5.0   10    2.00  2.83   2.17    1.0
+    Haaland        MCI   15.9   33    2.08  3.17   1.90   79.2
+    Solanke        TOT    5.8    7    1.21  2.67   1.41    1.0
+    Muniz          FUL    5.3    7    1.32  3.17   1.21    0.9
+
+==============================================================================
+BENCH AUDIT  (after automatic substitutions: FPL's list where stored, else its rules)
+==============================================================================
+>> 1. FC Kiripolcz        bench=  7  subs 0 FPL    best benched Gomez       ( 3)  worst XI Hill        ( 0)  keeper Steele      +0   perfect-XI gain +3
+   Bruno Dos Tres         bench= 21  subs 0 FPL    best benched Silva       ( 9)  worst XI Gabriel     ( 2)  keeper Verbruggen  +0   perfect-XI gain +7
+   No More Mr. Rice Guy   bench= 22  subs 0 FPL    best benched Wirtz       (16)  worst XI O.Dango     ( 1)  keeper Bentley     +0   perfect-XI gain +15
+   PyroNeniZlocin         bench=  9  subs 0 FPL    best benched Branthwaite ( 6)  worst XI Calafiori   ( 0)  keeper Kinsky      +0   perfect-XI gain +6
+   ReturnOfTheDjedi FC    bench=  7  subs 0 FPL    best benched Groß        ( 5)  worst XI Tavernier   ( 1)  keeper Kinsky      +1   perfect-XI gain +5
+   Revelstoke FC          bench= 11  subs 0 FPL    best benched Calvert-Lewi( 6)  worst XI Calafiori   ( 0)  keeper Horníček    +1   perfect-XI gain +7
+   Skori FC               bench=  5  subs 0 FPL    best benched Gomez       ( 3)  worst XI De Cuyper   ( 2)  keeper Kinsky      +1   perfect-XI gain +2
+
+==============================================================================
+FREE HIT SCREEN  (GW19-24, one week at a time; budget £101.4m = bank + selling prices)
+==============================================================================
+  metric  own as recorded in projection_log.csv for that gameweek where it exists
+          (one week ahead), else bottomup (full model, all terms) per fixture;
+          a blank scores 0. In a week with own rows a player with no own row
+          counts 0, never bottomup (W3fix Ruling 3, amending item N). Both sides
+          of the gap use the same metric.
+  FH XI   the best legal XI the budget buys around the cheapest legal bench, any
+          formation, at most 3 per club across the fifteen; XI from the usual gate
+          (status 'a', 45+ minutes in the last four). Exact for the XI given that
+          bench: dynamic programme on cost, branch and bound on the club limit.
+  ours    the best XI from our current 15 by the same metric, any formation.
+  flag    FH candidate when the gap exceeds 8 or 3+ of our XI are
+          not status 'a' (today's status, for every week; counted on our best XI before
+          Ruling 3's zero, W3fix point 2).
+  The formation is chosen on the sums here, which review D ruled out for the
+  wildcard while DEF is over-spread: read a 5-DEF FH XI in a bottomup week so.
+
+  GW   metric      FH XI   ours    gap  not a   shape FH / ours   flag
+  GW19 own          15.2   12.4   +2.8      1   3-4-3 / 3-4-3
+  GW20 bottomup     54.7   49.5   +5.2      0   5-4-1 / 4-3-3
+  GW21 bottomup     56.5   51.8   +4.7      1   5-4-1 / 4-3-3
+  GW22 bottomup     55.9   50.7   +5.2      0   5-4-1 / 4-3-3
+  GW23 bottomup     57.5   51.3   +6.2      0   5-4-1 / 3-4-3
+  GW24 bottomup     55.8   49.6   +6.3      0   5-4-1 / 3-4-3
+    GW19: a player with no own forecast counts 0 (W3fix Ruling 3, amending item N): 2 of our 15 (Hill, Steele), 0 in the Free Hit gate
+
+  GW24 FH XI (5-4-1, £95.7m, largest gap, not flagged):
+    Kinsky; De Cuyper, Pedro Porro, Silva, Muharemović, Bogle; Hinshelwood, B.Fernandes, Gibbs-White, Manzambi; Haaland
+    bench Steele, Hughes, Kusi-Asare, Furo
+
+==============================================================================
+FDR AUDIT  (rating vs result, all finished fixtures)
+==============================================================================
+
+  170 matches, 340 team-performances
+
+   FDR    n  goals for  conceded  clean sheets  win rate
+     2   95       1.98      1.06          34%       57%
+     3  151       1.28      1.32          30%       33%
+     4   77       0.96      1.77          18%       19%
+     5   17       1.12      2.24           6%        6%
+
+  easy (FDR<=2) vs hard (FDR>=4)
+    goals scored   1.98  vs  0.99   gap +0.99
+    clean sheets    34%  vs   16%   gap +18%
+
+  BIGGEST UPSETS  (favourite by 2+ difficulty points, lost or drew)
+    GW11  MCI 1-1 FUL   MCI was favoured by 3
+    GW2  LIV 2-2 NFO   LIV was favoured by 2
+    GW3  BRE 1-1 SUN   BRE was favoured by 2
+    GW4  LIV 0-0 FUL   LIV was favoured by 2
+    GW5  LEE 0-0 CRY   LEE was favoured by 2
+    GW7  LEE 1-1 MUN   LEE was favoured by 2
+    GW15  MCI 3-3 CHE   MCI was favoured by 2
+    GW17  CRY 1-1 ARS   ARS was favoured by 2
+
+==============================================================================
+FIXTURE SENSITIVITY  (per player-match, with 95% intervals)
+==============================================================================
+
+  3711 player-matches of 60+ minutes
+
+            easy FDR<=2     hard FDR>=4     gap        95% interval  verdict
+  GK       3.79 (n=101)    2.90 (n= 98)    0.89       0.16 to 1.62    REAL
+  DEF      4.34 (n=396)    2.80 (n=394)    1.53       1.13 to 1.94    REAL
+  MID      4.52 (n=461)    3.34 (n=416)    1.18       0.76 to 1.59    REAL
+  FWD      6.18 (n= 92)    3.84 (n= 87)    2.35       1.17 to 3.52    REAL
+
+  CHASING EASY vs AVOIDING HARD
+    GK    FDR2 over FDR3  +0.05 (+-0.70)    FDR3 over FDR4+  +0.84 (+-0.69)
+    DEF   FDR2 over FDR3  +0.52 (+-0.40)    FDR3 over FDR4+  +1.02 (+-0.36)
+    MID   FDR2 over FDR3  +0.61 (+-0.39)    FDR3 over FDR4+  +0.57 (+-0.34)
+    FWD   FDR2 over FDR3  +2.23 (+-1.07)    FDR3 over FDR4+  +0.11 (+-0.87)
+
+  HOME vs AWAY
+    GK    gap -0.26  +-0.59   noise
+    DEF   gap +0.29  +-0.32   noise
+    MID   gap +0.03  +-0.31   noise
+    FWD   gap +0.43  +-0.82   noise
+
+  Only rows marked REAL survive the sample size. Everything else is
+  a difference this data cannot distinguish from chance - do not spend
+  transfers on it. Re-run as gameweeks accumulate and the intervals
+  will narrow.
+  Currently real: GK, DEF, MID, FWD.
+
+==============================================================================
+POSITION ARBITRAGE  (the scoring system is wrong about these players)
+==============================================================================
+
+  A defender who plays forward earns 6 for a goal AND 4 for a clean
+  sheet. FPL fixes position in July and rarely changes it.
+
+  DEFENDERS with attacking output
+    player         team     £  xG+xA/90  DEFCON/90   own%   fdr
+    De Cuyper      BHA    5.9      0.48        2.8   56.9  3.17
+    O'Reilly       MCI    6.1      0.42        5.6    7.2  3.17
+    Pedro Porro    TOT    5.3      0.36        5.5    5.0  2.67
+    Hincapie       ARS    5.2      0.35        7.3    1.0  3.33
+    Bogle          LEE    4.9      0.27        7.5   12.9  3.00
+    Gvardiol       MCI    5.5      0.26        3.0   17.8  3.17
+    Hume           SUN    4.2      0.25        3.8    3.7  3.17
+    Frimpong       LIV    5.1      0.25        6.6    1.1  3.00
+
+  MIDFIELDERS carrying defensive load (DEFCON + goals)
+    player         team     £  xG+xA/90  DEFCON/90   own%   fdr
+    Foden          MCI    6.7      0.79       15.0    1.4  3.17
+    Larsson        FUL    5.0      0.51       18.0    0.0  3.17
+    Koumas         LIV    4.8      1.00       10.6    0.0  3.00
+    Philogene      IPS    5.3      0.09       20.3    0.1  3.17
+    Lerma          CRY    4.8      0.21       17.0    0.1  3.17
+    M.Sangaré      BRE    5.2      0.16       17.3    4.3  3.17
+    Gomez          BHA    5.1      0.38       14.0    7.5  3.17
+    Gelhardt       HUL    5.0      0.56       11.5    0.0  3.00
+
+  CHANCE QUALITY vs FINISHING  (threat is FPL's shot-danger index)
+  High threat, few returns = chances are coming, goals have not.
+
+    player         team     £  threat/90   G+A   xG+xA   own%
+    Estêvão        CHE    6.3       54.2     2    1.77    0.9
+    Hinshelwood    BHA    5.8       46.8     5    5.11    0.9
+    Koumas         LIV    4.8       46.2     1    2.12    0.0  <-- due
+    Haaland        MCI   15.9       46.0    17   14.88   79.2
+    Isak           LIV    9.1       43.2     8   11.05   17.8
+    João Pedro     CHE    7.8       42.0    12    5.04   37.1
+    Georginio      BHA    5.1       38.6     2    2.24    0.3
+    Barry          EVE    5.6       38.6     9   10.52    9.3
+    Gyökeres       ARS    6.9       37.9     1    3.19    2.7
+    Larsson        FUL    5.0       37.9     1    1.27    0.0
+
+==============================================================================
+CONSISTENCY  (delivery pattern, not total)
+==============================================================================
+
+  337 players with 3+ full appearances, 242 averaging 3.0+
+
+  METRONOMES  (good average, small swing - captain and bench-boost picks)
+    player         team pos   mean  swing floor blanks   per game
+    Gallagher      TOT  MID    3.0    0.0     3      0   3 3 3
+    Ahoka          SUN  MID    3.6    1.1     2      2   4 5 4 3 3 2
+    Kamara         AVL  MID    3.4    1.3     2      5   3 3 5 3 2 4
+    Garner         EVE  MID    3.2    1.4     1      5   2 3 4 4 7 3
+    Wilson         LEE  MID    3.0    1.4     2      3   3 2 2 3 6 2
+    Stroud         HUL  MID    3.0    1.4     1      2   3 3 4 1 5 2
+    Bentancur      TOT  MID    3.0    1.4     1      3   5 3 4 2 4 1
+    Dorgu          MUN  MID    3.0    1.4     2      3   4 2 2 5 2
+    Schlager       NFO  MID    3.6    1.4     2      4   5 4 5 2 4 2
+    Adams          BOU  MID    3.4    1.5     1      5   5 2 4 6 4 5
+
+  LOTTERY TICKETS  (same average, huge swing - differentials, not anchors)
+    Hinshelwood    BHA  MID    6.8    7.1     2      3   16 3 2 2 16 2
+    Alysson        AVL  MID    8.6    6.6     2      1   2 16 3 7 15
+    B.Fernandes    MUN  MID    6.0    6.5     1      9   1 16 3 15 6 10
+    Longstaff      LEE  MID    5.2    6.4     1      5   19 3 2 2 2 11
+    Schuster       BRE  DEF    7.0    6.1     3      0   4 3 14
+    Cherif         COV  FWD    5.3    5.8     2      2   12 2 2
+    João Pedro     CHE  FWD    9.1    5.8     1      2   9 1 12 12 2 17
+    N.Jackson      AVL  FWD    6.2    5.5     2      8   2 2 20 2 9 2
+
+  YOUR SQUAD
+    Haaland        MCI  FWD    7.1    4.0     2      5   8 6 6 13 12 2  volatile
+    B.Fernandes    MUN  MID    6.0    6.5     1      9   1 16 3 15 6 10  volatile
+    Bogle          LEE  DEF    5.4    4.0     1      5   5 2 6 7 3 6
+    Tavernier      BOU  MID    5.3    3.8     1      6   8 10 2 2 3 2
+    Gomez          BHA  MID    5.2    3.6     2      4   11 5 16 4 2 3
+    Muharemović    LEE  DEF    5.1    2.7     1      4   1 4 8 6 1 6
+    Hill           BOU  DEF    5.1    3.6     1      5   4 8 1 8 5 4
+    Calvert-Lewin  LEE  FWD    5.1    4.0     1     10   2 13 2 11 2 6  volatile
+    Silva          BOU  DEF    4.7    3.3     0      6   9 1 2 10 2 9
+    Thiago         BRE  FWD    4.6    4.0     0      6   9 9 2 5 2 15  volatile
+    Mbeumo         MUN  MID    4.3    3.2     1      8   2 2 6 2 3 5
+    Raya           ARS  GK     4.2    3.4     1      8   2 3 2 2 2 2
+    Ahoka          SUN  MID    3.6    1.1     2      2   4 5 4 3 3 2  steady
+    Diop           IPS  DEF    2.2    1.8     0     12   1 3 1 2 8 2
+
+  swing is the standard deviation of gameweek scores. Three matches is
+  far too few to trust an individual figure - read it again at GW8.
+
+
+==============================================================================
+CHIPS (W2: S7 chip calculator)
+==============================================================================
+CHIP CALCULATOR  export fpl_export_gw18_2026-12-30.json.gz (GW18 played), next GW19, chips left: BB; budget £101.5m = bank + selling prices
+  xP source: own - the recorded row for GW19 where the log holds one, else the own
+  formula on each week's real fixtures from the fixtures table, GW19-GW19 (no proxy weeks).
+  GW19 has own rows: a player through the gate with no own row counts 0 that week, never the formula (W3fix Ruling 3): 12 in this export (Andrey Santos, Burn, Diarra, Diomande, Hill, Kamada, Lukić, Mings, Munoz, Ndoye, +2 more).
+  Every Free Hit value: no transfers assumed (our 15 held fixed; an upper bound).
+
+    GW     metric    V_BB    V_FH  ours XI   FH XI   V(none)  V(BB)   action with all chips
+    19        own    0.87    2.82    12.42   15.24        0.00       0.87   PLAY BB
+
+  NEXT GAMEWEEK GW19: PLAY BB   (margin over the best other action +0.87 xP)
+  residuals by position (2026/27 own, graded gameweeks): GK n=289, DEF n=1463, MID n=1907, FWD n=406
+  uncertainty: 1000 residual resamples by position (XIs held fixed): margin of PLAY BB over the best other action 90% [-1.70, +15.68], same action in 88%
+
+  BENCH PREP for GW19: one transfer per bench slot, same position, within bank + selling price (bench counts 1.0 in a BB week)
+    Tavernier         0.62 -> Ødegaard          1.43 (£6.9m, ARS)  gain +0.81
+    Diop              0.49 -> O'Nien            0.99 (£3.9m, SUN)  gain +0.50
+    Hill              0.00 -> De Cuyper         1.46 (£5.9m, BHA)  gain +1.46
+    Steele            0.00 -> Lammens           0.72 (£4.7m, MUN)  gain +0.72
+
+  FREE HIT SCREEN from fpl_export_gw18.json (generated 2026-12-31 01:56 UTC) (tonight's export; item N, as amended by W3fix Ruling 3: own where recorded, 0 for a player without an own row in that week, else bottomup; budget = bank + selling prices)
+  GW   metric      FH XI   ours    gap  not a   shape FH / ours   flag
+  GW19 own          15.2   12.4   +2.8      1   3-4-3 / 3-4-3
+  GW20 bottomup     54.7   49.5   +5.2      0   5-4-1 / 4-3-3
+  GW21 bottomup     56.5   51.8   +4.7      1   5-4-1 / 4-3-3
+  GW22 bottomup     55.9   50.7   +5.2      0   5-4-1 / 4-3-3
+  GW23 bottomup     57.5   51.3   +6.2      0   5-4-1 / 3-4-3
+  GW24 bottomup     55.8   49.6   +6.3      0   5-4-1 / 3-4-3
+    GW19: a player with no own forecast counts 0 (W3fix Ruling 3, amending item N): 2 of our 15 (Hill, Steele), 0 in the Free Hit gate
+
+==============================================================================
+LEAGUE (W2: S9 league)
+==============================================================================
+LEAGUE  2026-12-31: settled through GW17, 21 gameweeks left; coming deadline GW19 (GW18 played, not yet settled); points net of hits; B=10000, 90% CI, seed 20261018; information only
+  scores from the totals chain (RULING S9 decisions, point 2): every stored row equals the chain
+  pooled sigma_d = 16.29 [13.51, 17.66] points a gameweek (root mean square over rivals); our sigma = 14.52 [10.26, 17.30]; without chip weeks sigma_d = 15.41 [11.71, 17.10]
+  variance line = sigma_d x sqrt(n) = 74.6 points
+
+  rival                   n         sigma_j [90%]        sigma_dj [90%]    rho   gap        P(above j) [90%]  line
+  ReturnOfTheDjedi FC    17    19.91 [14.1, 23.9]    18.52 [14.4, 21.1]   0.46    11    0.441 [0.429, 0.446]  inside
+  Bruno Dos Tres         17    18.11 [13.5, 21.1]    15.49 [10.9, 18.6]   0.57    96    0.099 [0.060, 0.118]  beyond the line
+  Skori FC               17    20.04 [11.6, 25.2]    19.03 [13.2, 22.6]   0.43  -119    0.945 [0.929, 0.973]  inside
+  No More Mr. Rice Guy   17    19.23 [10.3, 25.0]     11.15 [8.0, 13.4]   0.82   -18    0.595 [0.588, 0.614]  inside
+  Revelstoke FC          17    16.49 [10.9, 20.7]    17.46 [11.9, 21.4]   0.37     0    0.500 [0.500, 0.500]  inside
+  PyroNeniZlocin         17     12.89 [9.2, 15.2]    14.75 [10.4, 17.6]   0.43  -281    1.000 [1.000, 1.000]  inside
+
+  threat set (rivals ahead of us): ReturnOfTheDjedi FC w=0.383, Bruno Dos Tres w=0.617
+  drift version (information only): our XI by own for GW19 from GW17 picks = 15.1 xP
+    ReturnOfTheDjedi FC    their XI (GW17 picks)  15.8 xP, drift  -0.6/GW over 6 -> P(above) 0.422 (zero drift 0.441)
+    Bruno Dos Tres         their XI (GW17 picks)  12.7 xP, drift  +2.4/GW over 6 -> P(above) 0.138 (zero drift 0.099)
+    Skori FC               their XI (GW17 picks)  14.1 xP, drift  +1.0/GW over 6 -> P(above) 0.953 (zero drift 0.945)
+    No More Mr. Rice Guy   their XI (GW17 picks)  13.4 xP, drift  +1.8/GW over 6 -> P(above) 0.650 (zero drift 0.595)
+    Revelstoke FC          their XI (GW17 picks)  12.9 xP, drift  +2.2/GW over 6 -> P(above) 0.572 (zero drift 0.500)
+    PyroNeniZlocin         their XI (GW17 picks)  10.0 xP (1 starters without an own row), drift  +5.2/GW over 6 -> P(above) 1.000 (zero drift 1.000)
+
+  league EO from the threat set's last settled picks (ReturnOfTheDjedi FC GW17, Bruno Dos Tres GW17); the coming gameweek's picks are hidden until its deadline
+  our 15 (GW17 picks) for GW19: relative xP = (our multiplier - EO) x own
+  player           pos   own mult    EO  rel xP
+  Haaland          FWD  1.73    2  1.38    1.07
+  Rogers           MID  1.46    1  1.00    0.00
+  De Cuyper        DEF  1.46    1  0.38    0.90
+  Thiago           FWD  1.34    1  1.00    0.00
+  Groß             MID  1.34    1  0.38    0.83
+  Elvedi           DEF  1.15    1  0.00    1.15
+  Gibbs-White      MID  1.15    1  0.38    0.71
+  Gabriel          DEF  1.13    1  0.62    0.43
+  Verbruggen        GK  1.02    1  1.00    0.00
+  Muharemović      DEF  0.97    1  0.62    0.37
+  Slater           MID  0.67    1  0.00    0.67
+
+  CAPTAIN TABLE GW19: our XI by own xP, any position; allowed differential = cost <= 0.5 xP (before GW25) and a lower threat-set EO than the top; free variance = cost < 0.3 and a lower EO
+  rank player           pos   own    EO  cost  flags
+     1 Haaland          FWD  1.73  1.38  0.00  
+     2 Rogers           MID  1.46  1.00  0.27  allowed differential, free variance
+     3 De Cuyper        DEF  1.46  0.38  0.27  allowed differential, free variance
+     4 Thiago           FWD  1.34  1.00  0.38  allowed differential
+     5 Groß             MID  1.34  0.38  0.38  allowed differential
+     6 Elvedi           DEF  1.15  0.00  0.58  
+     7 Gibbs-White      MID  1.15  0.38  0.58  
+     8 Gabriel          DEF  1.13  0.62  0.59  
+     9 Verbruggen        GK  1.02  1.00  0.71  
+    10 Muharemović      DEF  0.97  0.62  0.75  
+    11 Slater           MID  0.67  0.00  1.05  
+  a DEF or GK topped our XI's own xP in 6 of 14 settled gameweeks with own rows
+
+==============================================================================
+CAPTAIN (W3: Step 14 captain table)
+==============================================================================
+  GW19 from fpl_export_gw18.json (generated 2026-12-31 01:56 UTC): the points distribution of xp_v2 as tested (Step 14, option (a): its mean is xp_v2; no saves term); odds odds_2026-12-31T0156Z.json.gz; information: the captain rule is unchanged (the highest xp_v2 in the XI) and there is no tie-break
+  player           pos   mean   P>=10   P>=15  p90
+  Haaland          FWD   5.55   0.160   0.032   12
+  Muharemović      DEF   5.37   0.108   0.013   10
+  B.Fernandes      MID   5.32   0.156   0.033   11
+  Bogle            DEF   5.26   0.115   0.026   11
+  Silva            DEF   5.14   0.138   0.019   10
+  Thiago           FWD   5.05   0.130   0.023   11
+  Gomez            MID   4.84   0.115   0.015   10
+  Calvert-Lewin    FWD   4.83   0.105   0.015   10
+  Mbeumo           MID   4.58   0.125   0.020   10
+  Ahoka            MID   4.44   0.058   0.005    8
+  Raya              GK   4.33   0.001   0.000    7
+  Tavernier        MID   3.99   0.093   0.015    9
+  Diop             DEF   3.08   0.030   0.001    6
+  Hill             DEF  no xp_v2 forecast
+  Steele            GK  no xp_v2 forecast
+  within 0.3 xP of the captain (information; the captain rule is unchanged - highest xp_v2 in the XI - and there is no tie-break):
+    captain Haaland          xp_v2  5.55  mean  5.55  P>=10 0.160  P>=15 0.032  p90 12
+    option  Muharemović      xp_v2  5.37  mean  5.37  P>=10 0.108  P>=15 0.013  p90 10
+    option  B.Fernandes      xp_v2  5.32  mean  5.32  P>=10 0.156  P>=15 0.033  p90 11
+    option  Bogle            xp_v2  5.26  mean  5.26  P>=10 0.115  P>=15 0.026  p90 11
+
+==============================================================================
+BAN RISK (W3: S12 suspensions)
+==============================================================================
+  GW19 from fpl_export_gw18.json (generated 2026-12-31 01:56 UTC) (S12's rule): cautions = yellow cards in league matches before the deadline; one booking from a ban = 4 with the club's next league match its 18th or earlier, or 9 with it its 31st or earlier; rate90 = cautions per 90 shrunk m/(m+4) to the position's pooled rate; P(ban for the following gameweek) = min(1, rate90 x P(start)), P(start) as xp_v2 as tested; a result FPL has ended but not yet marked finished counts, labelled provisional
+  none of our 15 is one booking from a ban
+
+==============================================================================
+REALISED (W3: own v xp_v2 on our squad)
+==============================================================================
+  from GW8: our squad (entry 3073318) under each source's XI and captain from its recorded pre-deadline rows; realised official points, rule_autosubs, the captain doubled; graded only when locked down
+  GW8: own 41 (captain Haaland; snapshot 2026-10-23); xp_v2 41 (captain Haaland; source: GW8 bundle 6034baa (tools d9071b8)); xp_v2 - own +0
+  GW9: own 72 (captain Haaland; snapshot 2026-10-30); xp_v2: not recorded before the deadline
+  GW10: own 62 (captain Gabriel; snapshot 2026-11-06); xp_v2: not recorded before the deadline
+  GW11: own 37 (captain Gabriel; snapshot 2026-11-21); xp_v2 37 (captain De Cuyper; snapshot 2026-11-21); xp_v2 - own +0
+  GW12: own 38 (captain Gabriel; snapshot 2026-11-27); xp_v2 46 (captain Muharemović; snapshot 2026-11-27); xp_v2 - own +8
+  GW13: own 41 (captain Van Hecke; snapshot 2026-12-01); xp_v2 50 (captain Van Hecke; snapshot 2026-12-01); xp_v2 - own +9
+  GW14: own 62 (captain Hill; snapshot 2026-12-05); xp_v2 62 (captain Hill; snapshot 2026-12-05); xp_v2 - own +0
+  GW15: own 49 (captain Gibbs-White; snapshot 2026-12-12); xp_v2 56 (captain De Cuyper; snapshot 2026-12-12); xp_v2 - own +7
+  GW16: own 69 (captain Haaland; snapshot 2026-12-19); xp_v2 82 (captain De Cuyper; snapshot 2026-12-19); xp_v2 - own +13
+  GW17: own 64 (captain Haaland; snapshot 2026-12-26); xp_v2 61 (captain De Cuyper; snapshot 2026-12-26); xp_v2 - own -3
+  GW18: not locked down: not graded (data_checked 0, 0 of 10 fixtures finished)
+  total over 8 gameweeks with both: own 401, xp_v2 435, xp_v2 - own +34
